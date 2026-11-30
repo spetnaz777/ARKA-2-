@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n8n Workflow Automation: A Practical Guide | ARKA</title>
+<meta name="description" content="What n8n is, how workflow automation with n8n works, when it makes sense over Zapier or Make, and how to get started without a developer.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.arkalegion.com/blog/n8n-workflow-automation-guide">
+<link rel="alternate" hreflang="en-CA" href="https://www.arkalegion.com/blog/n8n-workflow-automation-guide">
+<link rel="alternate" hreflang="x-default" href="https://www.arkalegion.com/blog/n8n-workflow-automation-guide">
+<meta name="author" content="ARKA">
+<meta name="theme-color" content="#05060a">
+<meta name="color-scheme" content="dark">
+<meta property="og:site_name" content="ARKA">
+<meta property="og:locale" content="en_CA">
+<meta property="og:type" content="article">
+<meta property="og:title" content="n8n Workflow Automation: A Practical Guide | ARKA">
+<meta property="og:description" content="What n8n is, how workflow automation with n8n works, when it makes sense over Zapier or Make, and how to get started without a developer.">
+<meta property="og:url" content="https://www.arkalegion.com/blog/n8n-workflow-automation-guide">
+<meta property="og:image" content="https://www.arkalegion.com/og/blog-n8n-workflow-automation-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="n8n Workflow Automation: A Practical Guide">
+<meta property="article:published_time" content="2026-11-29">
+<meta property="article:modified_time" content="2026-11-29">
+<meta property="article:section" content="Journal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="n8n Workflow Automation: A Practical Guide | ARKA">
+<meta name="twitter:description" content="What n8n is, how workflow automation with n8n works, when it makes sense over Zapier or Make, and how to get started without a developer.">
+<meta name="twitter:image" content="https://www.arkalegion.com/og/blog-n8n-workflow-automation-guide.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "@id": "https://www.arkalegion.com/blog/n8n-workflow-automation-guide#article",
+ "headline": "n8n Workflow Automation: A Practical Guide",
+ "description": "What n8n is, how workflow automation with n8n works, when it makes sense over Zapier or Make, and how to get started without a developer.",
+ "image": {
+  "@type": "ImageObject",
+  "url": "https://www.arkalegion.com/og/blog-n8n-workflow-automation-guide.jpg",
+  "width": 1200,
+  "height": 630
+ },
+ "datePublished": "2026-11-29",
+ "dateModified": "2026-11-29",
+ "inLanguage": "en-CA",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://www.arkalegion.com/#organization",
+  "name": "ARKA",
+  "url": "https://www.arkalegion.com/",
+  "logo": { "@type": "ImageObject", "url": "https://www.arkalegion.com/arka-logo.svg" }
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://www.arkalegion.com/#organization",
+  "name": "ARKA",
+  "url": "https://www.arkalegion.com/",
+  "logo": { "@type": "ImageObject", "url": "https://www.arkalegion.com/arka-logo.svg" }
+ },
+ "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.arkalegion.com/blog/n8n-workflow-automation-guide" },
+ "isPartOf": { "@type": "Blog", "@id": "https://www.arkalegion.com/blog#blog", "name": "The ARKA Journal", "url": "https://www.arkalegion.com/blog" }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.arkalegion.com/" },
+  { "@type": "ListItem", "position": 2, "name": "Journal", "item": "https://www.arkalegion.com/blog" },
+  { "@type": "ListItem", "position": 3, "name": "n8n Workflow Automation: A Practical Guide", "item": "https://www.arkalegion.com/blog/n8n-workflow-automation-guide" }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  { "@type": "Question", "name": "What is n8n?", "acceptedAnswer": { "@type": "Answer", "text": "n8n is an open-source workflow automation platform. It lets you connect apps and APIs through a visual node editor, run JavaScript inside workflows and host everything on your own server." } },
+  { "@type": "Question", "name": "Is n8n free?", "acceptedAnswer": { "@type": "Answer", "text": "n8n is open-source and free to self-host. n8n Cloud (managed hosting) has a free tier with limits and paid plans beyond that. Self-hosting has no per-task cost but requires a server and maintenance." } },
+  { "@type": "Question", "name": "When should I use n8n instead of Zapier?", "acceptedAnswer": { "@type": "Answer", "text": "n8n makes more sense when you need complex branching logic, want to run code inside workflows, need to self-host for data control or find Zapier's per-task pricing unsustainable at your volume." } },
+  { "@type": "Question", "name": "Do I need a developer to use n8n?", "acceptedAnswer": { "@type": "Answer", "text": "For simple workflows connecting supported apps, no. For custom nodes, API integrations with authentication, self-hosting and production reliability, yes — a developer saves significant debugging time." } }
+ ]
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="/arka-logo.svg">
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+<header class="b-top"><a class="b-brand" href="/" aria-label="ARKA home">ARKA</a><nav class="b-nav" aria-label="Main"><a href="/services">Services</a><a href="/work">Work</a><a href="/blog">Journal</a><a href="/about">About</a><a class="b-cta" href="/contact">Contact</a></nav></header>
+<div class="b-hero" aria-hidden="true"><p><span>ARKA Journal</span> &nbsp;/&nbsp; 2026-11-29</p></div>
+<main id="main">
+<article>
+<nav class="b-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog">Journal</a></nav>
+<h1>n8n Workflow Automation: A Practical Guide</h1>
+<p class="b-meta">By ARKA &middot; Published <time datetime="2026-11-29">November 29, 2026</time></p>
+
+<p>n8n is an open-source workflow automation platform that lets you connect apps, APIs and databases through a visual node editor — and write JavaScript when the visual tools run out of road. Unlike Zapier or Make, it runs on your own server, keeps data inside your infrastructure and charges no per-task fees. This guide covers what it is, how it compares to alternatives, when to use it and how to get started.</p>
+
+<h2>What n8n actually does</h2>
+<p>n8n automates multi-step processes by connecting triggers (a form submission, a scheduled time, a webhook from an app) to a chain of actions (read a CRM record, transform some data, send an email, update a spreadsheet). Each step is a node. You drag nodes onto a canvas, wire them together and define what data flows from one to the next.</p>
+<p>The difference from simpler tools is that n8n nodes can contain logic: IF conditions, loops, merge operations and raw JavaScript. That lets you handle the exception cases that break a Zapier zap — the contact already exists in the CRM, the form was submitted with an empty field, the API returned an unexpected status code.</p>
+
+<h2>n8n vs Zapier vs Make: how to choose</h2>
+<p><strong>Zapier</strong> is the easiest starting point. No hosting, no setup, 6,000+ integrations and a large community. The cost scales with the number of tasks — affordable for simple flows, expensive at volume or with complex multi-step workflows.</p>
+<p><strong>Make</strong> (formerly Integromat) handles more complex scenarios than Zapier at a lower cost per operation. Good visual tooling, an HTTP module for direct API calls and reasonable pricing. Runs on Make's servers — your data goes through their infrastructure.</p>
+<p><strong>n8n</strong> is the right choice when you need to self-host (data residency, privacy compliance, internal networks), need custom code inside a workflow, have high volume that makes per-task pricing unsustainable, or need to integrate with internal systems that aren't on anyone's integration list.</p>
+
+<h2>Hosting n8n: self-hosted vs n8n Cloud</h2>
+<p>Self-hosting runs n8n on a server you control — a VPS, a container on your existing infrastructure, or a dedicated cloud instance. It costs the price of the server (typically $5–$20/month for a small instance) and requires someone to maintain it: updates, SSL certificates, backups and monitoring. The benefit is complete data control and no per-task cost.</p>
+<p>n8n Cloud is managed hosting run by the n8n team. No server to maintain, faster to start and covered by n8n's uptime SLA. It has a free tier with limited workflow runs and paid plans from there. For businesses with strict data residency requirements, Cloud may not be appropriate.</p>
+
+<h2>Building your first workflow</h2>
+<p>A good first n8n workflow is something with a clear input, a small number of steps and a measurable output. Lead capture to CRM is a classic: form submitted (trigger) → extract fields (transform) → check if contact exists (IF node) → create or update contact (CRM node) → send confirmation email (Email node).</p>
+<p>Start with n8n's built-in credential management to connect your apps safely. Test each node with real data before wiring the workflow end to end. Use the execution log to see what data each node passed and where failures happen.</p>
+
+<h2>When to hire someone to build in n8n</h2>
+<p>Simple linear flows — trigger, two or three actions, done — are buildable without a developer. Complex workflows with branching logic, custom API integrations, error handling, retry logic, monitoring alerts and production reliability benefit significantly from a developer's involvement. The cost of debugging a half-working production workflow is typically higher than the cost of building it right the first time.</p>
+
+<h2>Key things to know before you start</h2>
+<ul>
+<li>n8n's open-source licence (Sustainable Use License) allows self-hosting for internal use; deploying it as a managed service for external customers requires a commercial licence.</li>
+<li>Webhooks in n8n require the instance to be reachable from the internet on a stable URL — not always straightforward on a home network or behind a corporate firewall.</li>
+<li>n8n's data handling should be reviewed if you're processing personal data under PIPEDA or GDPR — confirm your hosting region and document what the workflow touches.</li>
+<li>Community nodes (third-party nodes not built by n8n) are available but vary in quality. Test before relying on them in production.</li>
+</ul>
+
+<h2>Getting help with n8n in Toronto</h2>
+<p>ARKA builds and maintains n8n automations for Toronto and GTA businesses — custom workflows, API integrations, self-hosted setup and documentation. <a href="/contact">Start with a free strategy call.</a></p>
+
+</article>
+</main>
+<footer class="b-foot"><p>&copy; 2026 ARKA. <a href="/privacy">Privacy</a></p></footer>
+</body>
+</html>
