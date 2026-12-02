@@ -5,40 +5,6 @@
    Tokens · fonts · base · chamfer system · graphics · sections
    ════════════════════════════════════════════════════════════ */
 
-/* Saira (OFL): variable wght 300–650 × wdth 100–112, latin subset.
-   Display uses the semi-expanded width; body stays at normal width. */
-@font-face {
-  font-family: "Saira";
-  src: url("/fonts/saira-latin.woff2") format("woff2");
-  font-weight: 300 650;
-  font-stretch: 100% 112%;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Saira";
-  src: url("/fonts/saira-italic-latin.woff2") format("woff2");
-  font-weight: 300 400;
-  font-stretch: 112%;
-  font-style: italic;
-  font-display: swap;
-}
-/* Metric-matched fallback keeps the swap shift-free */
-@font-face {
-  font-family: "Saira Fallback";
-  src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
-  size-adjust: 103%;
-  ascent-override: 98%;
-  descent-override: 26%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Geist Mono";
-  src: url("/fonts/GeistMono-Variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
 /* Brand wordmark only — subset of the live site's Anurati (A R K A .) */
 @font-face {
   font-family: "Anurati";
@@ -48,20 +14,20 @@
 }
 
 :root {
-  --surface: #f3f4f6;
+  --surface: #f8f8f8;
   --raised: #ffffff;
-  --sunken: #e5e7eb;
-  --ink: #111111;
-  --ink-muted: #4a4e55;
-  --ink-subtle: #5f646c;
-  --line: #b8bcc2;
-  --line-soft: #d3d6da;
+  --sunken: #efefef;
+  --ink: #0a0a0a;
+  --ink-muted: #3d3d3d;
+  --ink-subtle: #6b6b6b;
+  --line: #c0c0c0;
+  --line-soft: #e0e0e0;
   --line-ctl: #7a7f87;
   --signal: #ff3b38;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --pad: 20px;
   --header-h: 76px;
-  --sans: "Saira", "Saira Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   color-scheme: light;
 }
@@ -762,6 +728,176 @@ html.gate-open, html.gate-open body { overflow: hidden; }
 .arka-gate .gate-enter:hover { background-color: #fff; }
 .gate-bar { transition: transform 0.25s linear; }
 
+
+
+/* ── Dark tone overrides ──────────────────────────────────── */
+[data-tone="dark"] {
+  --surface: #060608;
+  --raised: #0f0f12;
+  --ink: #f5f5f7;
+  --ink-muted: #a1a1a6;
+  --ink-subtle: #6e6e73;
+  --line: #2a2a2d;
+  --line-soft: #1f1f22;
+}
+
+/* ── Logos section ────────────────────────────────────────── */
+.logos-sec {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding-block: clamp(80px, 12vw, 140px);
+  background: var(--surface);
+}
+.logos-sec__bg { position: absolute; inset: 0; z-index: 0; }
+.logos-sec__gradient {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom, var(--surface) 0%, var(--surface) 45%, transparent 100%),
+    radial-gradient(ellipse at 50% 120%, #111 0%, var(--surface) 75%);
+  opacity: 0.7;
+}
+.logos-sec__grid-wrap {
+  pointer-events: none;
+  position: absolute;
+  bottom: -10%;
+  left: 50%;
+  height: 55%;
+  width: 100%;
+  transform: translateX(-50%) perspective(300px) rotateX(45deg);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,.5));
+  mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,.5));
+}
+.logos-sec__grid { stroke: rgba(17,17,17,.15); fill: none; }
+.logos-sec__inner { position: relative; z-index: 2; text-align: center; }
+.logos-sec__label { color: var(--ink-subtle); margin-bottom: 48px; }
+.logos-sec__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 40px 48px;
+}
+.logos-sec__row svg, .logos-sec__row > * { opacity: 0.65; transition: opacity 0.3s var(--ease); flex-shrink: 0; }
+.logos-sec__row svg:hover, .logos-sec__row > *:hover { opacity: 1; }
+
+/* ── Portfolio gallery ────────────────────────────────────── */
+.portfolio-grid {
+  columns: 2;
+  gap: 16px;
+}
+@media (min-width: 1024px) {
+  .portfolio-grid { columns: 3; }
+}
+.portfolio-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  break-inside: avoid;
+  margin-bottom: 16px;
+  background: var(--sunken);
+  border-radius: 24px;
+  overflow: hidden;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 20px 50px -20px rgba(0,0,0,.18);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.portfolio-tile:hover { transform: translateY(-3px) scale(1.005); box-shadow: 0 32px 60px -24px rgba(0,0,0,.28); }
+.portfolio-tile__img-wrap { aspect-ratio: 4/3; }
+.portfolio-tile[data-tall] .portfolio-tile__img-wrap { aspect-ratio: 4/5; }
+.portfolio-tile__img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.portfolio-tile:hover .portfolio-tile__img { transform: scale(1.04); }
+.portfolio-tile__overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.72) 0%, transparent 55%);
+  opacity: 0.75;
+  transition: opacity 0.5s var(--ease);
+  display: flex; align-items: flex-end; justify-content: space-between;
+  padding: 20px;
+}
+.portfolio-tile:hover .portfolio-tile__overlay { opacity: 1; }
+.portfolio-tile__meta { color: #f5f5f7; }
+.portfolio-tile__cat {
+  display: block; font-size: 10px; letter-spacing: 0.12em;
+  text-transform: uppercase; opacity: 0.7; margin-bottom: 4px;
+}
+.portfolio-tile__name {
+  display: block; font-size: clamp(15px, 1.4vw, 18px);
+  font-weight: 500; line-height: 1.2; letter-spacing: -0.01em;
+}
+.portfolio-tile__play {
+  flex-shrink: 0;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.15);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  display: grid; place-items: center;
+  color: #fff;
+  transition: transform 0.4s var(--ease), background 0.3s var(--ease);
+}
+.portfolio-tile:hover .portfolio-tile__play { transform: scale(1.1); background: rgba(255,255,255,.25); }
+
+/* Lightbox */
+.portfolio-lb {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(0,0,0,.88);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  display: grid; place-items: center;
+  padding: 16px;
+  animation: lb-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes lb-in { from { opacity: 0; } }
+.portfolio-lb__close {
+  position: absolute; right: 16px; top: 16px;
+  width: 44px; height: 44px;
+  background: rgba(255,255,255,.12);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  color: #f5f5f7; cursor: pointer;
+  transition: background 0.25s var(--ease);
+}
+.portfolio-lb__close:hover { background: rgba(255,255,255,.22); }
+.portfolio-lb__fig {
+  width: 100%; max-width: 1080px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 20px;
+  max-height: 90vh;
+}
+.portfolio-lb__img {
+  width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  border-radius: 20px;
+  background: #111;
+  display: block;
+}
+.portfolio-lb__cap {
+  color: #f5f5f7;
+  text-align: center;
+}
+.portfolio-lb__cat { display: block; color: rgba(245,245,247,.6); margin-bottom: 6px; }
+.portfolio-lb__name { font-size: clamp(18px, 2vw, 24px); font-weight: 600; letter-spacing: -0.02em; margin: 0 0 8px; }
+.portfolio-lb__summary { color: rgba(245,245,247,.7); font-size: 15px; max-width: 52ch; margin: 0 auto 16px; }
+.portfolio-lb__link { display: inline-flex; min-height: 44px; align-items: center; padding: 0 24px; }
+
+/* ── Scene-level portfolio section ────────────────────────── */
+.scene--portfolio { padding-block: clamp(80px, 10vw, 120px); }
+.portfolio-head { margin-bottom: 48px; }
+.portfolio-head .lead { margin-top: 16px; max-width: 50ch; }
+
 /* ── Reduced motion: everything visible, nothing animates ── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -780,23 +916,31 @@ html.gate-open, html.gate-open body { overflow: hidden; }
    Type: Saira semi-expanded display / Saira body / Geist Mono labels.
    Lines: continuous rails, HUD micro-detail, one signal pulse per view.
    ════════════════════════════════════════════════════════════ */
-:root { --display-stretch: 112%; --signal: #ff3b38; --hair: #c6c9ce; }
-body { font-stretch: 100%; letter-spacing: 0.002em; }
+:root { --display-stretch: 100%; --signal: #ff3b38; --hair: #c6c9ce; }
+body { font-stretch: 100%; letter-spacing: 0; }
 
+/* SF Pro display: confident weight, tight tracking */
 .h-hero, .h-page, .h-sec, .h-card, .cbanner__h, .slide__title, .proj-card__title,
 .facts__v, .menu-panel__primary a, .next-proj__link, .wordmark-alt {
-  font-stretch: var(--display-stretch);
-  font-weight: 300;
+  font-stretch: 100%;
+  font-weight: 600;
 }
-.h-hero { letter-spacing: -0.028em; line-height: 1.0; font-size: clamp(2.5rem, 0.8rem + 4vw, 5.4rem); }
-.h-hero em, .h-page em { font-weight: 300; letter-spacing: -0.02em; }
+.h-hero { letter-spacing: -0.025em; line-height: 1.03; font-size: clamp(2.5rem, 0.8rem + 4vw, 5.4rem); }
+.h-hero em, .h-page em { font-weight: 600; letter-spacing: -0.02em; }
 .h-page { letter-spacing: -0.026em; }
 .h-sec { letter-spacing: -0.022em; }
-.h-sec strong { font-weight: 600; }
-.h-mini, .svc-card__title, .timeline__t, .uses dt, .faq__item summary { font-stretch: 106%; font-weight: 550; letter-spacing: -0.005em; }
-.navlink { font-stretch: 106%; font-weight: 450; font-size: 14.5px; letter-spacing: 0.01em; }
-.btn { font-stretch: 106%; font-weight: 500; letter-spacing: 0.01em; }
-.facts__v { font-weight: 400; letter-spacing: -0.02em; }
+.h-sec strong { font-weight: 700; }
+/* Dune atmosphere: eyebrow / label — spaced, uppercase, cold */
+.eyebrow, .label {
+  letter-spacing: 0.10em;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.h-mini, .svc-card__title, .timeline__t, .uses dt, .faq__item summary { font-stretch: 100%; font-weight: 600; letter-spacing: -0.005em; }
+.navlink { font-stretch: 100%; font-weight: 500; font-size: 14.5px; letter-spacing: 0.005em; }
+.btn { font-stretch: 100%; font-weight: 500; letter-spacing: 0.01em; }
+.facts__v { font-weight: 500; letter-spacing: -0.02em; }
 .label { font-size: 11.5px; letter-spacing: 0.09em; font-weight: 450; }
 .timeline__n, .crumbs, .carousel__markers, .site-footer__legal a, .chip, .menu-panel__n { font-family: var(--mono); }
 .crumbs { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }

@@ -1,27 +1,23 @@
 /* ════════════════════════════════════════════════════════════
-   Phones (≤ 767px). Loaded last so it wins over index/polish/v8.
-   1. One navigation: the ☰ menu. The floating bottom dock duplicated it
-      and sat on top of copy, cards and CTAs on every page.
-   2. The fixed header gets its own backdrop, so headings never scroll
-      underneath the logo / menu pills and collide with them.
-   3. Shorter pinned openings: 2.3 screens of scrolling per heading was
-      reading as dead space on a phone.
-   4. No scroll-driven blur on text (looked broken mid-transition and is
-      expensive on mobile GPUs) — see airlock-spaceship-hero.tsx.
-   5. Closing banner: the moon sits below the copy, not under it.
+   Mobile — comprehensive overhaul for best-in-class phone UX.
+   SF Pro system stack, liquid glass, Dune atmosphere.
+   Loaded last so these rules win.
    ════════════════════════════════════════════════════════════ */
 
 @media (max-width: 767px) {
-  /* 1 — single nav */
+
+  /* ── 1 · Base / overflow safety ────────────────────────── */
+  .scene, .home > *, section { overflow-x: clip; }
+
+  /* ── 2 · Single nav — hide the floating LiquidNavbar dock ─ */
   .gnav__bar,
   .gnav__bar.site-header__nav { display: none !important; }
 
-  /* 2 — header backdrop (tone-aware) */
+  /* ── 3 · Header: solid backdrop, tone-aware ─────────────── */
   .gnav.site-header::before {
     content: "";
     position: absolute;
-    left: 0; right: 0;
-    top: -10px;
+    left: 0; right: 0; top: -10px;
     height: calc(48px + 10px + 26px);
     z-index: -1;
     pointer-events: none;
@@ -29,27 +25,129 @@
     -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent);
     mask-image: linear-gradient(to bottom, #000 76%, transparent);
   }
-  .gnav.site-header[data-tone="light"]::before {
-    background: #f5f5f7;
-  }
-  /* the pills no longer need to fight for contrast on their own */
+  .gnav.site-header[data-tone="light"]::before { background: #f8f8f8; }
   .gnav__brand { padding: 0 16px 0 12px; }
 
-  /* 3 — shorter pinned openings */
+  /* ── 4 · Hero ───────────────────────────────────────────── */
+  .h-hero {
+    font-size: clamp(2.1rem, 10vw, 3rem);
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+  .hero__content { padding-top: calc(var(--header-h) + 36px); padding-bottom: 32px; }
+  .hero__ctas { gap: 16px 20px; margin-top: 28px; }
+  .hero__copy { font-size: 16px; max-width: 36ch; }
+
+  /* Moon: scale down on small screens, center it */
+  .hero__moon { width: clamp(360px, 90vw, 540px); left: 50%; transform: translateX(-50%); top: 4%; }
+  .hero__sphere { left: 18%; top: 32%; }
+
+  /* ── 5 · Services ───────────────────────────────────────── */
+  .svc-grid { grid-template-columns: 1fr; }
+  .svc-card { min-height: 0; }
+  /* Scene service beats: stack full-width */
+  .svc-beats { width: 100%; }
+  .svc-beat { width: 100% !important; }
+
+  /* ── 6 · Shorter pinned openings ────────────────────────── */
   .js .op--orbit, .js .op--warp, .js .op--descent { height: 140svh; }
   .js .op--detail { height: 118svh; }
   .op__stage { padding-bottom: 56px; }
 
-  /* 5 — closing banner: copy first, moon tucked into the corner behind the button row */
+  /* ── 7 · Portfolio grid: single column on phones ────────── */
+  .portfolio-grid { columns: 1; gap: 12px; }
+  .portfolio-tile { margin-bottom: 12px; border-radius: 18px; }
+  .portfolio-tile__name { font-size: 15px; }
+
+  /* ── 8 · Logos section ──────────────────────────────────── */
+  .logos-sec__row { gap: 28px 32px; }
+  .logos-sec__row > * { opacity: 0.7; }
+
+  /* ── 9 · Studio numerals ────────────────────────────────── */
+  .numerals { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+  /* ── 10 · Timeline: vertical ────────────────────────────── */
+  .timeline { grid-template-columns: 1fr; gap: 26px; padding-top: 0; }
+  .timeline::before { left: 6.5px; right: auto; top: 8px; bottom: 8px; width: 1px; height: auto; }
+  .timeline__step { display: grid; grid-template-columns: 14px 1fr; column-gap: 20px; }
+  .timeline__step .signal-node { grid-row: 1 / span 3; margin-top: 2px; }
+  .timeline__n { margin-top: 0; }
+  .timeline__t, .timeline__d { grid-column: 2; }
+  .timeline__tail { display: none; }
+
+  /* ── 11 · Closing banner ────────────────────────────────── */
+  .cbanner { grid-template-columns: 1fr; padding: 30px 24px 32px; gap: 18px; }
+  .cbanner__sep { display: none; }
+  .cbanner__logo { width: 52px; height: 52px; }
   .cbanner__moon picture { width: 220px; right: -90px; bottom: -110px; top: auto; opacity: 0.55; }
   .cbanner__text, .cbanner__btn { position: relative; z-index: 2; }
   .cbanner__text p { max-width: 30ch; }
 
-  /* tables in articles scroll inside themselves instead of being clipped */
+  /* ── 12 · Touch targets — 44px min everywhere ───────────── */
+  .pill, .btn, .playlink, .navlink, .svc-beat__link, a.svc-beat__link {
+    min-height: 44px;
+  }
+  .site-footer a { display: inline-block; padding-block: 8px; }
+  .menu-btn { width: 44px; height: 44px; }
+
+  /* ── 13 · Typography ceilings ───────────────────────────── */
+  .h-sec { font-size: clamp(1.6rem, 7vw, 2rem); }
+  .h-card { font-size: clamp(1.2rem, 5vw, 1.5rem); }
+  .h-mini, .svc-beat__t { font-size: 18px; }
+  .lead { font-size: 15px; }
+  .eyebrow { font-size: 10px; letter-spacing: 0.1em; }
+
+  /* ── 14 · Section padding ───────────────────────────────── */
+  .scene { padding-block: clamp(60px, 12vw, 80px); }
+  .scene--portfolio { padding-block: 60px 72px; }
+  .logos-sec { padding-block: 64px; }
+
+  /* ── 15 · Footer ────────────────────────────────────────── */
+  .site-footer__top { grid-template-columns: 1fr; gap: 14px; justify-items: start; }
+  .site-footer__nav { gap: 26px; flex-wrap: wrap; }
+  .site-footer__mail { justify-self: start; }
+  .site-footer__bottom { flex-direction: column; align-items: flex-start; }
+  .site-footer__loc { display: block; margin: 4px 0 0; }
+
+  /* ── 16 · Card grids ────────────────────────────────────── */
+  .card-grid--4, .card-grid--3 { grid-template-columns: 1fr; }
+  .proj-grid { grid-template-columns: 1fr; }
+  .proj-card { min-height: 260px; padding: 24px; }
+  .svc-row__caps { grid-template-columns: 1fr; padding-top: 8px; }
+  .cform__row { grid-template-columns: 1fr; }
+  .contact-form-panel { padding: 26px 20px 28px; }
+  .uses__item { grid-template-columns: 1fr; gap: 4px; }
+
+  /* ── 17 · Page hero ─────────────────────────────────────── */
+  .page-hero { padding-top: calc(var(--header-h) + 48px); padding-bottom: 56px; }
+  .next-proj { flex-direction: column; align-items: flex-start; }
+  .nf__moon { width: 320px; right: -140px; top: -40px; opacity: 0.5; }
+
+  /* ── 18 · Facts grid ────────────────────────────────────── */
+  .facts { grid-template-columns: repeat(2, 1fr); row-gap: 24px; }
+  .facts__item:nth-child(3) { border-left: 0; padding-left: 0; }
+
+  /* ── 19 · Tables in articles ────────────────────────────── */
   .prose table, article table {
     display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
   }
 
-  /* comfortable tap targets */
-  .site-footer a { display: inline-block; padding-block: 6px; }
+  /* ── 20 · Lightbox on phones ────────────────────────────── */
+  .portfolio-lb { padding: 12px; }
+  .portfolio-lb__img { max-height: 55vh; border-radius: 14px; }
+  .portfolio-lb__name { font-size: 17px; }
+  .portfolio-lb__summary { font-size: 14px; }
+  .portfolio-lb__link { font-size: 14px; }
+}
+
+/* Tablets: 2-col portfolio grid */
+@media (min-width: 480px) and (max-width: 767px) {
+  .portfolio-grid { columns: 2; }
+  .portfolio-tile { margin-bottom: 12px; }
+}
+
+@media (max-width: 360px) {
+  .label { gap: 10px; }
+  .hero__ctas .btn { width: 100%; }
+  .h-hero { font-size: clamp(1.8rem, 9vw, 2.4rem); }
 }

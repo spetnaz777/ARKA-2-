@@ -11,6 +11,8 @@ import { ShowreelButton } from "../components/Showreel";
 import AirlockHero from "../components/ui/airlock-spaceship-hero";
 import { lazy, Suspense } from "react";
 const BlackHole = lazy(() => import("../components/ui/blackhole-hero-section"));
+import { PortfolioGallery } from "../components/ui/portfolio-gallery";
+const LogosSection = lazy(() => import("../components/ui/logos-section"));
 
 /* Black hole behind the closing CTA: mounted only near the viewport and only on
    capable devices; everyone else keeps the horizon loop. */
@@ -455,6 +457,27 @@ function Closing() {
   );
 }
 
+
+/* ── Portfolio Scene ─────────────────────────────────────── */
+function PortfolioScene() {
+  const scene = useRef<HTMLElement>(null);
+  useScene(scene, { mode: "enter" });
+  return (
+    <section ref={scene} className="scene scene--portfolio" aria-labelledby="portfolio-h">
+      <div className="container">
+        <Reveal className="portfolio-head">
+          <p className="eyebrow">Portfolio</p>
+          <h2 id="portfolio-h" className="h-sec">Work that speaks.</h2>
+          <p className="lead">Every site we build is a proof of concept — that great design, real performance and clear messaging can sell a business without saying a word.</p>
+        </Reveal>
+        <Reveal>
+          <PortfolioGallery projects={PROJECTS} />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     <div className="home home--v4">
@@ -473,6 +496,8 @@ export default function Home() {
       <Services />
       <Film />
       <Work />
+      <PortfolioScene />
+      <Suspense fallback={null}><LogosSection /></Suspense>
       <Studio />
       <Process />
       <AirlockHero
