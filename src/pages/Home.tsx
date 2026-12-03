@@ -5,14 +5,32 @@ import { CircuitFrame, HudBrackets, Icon, Place, Readout, SignalNode, TickRuler,
 import { Link } from "../lib/router";
 import { Carousel } from "../components/Carousel";
 import { LazyVideo, PaleImage } from "../components/media";
-import { Decode, useHeroParallax, useScene } from "../components/fx";
+import { Decode, useScene } from "../components/fx";
 import { Terminal } from "../components/Terminal";
 import { ShowreelButton } from "../components/Showreel";
 import AirlockHero from "../components/ui/airlock-spaceship-hero";
+import { ImageStreamHero } from "../components/ui/image-stream-hero";
+import { Logo } from "../components/Logo";
 import { lazy, Suspense } from "react";
 const BlackHole = lazy(() => import("../components/ui/blackhole-hero-section"));
 import { PortfolioGallery } from "../components/ui/portfolio-gallery";
 const LogosSection = lazy(() => import("../components/ui/logos-section"));
+
+const CDN = "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev";
+const STREAM_IMAGES = [
+  { src: "/media/moon-real-1600.webp" },
+  { src: `${CDN}/stock-images/767d99bb371a54d0d36751e8cecae43c.jpg` },
+  { src: "/media/pale-img-monolith-1200.webp" },
+  { src: `${CDN}/gradients/moon/moon-grade-03.png` },
+  { src: `${CDN}/stock-images/821d815affa6496c39cbdeeec7a84603.jpg` },
+  { src: "/media/pale-img-corridor-1200.webp" },
+  { src: `${CDN}/gradients/hero_gradient/hero-gradients-01.png` },
+  { src: `${CDN}/stock-images/937438c560ada1c83317f2c11b3454b0.jpg` },
+  { src: "/media/pale-img-hall-1200.webp" },
+  { src: `${CDN}/gradients/moon/moon-grade-05.png` },
+  { src: "/media/pale-deep-black-hero-1200.webp" },
+  { src: `${CDN}/stock-images/ddcbee38be8b7274e19e132d7ab35b53.jpg` },
+];
 
 /* Black hole behind the closing CTA: mounted only near the viewport and only on
    capable devices; everyone else keeps the horizon loop. */
@@ -120,42 +138,12 @@ function WordSwap({ words }: { words: string[] }) {
   );
 }
 
-/* ── Scene 1 · Hero ─────────────────────────────────────── */
+/* ── Scene 1 · Hero — ImageStream corridor, no WebGL ────────── */
 function Hero() {
   const scene = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
   useScene(scene, { mode: "pin" });
-  useHeroParallax(stage);
-  // WebGL signature (lazy, capability-gated; the static moon is the fallback)
-  useEffect(() => {
-    const hero = stage.current;
-    const sc = scene.current;
-    const canvas = hero?.querySelector<HTMLCanvasElement>(".hero__gl");
-    if (!hero || !sc || !canvas) return;
-    const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
-    const lowPower = (navigator.hardwareConcurrency || 8) < 4 || (nav.deviceMemory ?? 8) < 4 || nav.connection?.saveData;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || lowPower) return;
-    let stop = () => {};
-    let cancelled = false;
-    const go = () => {
-      import("../components/heroGL").then(({ startHeroGL }) => {
-        if (cancelled) return;
-        // assemble the moon only while the gate still covers the hero;
-        // otherwise add the cloud and rings without hiding the visible moon
-        const assemble = document.documentElement.classList.contains("intro-pending");
-        hero.classList.add(assemble ? "gl-on" : "gl-lite");
-        stop = startHeroGL(canvas, hero, sc, assemble);
-      });
-    };
-    const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
-    const id = ric ? ric(go, { timeout: 1200 }) : window.setTimeout(go, 400);
-    return () => {
-      cancelled = true;
-      if (!ric) window.clearTimeout(id);
-      stop();
-    };
-  }, []);
-  // intro (construct → unmask, ≈1.4s) waits for the gate; any input skips it
+
+  // skip intro on first user input
   useEffect(() => {
     const html = document.documentElement;
     const skip = () => html.classList.add("intro-skip");
@@ -168,59 +156,33 @@ function Hero() {
     window.addEventListener("pointerdown", skip, { once: true });
     window.addEventListener("wheel", skip, { once: true, passive: true });
     const t = window.setTimeout(off, 4000);
-    return () => {
-      window.clearTimeout(t);
-      off();
-    };
+    return () => { window.clearTimeout(t); off(); };
   }, []);
 
   return (
     <section ref={scene} className="scene scene--hero" data-tone="dark" aria-labelledby="hero-h">
-      <div ref={stage} className="stage hero">
-        <div className="scangrid" aria-hidden="true" />
-        <Lines
-          scrub={false}
-          top="t126"
-          traces={[
-            { pts: "l40,t126 l80,t86 c-360,t86", tone: "line" },
-            { pts: "c+360,t86 r-80,t86 r-40,t126", tone: "line" },
-            { pts: "l40,b-120 l80,b-80 c-240,b-80", tone: "line", pulse: true },
-            { pts: "c-240,b-80 c-200,b-40 c+40,b-40", tone: "faint" },
-          ]}
-          nodes={[{ at: "c-360,t86" }, { at: "c+360,t86" }, { at: "c-240,b-80", kind: "dot" }, { at: "l40,t126" }, { at: "r-40,t126" }]}
-          readout="SYS.01 · N 43.65° / W 79.38°"
-          readoutAt="L+0,b-118"
-          ruler="r-58,t300"
-        />
+      <div className="stage hero">
+        {/* ── Corridor background ── */}
         <div className="hero__art" aria-hidden="true">
-          <div className="bgfield bgfield--hero" />
-          <div className="hero__moon">
-            <div className="hero__moon-inner">
-              <picture>
-                <source media="(max-width: 700px)" srcSet="/media/moon-real-900.avif" type="image/avif" />
-                <source media="(max-width: 700px)" srcSet="/media/moon-real-900.webp" type="image/webp" />
-                <source srcSet="/media/moon-real-1600.avif" type="image/avif" />
-                <img src="/media/moon-real-1600.webp" alt="" width={1600} height={1600} fetchPriority="high" decoding="async" />
-              </picture>
-              <canvas className="hero__gl" aria-hidden="true" />
-              <span className="hero__light" />
-              <span className="hero__shade" />
-            </div>
+          <ImageStreamHero
+            images={STREAM_IMAGES}
+            cards={8}
+            speed={22}
+            axis={50}
+            className="hero__stream"
+          />
+          {/* ARKA mark centred in the vanishing point */}
+          <div className="hero__stream-mark">
+            <Logo className="hero__stream-logo" />
           </div>
-          <div className="hero__orbit">
-            <div className="hero__sphere">
-              <img src="/media/sphere-260.webp" alt="" width={260} height={260} decoding="async" />
-            </div>
-          </div>
-          {/* the single technical accent: a trace that emerges from the moon and leads on */}
-          <svg className="hero__trace" viewBox="0 0 200 600" preserveAspectRatio="xMidYMin meet" fill="none">
-            <path d="M100 0 V300 L60 340 V600" pathLength={1} />
-            <circle cx="100" cy="0" r="3.5" />
-          </svg>
+          {/* Radial vignette so the content is always readable */}
+          <div className="hero__stream-scrim" />
         </div>
 
         <div className="container hero__content">
-          <p className="eyebrow hero__label"><Decode text="ARKA · AI STUDIO · EST. GTA" hover={false} /></p>
+          <p className="eyebrow hero__label">
+            <Decode text="ARKA · AI STUDIO · EST. GTA" hover={false} />
+          </p>
           <h1 id="hero-h" className="h-hero">
             <span className="h-hero__line"><span className="h-hero__in">AI, Software &amp;</span></span>{" "}
             <span className="h-hero__line"><em className="h-hero__in sweep">Digital Growth.</em></span>

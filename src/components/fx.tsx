@@ -375,9 +375,7 @@ export function useScene(
    displacement refraction filter (html.refract). */
 export function useGlass() {
   useEffect(() => {
-    const ua = navigator.userAgent;
-    const refract = /Chrome\/|Chromium\/|Edg\//.test(ua) && !!(CSS as unknown as { supports?: (a: string, b: string) => boolean }).supports?.("backdrop-filter", "url(#a)");
-    if (refract) document.documentElement.classList.add("refract");
+    // SVG displacement refraction removed — was tripling repaint cost on scroll
     if (!finePointer() || reduced()) return;
     let active: HTMLElement | null = null;
     let raf = 0;
@@ -417,14 +415,14 @@ export function useGlass() {
   }, []);
 }
 
+import { ArkaGlassDistortionFilter } from "./ui/liquid-glass";
+
 export function GlassDefs() {
   return (
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
-      <filter id="glass-refract" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.004 0.012" numOctaves="2" seed="11" result="n" />
-        <feGaussianBlur in="n" stdDeviation="3" result="s" />
-        <feDisplacementMap in="SourceGraphic" in2="s" scale="38" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
+      <defs>
+        <ArkaGlassDistortionFilter />
+      </defs>
     </svg>
   );
 }

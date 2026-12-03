@@ -34,14 +34,19 @@
     letter-spacing: -0.04em;
     line-height: 1.0;
     font-weight: 700;
+    color: #fff;
   }
-  .hero__content { padding-top: calc(var(--header-h) + 36px); padding-bottom: 32px; }
+  .scene--hero .hero { min-height: 100dvh; }
+  .scene--hero .hero__content {
+    padding-top: calc(var(--header-h) + 48px);
+    padding-bottom: 40px;
+    z-index: 4;
+  }
+  .scene--hero .hero__copy { color: rgba(255,255,255,0.72) !important; font-size: 17px; max-width: 36ch; }
   .hero__ctas { gap: 14px 18px; margin-top: 32px; }
-  .hero__copy { font-size: 17px; max-width: 36ch; }
-
-  /* Moon: scale down on small screens, center it */
-  .hero__moon { width: clamp(360px, 90vw, 540px); left: 50%; transform: translateX(-50%); top: 4%; }
-  .hero__sphere { left: 18%; top: 32%; }
+  /* Stream logo: smaller on phones */
+  .hero__stream-logo { width: 56px !important; height: 56px !important; }
+  .hero__stream-mark { top: 44% !important; }
 
   /* ── 5 · Services ───────────────────────────────────────── */
   .svc-grid { grid-template-columns: 1fr; }
@@ -51,8 +56,8 @@
   .svc-beat { width: 100% !important; }
 
   /* ── 6 · Shorter pinned openings ────────────────────────── */
-  .js .op--orbit, .js .op--warp, .js .op--descent { height: 140svh; }
-  .js .op--detail { height: 118svh; }
+  .js .op--orbit, .js .op--warp, .js .op--descent { height: 140dvh; }
+  .js .op--detail { height: 118dvh; }
   .op__stage { padding-bottom: 56px; }
 
   /* ── 7 · Portfolio grid: single column on phones ────────── */
