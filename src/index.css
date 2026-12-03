@@ -1090,7 +1090,7 @@ a:hover > .edge > span, a:focus-visible > .edge > span { transform: none; }
 .label span:nth-child(2) { color: #a3a8af; }
 
 /* Frosted nav: transparent at rest, Apple-like material on scroll */
-.site-header { transition: background-color 0.5s var(--ease), box-shadow 0.5s var(--ease), height 0.5s var(--ease), backdrop-filter 0.5s var(--ease); }
+.site-header { transition: background-color 0.5s var(--ease), box-shadow 0.5s var(--ease), height 0.5s var(--ease); }
 .site-header.is-scrolled { background: rgba(243, 244, 246, 0.72); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 0.5px 0 rgba(17, 17, 17, 0.16); height: 64px; }
 .site-header.is-scrolled .wordmark__mark { width: 28px; height: 28px; }
 
@@ -2162,16 +2162,11 @@ svg.lines,
   opacity: 0.65;
 }
 
-/* 16 · Glass material: pump up the premium */
-.glass {
-  -webkit-backdrop-filter: blur(20px) saturate(1.8) brightness(1.05) !important;
-  backdrop-filter: blur(20px) saturate(1.8) brightness(1.05) !important;
-}
+/* 16 · Glass: refined rim highlight — no blur override, keeps compositor
+   layer count under 8 so the page stays at 60fps. */
 .glass--dark {
-  --tint: rgba(14, 14, 18, 0.5) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(1.9) !important;
-  backdrop-filter: blur(24px) saturate(1.9) !important;
-  box-shadow: inset 0 1px 1px rgba(255,255,255,.18), inset 0 0 0 1px rgba(255,255,255,.10), 0 32px 64px -32px rgba(0,0,0,.7) !important;
+  --tint: rgba(14, 14, 18, 0.46);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.09), 0 24px 48px -24px rgba(0,0,0,.65);
 }
 
 /* 17 · Hero content: more top space on desktop */
