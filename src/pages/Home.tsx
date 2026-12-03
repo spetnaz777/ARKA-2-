@@ -9,28 +9,11 @@ import { Decode, useScene } from "../components/fx";
 import { Terminal } from "../components/Terminal";
 import { ShowreelButton } from "../components/Showreel";
 import AirlockHero from "../components/ui/airlock-spaceship-hero";
-import { ImageStreamHero } from "../components/ui/image-stream-hero";
-import { Logo } from "../components/Logo";
 import { lazy, Suspense } from "react";
 const BlackHole = lazy(() => import("../components/ui/blackhole-hero-section"));
 import { PortfolioGallery } from "../components/ui/portfolio-gallery";
 const LogosSection = lazy(() => import("../components/ui/logos-section"));
 
-const CDN = "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev";
-const STREAM_IMAGES = [
-  { src: "/media/moon-real-1600.webp" },
-  { src: `${CDN}/stock-images/767d99bb371a54d0d36751e8cecae43c.jpg` },
-  { src: "/media/pale-img-monolith-1200.webp" },
-  { src: `${CDN}/gradients/moon/moon-grade-03.png` },
-  { src: `${CDN}/stock-images/821d815affa6496c39cbdeeec7a84603.jpg` },
-  { src: "/media/pale-img-corridor-1200.webp" },
-  { src: `${CDN}/gradients/hero_gradient/hero-gradients-01.png` },
-  { src: `${CDN}/stock-images/937438c560ada1c83317f2c11b3454b0.jpg` },
-  { src: "/media/pale-img-hall-1200.webp" },
-  { src: `${CDN}/gradients/moon/moon-grade-05.png` },
-  { src: "/media/pale-deep-black-hero-1200.webp" },
-  { src: `${CDN}/stock-images/ddcbee38be8b7274e19e132d7ab35b53.jpg` },
-];
 
 /* Black hole behind the closing CTA: mounted only near the viewport and only on
    capable devices; everyone else keeps the horizon loop. */
@@ -138,12 +121,11 @@ function WordSwap({ words }: { words: string[] }) {
   );
 }
 
-/* ── Scene 1 · Hero — ImageStream corridor, no WebGL ────────── */
+/* ── Scene 1 · Hero ────────────────────────────────────────── */
 function Hero() {
   const scene = useRef<HTMLElement>(null);
   useScene(scene, { mode: "pin" });
 
-  // skip intro on first user input
   useEffect(() => {
     const html = document.documentElement;
     const skip = () => html.classList.add("intro-skip");
@@ -162,27 +144,21 @@ function Hero() {
   return (
     <section ref={scene} className="scene scene--hero" data-tone="dark" aria-labelledby="hero-h">
       <div className="stage hero">
-        {/* ── Corridor background ── */}
         <div className="hero__art" aria-hidden="true">
-          <ImageStreamHero
-            images={STREAM_IMAGES}
-            cards={8}
-            speed={22}
-            axis={50}
-            className="hero__stream"
-          />
-          {/* ARKA mark centred in the vanishing point */}
-          <div className="hero__stream-mark">
-            <Logo className="hero__stream-logo" />
+          {/* Moon — CSS-only, no WebGL */}
+          <div className="hero__moon-bg">
+            <picture>
+              <source media="(max-width: 700px)" srcSet="/media/moon-real-900.avif" type="image/avif" />
+              <source media="(max-width: 700px)" srcSet="/media/moon-real-900.webp" type="image/webp" />
+              <source srcSet="/media/moon-real-1600.avif" type="image/avif" />
+              <img src="/media/moon-real-1600.webp" alt="" width={1600} height={1600} fetchPriority="high" decoding="async" />
+            </picture>
           </div>
-          {/* Radial vignette so the content is always readable */}
-          <div className="hero__stream-scrim" />
+          <div className="hero__bg-scrim" />
         </div>
 
         <div className="container hero__content">
-          <p className="eyebrow hero__label">
-            <Decode text="ARKA · AI STUDIO · EST. GTA" hover={false} />
-          </p>
+          <p className="eyebrow hero__label"><Decode text="ARKA · AI STUDIO · EST. GTA" hover={false} /></p>
           <h1 id="hero-h" className="h-hero">
             <span className="h-hero__line"><span className="h-hero__in">AI, Software &amp;</span></span>{" "}
             <span className="h-hero__line"><em className="h-hero__in sweep">Digital Growth.</em></span>

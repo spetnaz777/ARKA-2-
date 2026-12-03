@@ -785,18 +785,17 @@ html.gate-open, html.gate-open body { overflow: hidden; }
 
 /* ── Portfolio gallery ────────────────────────────────────── */
 .portfolio-grid {
-  columns: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 @media (min-width: 1024px) {
-  .portfolio-grid { columns: 3; }
+  .portfolio-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 }
 .portfolio-tile {
   position: relative;
   display: block;
   width: 100%;
-  break-inside: avoid;
-  margin-bottom: 16px;
   background: var(--sunken);
   border-radius: 24px;
   overflow: hidden;
@@ -1099,25 +1098,28 @@ a:hover > .edge > span, a:focus-visible > .edge > span { transform: none; }
 .stage { position: relative; }
 .home--v4 .hero__frame { display: none; }
 
-/* Hero — ImageStream corridor */
-/* Force the stream hero to always be full-bleed absolute, overriding responsive layout rules */
+/* Hero — CSS-only moon background */
 .scene--hero .hero { min-height: 100svh; display: flex !important; flex-direction: row !important; align-items: center; overflow: hidden; position: relative; }
 .scene--hero .hero__art { position: absolute !important; inset: 0 !important; height: auto !important; order: unset !important; overflow: hidden; z-index: 1; }
-.hero__stream { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
-.hero__stream-mark {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  z-index: 2; pointer-events: none;
+/* Moon: right-side, slow float, masked edges */
+.hero__moon-bg {
+  position: absolute; right: -6vw; top: 50%; transform: translateY(-50%);
+  width: min(72vw, 920px); aspect-ratio: 1 / 1;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 55%, transparent 72%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 55%, transparent 72%);
+  animation: hero-moon-float 18s ease-in-out infinite;
 }
-.hero__stream-logo {
-  width: clamp(72px, 10vw, 120px); height: clamp(72px, 10vw, 120px);
-  color: #fff; opacity: 0.82;
-  filter: drop-shadow(0 0 32px rgba(255,255,255,0.35)) drop-shadow(0 2px 8px rgba(0,0,0,0.6));
+.hero__moon-bg img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+@keyframes hero-moon-float {
+  0%, 100% { transform: translateY(calc(-50% + 0px)); }
+  50%       { transform: translateY(calc(-50% - 18px)); }
 }
-.hero__stream-scrim {
-  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+/* Scrim: left side solid → transparent, top/bottom fade */
+.hero__bg-scrim {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background:
-    radial-gradient(circle at 50% 50%, transparent 18%, rgba(0,0,0,0.42) 55%, rgba(0,0,0,0.70) 100%),
-    linear-gradient(to bottom, rgba(0,0,0,0.22) 0%, transparent 18%, transparent 56%, rgba(0,0,0,0.65) 100%);
+    linear-gradient(to right, #06070a 26%, rgba(6,7,10,0.7) 50%, transparent 72%),
+    linear-gradient(to bottom, rgba(6,7,10,0.5) 0%, transparent 14%, transparent 80%, rgba(6,7,10,0.65) 100%);
 }
 .scene--hero .hero__content { padding-top: calc(var(--header-h) + 40px); padding-bottom: 96px; position: relative; z-index: 4; order: unset !important; }
 .scene--hero .hero__copy { font-size: clamp(17px, 0.8rem + 0.5vw, 21px); max-width: 26em; margin-top: 34px; color: rgba(255,255,255,0.72); }

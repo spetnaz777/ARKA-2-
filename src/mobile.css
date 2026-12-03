@@ -61,8 +61,8 @@
   .op__stage { padding-bottom: 56px; }
 
   /* ── 7 · Portfolio grid: single column on phones ────────── */
-  .portfolio-grid { columns: 1; gap: 12px; }
-  .portfolio-tile { margin-bottom: 12px; border-radius: 18px; }
+  .portfolio-grid { grid-template-columns: 1fr; gap: 12px; }
+  .portfolio-tile { border-radius: 18px; }
   .portfolio-tile__name { font-size: 15px; }
 
   /* ── 8 · Logos section ──────────────────────────────────── */
@@ -150,8 +150,7 @@
 
 /* Tablets: 2-col portfolio grid */
 @media (min-width: 480px) and (max-width: 767px) {
-  .portfolio-grid { columns: 2; }
-  .portfolio-tile { margin-bottom: 12px; }
+  .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 360px) {
