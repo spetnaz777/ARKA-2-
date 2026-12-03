@@ -4,6 +4,7 @@ import App from "./App";
 import "./index.css";
 import "./polish.css";
 import "./mobile.css";
+import "./redesign.css";
 
 const root = document.getElementById("root")!;
 const app = (

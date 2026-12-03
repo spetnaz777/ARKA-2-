@@ -70,3 +70,9 @@ Photographer is listed where known; for the rest the source ID below resolves to
 | v8/web-laptop | Web scrub frame / services chapter | https://images.unsplash.com/photo-1517694712202-14dd9538aa97 | Clément Hélardot |
 | v8/mkt-growth | Marketing problem stage | https://images.unsplash.com/photo-1543286386-713bdd548da4 | Isaac Smith |
 | v8/con-strategy | Consulting scrub frame / services chapter | https://images.unsplash.com/photo-1557804506-669a67965ba0 | see source |
+
+## Hero corridor stills (public/media/stream/s01–s12.webp)
+Desaturated 720×1000 crops of images already credited above:
+s01 v8/launch · s02 v8/orbit-night · s03 stock-earthrise · s04 v8/nebula · s05 v8/con-circuit · s06 stock-light-corridor ·
+s07 v8/orbit-day · s08 stock-towers-up · s09 v8/ai-network · s10 stock-glass-tower · s11 stock-peak-clouds · s12 pale-img-space.
+Portfolio screenshots (public/media/shots/*-desktop.webp) are captures of ARKA's own client builds.

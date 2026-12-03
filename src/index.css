@@ -1153,7 +1153,7 @@ a:hover > .edge > span, a:focus-visible > .edge > span { transform: none; }
 @keyframes art-in { from { opacity: 0; transform: scale(1.04); } }
 html.intro-pending .h-hero__in, html.intro-pending .hero__label, html.intro-pending .hero__copy,
 html.intro-pending .hero__ctas, html.intro-pending .scene--hero .hero__art { animation-play-state: paused; }
-html.intro-skip .scene--hero *, html.intro-skip .scene--hero .hero__art { animation-delay: 0s !important; animation-duration: 0.01s !important; }
+html.intro-skip .h-hero__in, html.intro-skip .hero__label, html.intro-skip .hero__copy, html.intro-skip .hero__ctas { animation-delay: 0s !important; animation-duration: 0.01s !important; }
 html.intro-skip .hero__orbit { animation-duration: 30s !important; }
 html.intro-skip .hero__scroll span { animation-duration: 2.4s !important; }
 
@@ -2033,21 +2033,10 @@ html.intro-skip .scene--hero .hero__orbit { animation-duration: 16s, 8s !importa
    Remove sci-fi HUD decoration; keep moon, black hole, airlock.
    ════════════════════════════════════════════════════════════ */
 
-/* 1 · Hide circuit lines, HUD brackets, terminal, scan grid, readouts */
-svg.lines,
-.stage > .lines,
-.scene > .lines,
-.band > .lines { display: none !important; }
-
-.hud,
-.hud-brackets { display: none !important; }
-
+/* 1 · Terminal and scan grid stay off (cyber lines, HUD and readouts are back: redesign.css) */
 .term { display: none !important; }
 
 .scangrid { display: none !important; }
-
-.readout,
-[class*="readout"] { display: none !important; }
 
 /* 2 · Section breathing room — Apple-level padding */
 .scene { padding-block: clamp(96px, 12vw, 160px); }

@@ -4,7 +4,7 @@ import { GridPattern } from "./grid-pattern";
 export default function LogosSection() {
   return (
     <section
-      className="logos-sec"
+      className="logos-sec" data-tone="light"
       aria-label="Tools behind every ARKA build"
     >
       {/* perspective grid floor */}

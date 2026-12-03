@@ -45,10 +45,10 @@ export function Carousel({ projects, intro }: { projects: Project[]; intro?: Rea
       <div className="carousel__left">
       {intro}
       <div className="carousel__controls">
-        <button type="button" className="ctrl-btn chamfer chamfer--raised" aria-label="Previous project" onClick={() => go(-1)}>
+        <button type="button" className="ctrl-btn lg lg--pill" aria-label="Previous project" onClick={() => go(-1)}>
           <Icon name="arrow-l" size={18} />
         </button>
-        <button type="button" className="ctrl-btn chamfer chamfer--raised" aria-label="Next project" onClick={() => go(1)}>
+        <button type="button" className="ctrl-btn lg lg--pill" aria-label="Next project" onClick={() => go(1)}>
           <Icon name="arrow-r" size={18} />
         </button>
       </div>
@@ -83,7 +83,7 @@ export function Carousel({ projects, intro }: { projects: Project[]; intro?: Rea
               {seen.has(k) && <BrowserPreview p={p} className="slide__preview" sizes="(max-width: 700px) 100vw, 640px" />}
               <ContourPattern variant={p.wave} className="slide__wave" />
               <div className="slide__body">
-                <span className="chip">{p.category}</span>
+                <span className="chip lg lg--pill">{p.category}</span>
                 <h3 className="slide__title">{p.name}</h3>
                 <p className="slide__desc">
                   <span>{p.summary}</span>

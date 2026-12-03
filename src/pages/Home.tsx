@@ -1,15 +1,36 @@
 import { useEffect, useRef, useState } from "react";
 import { PROCESS, PROJECTS, SERVICES, STUDIO_FACTS } from "../content/site";
 import { Reveal } from "../components/ui";
-import { CircuitFrame, HudBrackets, Icon, Place, Readout, SignalNode, TickRuler, type Trace, type Node as FNode } from "../components/graphics";
+import { HudBrackets, Icon, SignalNode } from "../components/graphics";
 import { Link } from "../lib/router";
 import { Carousel } from "../components/Carousel";
 import { LazyVideo, PaleImage } from "../components/media";
 import { Decode, useScene } from "../components/fx";
-import { Terminal } from "../components/Terminal";
 import { ShowreelButton } from "../components/Showreel";
 import AirlockHero from "../components/ui/airlock-spaceship-hero";
+import { ImageStreamHero } from "../components/ui/image-stream-hero";
 import { lazy, Suspense } from "react";
+
+import { Logo } from "../components/Logo";
+import { CyberLines } from "../components/cyber";
+
+/* Corridor imagery: self-hosted (CSP is img-src 'self'), portrait crops with one
+   cinematic grade. Sources and licences in public/media/CREDITS.md. */
+const STREAM_IMAGES = [
+  { src: "/media/stream/s01.webp", alt: "Rocket lifting off from the launch pad" },
+  { src: "/media/stream/s02.webp", alt: "City lights on Earth seen from orbit at night" },
+  { src: "/media/stream/s05.webp", alt: "Glowing circuit board" },
+  { src: "/media/stream/s03.webp", alt: "Earth rising over the lunar horizon" },
+  { src: "/media/stream/s08.webp", alt: "Glass towers seen from street level" },
+  { src: "/media/stream/s04.webp", alt: "Nebula in deep space" },
+  { src: "/media/stream/s06.webp", alt: "Lit corridor of a futuristic building" },
+  { src: "/media/stream/s07.webp", alt: "Space station module above Earth" },
+  { src: "/media/stream/s09.webp", alt: "Connected network of glass cubes" },
+  { src: "/media/stream/s10.webp", alt: "Curved glass tower facade" },
+  { src: "/media/stream/s11.webp", alt: "Mountain peaks above the clouds" },
+  { src: "/media/stream/s12.webp", alt: "Observation hall overlooking a planet" },
+];
+const STREAM_PHONE = { cardWidth: 40, cardHeight: 56, birthHeight: 6, exitHeight: 118, railBirth: -18, railExit: 70, turnExit: 22 };
 const BlackHole = lazy(() => import("../components/ui/blackhole-hero-section"));
 import { PortfolioGallery } from "../components/ui/portfolio-gallery";
 const LogosSection = lazy(() => import("../components/ui/logos-section"));
@@ -67,29 +88,6 @@ function EventHorizon() {
    fully visible layout.
    ════════════════════════════════════════════════════════════ */
 
-/* ── Cyber line layer ────────────────────────────────────────
-   One frame per scene: continuous left/right rails (they meet the next
-   scene's rails, so the trace runs top to bottom), 45° connectors along the
-   content edges, hollow/filled nodes, a mono readout and a tick ruler.
-   Strokes draw with scroll; white on dark scenes, graphite on light ones. */
-function Lines({ traces = [], nodes = [], readout, readoutAt = "L+0,b-44", ruler, top = "t0", scrub = true }: { traces?: Trace[]; nodes?: FNode[]; readout?: string; readoutAt?: string; ruler?: string; top?: string; scrub?: boolean }) {
-  return (
-    <>
-      <CircuitFrame
-        scrub={scrub}
-        className="lines"
-        desktop={{
-          traces: [{ pts: `l40,${top} l40,b0`, tone: "faint" }, { pts: `r-40,${top} r-40,b0`, tone: "faint" }, ...traces],
-          nodes: [{ at: "l40,b-1", kind: "square" }, { at: "r-40,b-1", kind: "square" }, ...nodes],
-        }}
-        mobile={{ traces: [{ pts: `l10,${top} l10,b0`, tone: "faint" }], nodes: [{ at: "l10,b-1", kind: "square" }] }}
-      />
-      {readout && <Place at={readoutAt} className="hide-tablet"><Readout>{readout}</Readout></Place>}
-      {ruler && <Place at={ruler} className="hide-tablet"><TickRuler length={140} vertical /></Place>}
-    </>
-  );
-}
-
 /* Word swap with a light trail (saas-motion-film signature 7). The fixed
    words never move; the slot word exits up with blur, the next whips in
    from the right, and a blurred light bar flashes behind the slot. Static
@@ -121,59 +119,84 @@ function WordSwap({ words }: { words: string[] }) {
   );
 }
 
-/* ── Scene 1 · Hero ────────────────────────────────────────── */
-function Hero() {
-  const scene = useRef<HTMLElement>(null);
-  useScene(scene, { mode: "pin" });
-
+/* Live T+ clock from page load (mission-control telemetry). */
+function MissionClock() {
+  const [t, setT] = useState(0);
   useEffect(() => {
-    const html = document.documentElement;
-    const skip = () => html.classList.add("intro-skip");
-    const off = () => {
-      window.removeEventListener("keydown", skip);
-      window.removeEventListener("pointerdown", skip);
-      window.removeEventListener("wheel", skip);
-    };
-    window.addEventListener("keydown", skip, { once: true });
-    window.addEventListener("pointerdown", skip, { once: true });
-    window.addEventListener("wheel", skip, { once: true, passive: true });
-    const t = window.setTimeout(off, 4000);
-    return () => { window.clearTimeout(t); off(); };
+    const t0 = Date.now();
+    const id = window.setInterval(() => setT(Math.floor((Date.now() - t0) / 1000)), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  const p = (n: number) => String(n).padStart(2, "0");
+  return <span>T+ {p(Math.floor(t / 3600))}:{p(Math.floor(t / 60) % 60)}:{p(t % 60)}</span>;
+}
+
+/* ── Scene 1 · Hero: the image corridor ─────────────────────── */
+function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const on = () => setPhone(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    // the corridor stops compositing while it is off-screen
+    const el = ref.current;
+    const io = el ? new IntersectionObserver(([e]) => el.classList.toggle("is-off", !e.isIntersecting)) : null;
+    if (el && io) io.observe(el);
+    return () => { mq.removeEventListener("change", on); io?.disconnect(); };
   }, []);
 
   return (
-    <section ref={scene} className="scene scene--hero" data-tone="dark" aria-labelledby="hero-h">
-      <div className="stage hero">
-        <div className="hero__art" aria-hidden="true">
-          {/* Moon — CSS-only, no WebGL */}
-          <div className="hero__moon-bg">
-            <picture>
-              <source media="(max-width: 700px)" srcSet="/media/moon-real-900.avif" type="image/avif" />
-              <source media="(max-width: 700px)" srcSet="/media/moon-real-900.webp" type="image/webp" />
-              <source srcSet="/media/moon-real-1600.avif" type="image/avif" />
-              <img src="/media/moon-real-1600.webp" alt="" width={1600} height={1600} fetchPriority="high" decoding="async" />
-            </picture>
-          </div>
-          <div className="hero__bg-scrim" />
-        </div>
-
-        <div className="container hero__content">
-          <p className="eyebrow hero__label"><Decode text="ARKA · AI STUDIO · EST. GTA" hover={false} /></p>
-          <h1 id="hero-h" className="h-hero">
-            <span className="h-hero__line"><span className="h-hero__in">AI, Software &amp;</span></span>{" "}
-            <span className="h-hero__line"><em className="h-hero__in sweep">Digital Growth.</em></span>
-          </h1>
-          <p className="hero__copy">
-            We build <WordSwap words={["AI that works.", "sites that sell.", "growth that lasts."]} />
-          </p>
-          <div className="hero__ctas">
-            <Link to="/contact" className="pill pill--solid">Get Started</Link>
-            <ShowreelButton className="pill glass glass--pill glass--dark" />
-          </div>
-        </div>
-        <Terminal />
-        <span className="hero__scroll" aria-hidden="true"><span /></span>
+    <section ref={ref} className="sx" data-tone="dark" aria-labelledby="hero-h">
+      <div className="sx__space" aria-hidden="true" />
+      <ImageStreamHero
+        images={STREAM_IMAGES}
+        cards={9}
+        speed={phone ? 26 : 32}
+        axis={50}
+        path={phone ? STREAM_PHONE : undefined}
+        className="sx__stream"
+        aria-hidden="true"
+      />
+      <div className="sx__fade" aria-hidden="true" />
+      <div className="sx__core" aria-hidden="true">
+        <span className="sx__halo" />
+        <Logo className="sx__logo" />
       </div>
+      <CyberLines side="left" jog={150} blocks={false} className="sx__lines" />
+
+      <div className="container sx__top">
+        <p className="sx__eyebrow sx-rise" style={{ ["--d" as string]: 0 }}>
+          <span className="sx__dot" aria-hidden="true" /> ARKA · AI Studio · Toronto
+        </p>
+        <h1 id="hero-h" className="sx__h">
+          <span className="sx-rise" style={{ ["--d" as string]: 1 }}>AI, Software &amp;</span>{" "}
+          <span className="sx-rise sx__h-2" style={{ ["--d" as string]: 2 }}>Digital Growth.</span>
+        </h1>
+      </div>
+
+      <div className="container sx__bottom">
+        <p className="sx__copy sx-rise" style={{ ["--d" as string]: 3 }}>
+          We build <WordSwap words={["AI that works.", "sites that sell.", "growth that lasts."]} />
+        </p>
+        <div className="sx__ctas sx-rise" style={{ ["--d" as string]: 4 }}>
+          <Link to="/contact" className="lg lg--pill lg--solid">Get Started</Link>
+          <ShowreelButton className="lg lg--pill" />
+        </div>
+      </div>
+
+      <div className="sx__telemetry" aria-hidden="true">
+        <span>N 43.65° · W 79.38°</span>
+        <span className="sx__tick" />
+        <span>SYS · ONLINE</span>
+      </div>
+      <div className="sx__telemetry sx__telemetry--r" aria-hidden="true">
+        <span>ARKA–01</span>
+        <span className="sx__tick" />
+        <MissionClock />
+      </div>
+      <span className="sx__scroll" aria-hidden="true"><span /></span>
     </section>
   );
 }
@@ -200,15 +223,7 @@ function Services() {
           </picture>
         </div>
         <div className="scangrid" aria-hidden="true" />
-        <Lines
-          traces={[
-            { pts: "l40,t120 l80,t160 L-20,t160", tone: "line" },
-            { pts: "R+20,b-150 r-80,b-150 r-40,b-110", tone: "line", pulse: true },
-          ]}
-          nodes={[{ at: "L-20,t160" }, { at: "R+20,b-150" }]}
-          readout="SYS.02 · 4 MODULES"
-          readoutAt="L+0,b-60"
-        />
+        <CyberLines side="left" n="01" label="Services" />
         <div className="container svc-stage__grid">
           <div className="svc-stage__head">
             <p className="eyebrow">Services</p>
@@ -224,7 +239,7 @@ function Services() {
           <HudBrackets inset={-12} size={14} className="hide-tablet" />
           <ul className="svc-beats" role="list">
             {SERVICES.map((s, k) => (
-              <li key={s.slug} className="svc-beat glass glass--panel glass--dark" data-tilt="" style={{ ["--k" as string]: k }}>
+              <li key={s.slug} className="svc-beat lg lg--card" data-tilt="" style={{ ["--k" as string]: k }}>
                 <span className="svc-beat__icon" aria-hidden="true"><Icon name={s.icon} size={120} /></span>
                 <span className="svc-beat__n"><Decode text={`SYS.${s.n} // ${s.short.toUpperCase()}`} /></span>
                 <h3 className="svc-beat__t">{s.short}</h3>
@@ -247,12 +262,8 @@ function Work() {
   const scene = useRef<HTMLElement>(null);
   useScene(scene, { mode: "enter" });
   return (
-    <section ref={scene} className="scene scene--work" aria-labelledby="work-h">
-      <Lines
-        traces={[{ pts: "l40,t110 l80,t150 L-26,t150", tone: "line" }, { pts: "R+26,b-140 r-80,b-140 r-40,b-100", tone: "line", pulse: true }]}
-        nodes={[{ at: "L-26,t150" }, { at: "R+26,b-140" }]}
-        ruler="r-58,t240"
-      />
+    <section ref={scene} className="scene scene--work cy-sec cy-grid" data-tone="light" aria-labelledby="work-h">
+      <CyberLines side="left" n="03" label="Featured work" />
       <div className="container">
         <Carousel
           projects={PROJECTS}
@@ -273,8 +284,8 @@ function Studio() {
   const band = useRef<HTMLDivElement>(null);
   useScene(band, { mode: "enter" });
   return (
-    <section className="scene scene--studio" aria-labelledby="about-h">
-      <Lines traces={[{ pts: "l40,t140 l80,t180 L-26,t180", tone: "line" }]} nodes={[{ at: "L-26,t180" }]} readout="SYS.04 · STUDIO · GTA" readoutAt="R-200,t120" />
+    <section className="scene scene--studio cy-sec cy-grid" data-tone="light" aria-labelledby="about-h">
+      <CyberLines side="right" n="05" label="Studio" />
       <div className="container studio">
         <Reveal className="studio__head">
           <p className="eyebrow">About</p>
@@ -288,13 +299,12 @@ function Studio() {
         </Reveal>
       </div>
       <div ref={band} className="band" data-tone="dark">
-        <Lines traces={[{ pts: "l40,t60 L-26,t60", tone: "line" }]} nodes={[{ at: "L-26,t60" }]} readout="FIG.04 — TERRAIN · 43.65°N" readoutAt="L+0,t36" />
         <div className="band__frame">
           <PaleImage name="storm-peaks" className="band__img" sizes="100vw" />
         </div>
         <dl className="numerals container">
           {STUDIO_FACTS.map((f, i) => (
-            <Reveal key={f.l} className="numerals__item glass glass--panel glass--dark" data-tilt="" delay={i * 80}>
+            <Reveal key={f.l} className="numerals__item lg lg--card" data-tilt="" delay={i * 80}>
               <dt className="numerals__v">{f.v}</dt>
               <dd className="numerals__l">{f.l}</dd>
             </Reveal>
@@ -310,7 +320,7 @@ export function ProcessTimeline({ steps = PROCESS }: { steps?: { n?: string; t: 
   return (
     <ol className="timeline">
       {steps.map((p, i) => (
-        <li key={p.t} className="timeline__step glass glass--panel" data-tilt="" style={{ ["--i" as string]: i }}>
+        <li key={p.t} className="timeline__step lg lg--card" data-tilt="" style={{ ["--i" as string]: i }}>
           <SignalNode filled={i === 0} />
           <span className="timeline__n">{p.n ?? `0${i + 1}`}</span>
           <span className="timeline__t">{p.t}</span>
@@ -323,9 +333,9 @@ export function ProcessTimeline({ steps = PROCESS }: { steps?: { n?: string; t: 
 
 function Process() {
   return (
-    <section className="scene scene--process" aria-labelledby="proc-h">
+    <section className="scene scene--process cy-sec cy-grid" data-tone="light" aria-labelledby="proc-h">
       <div className="bgfield bgfield--chrome" aria-hidden="true" />
-      <Lines traces={[{ pts: "l40,t140 l80,t180 L-26,t180", tone: "line" }]} nodes={[{ at: "L-26,t180" }]} readout="SYS.05 · 4 PHASES" readoutAt="R-170,t120" />
+      <CyberLines side="left" n="06" label="Process" />
       <div className="container">
         <Reveal className="process-head">
           <p className="eyebrow">Process</p>
@@ -346,21 +356,16 @@ function Film() {
   return (
     <section ref={scene} className="scene scene--film" data-tone="dark" aria-labelledby="film-h">
       <div className="scangrid" aria-hidden="true" />
-      <Lines
-        traces={[{ pts: "l40,b-300 l80,b-260 L-30,b-260", tone: "line" }]}
-        nodes={[{ at: "L-30,b-260" }]}
-        readout="SYS.03 · FILM 00:12 · 60FPS"
-        readoutAt="R-230,t48"
-      />
+      <CyberLines side="right" n="02" label="The film" blocks={false} />
       <div className="film__bg" aria-hidden="true">
         <LazyVideo name="film-720" poster="/media/film-poster.webp" className="film__video" />
       </div>
-      <Reveal className="container film__card glass glass--panel glass--dark glass--refract" data-tilt="">
+      <Reveal className="container film__card lg lg--card" data-tilt="">
         <HudBrackets inset={-12} size={14} />
         <p className="eyebrow">The film</p>
         <h2 id="film-h" className="h-sec">See ARKA in motion.</h2>
         <p className="film__p">Twelve seconds on how we think about AI, software and growth.</p>
-        <ShowreelButton className="pill glass glass--pill glass--dark" />
+        <ShowreelButton className="lg lg--pill" />
       </Reveal>
     </section>
   );
@@ -371,14 +376,9 @@ function Closing() {
   return (
     <section id="contact" className="scene scene--cta scene--bh" data-tone="dark" aria-labelledby="cta-h">
       <div className="scangrid" aria-hidden="true" />
-      <Lines
-        traces={[{ pts: "l40,t160 l80,t200 c-360,t200", tone: "line" }, { pts: "c+360,b-200 r-80,b-200 r-40,b-160", tone: "line", pulse: true }]}
-        nodes={[{ at: "c-360,t200" }, { at: "c+360,b-200" }]}
-        readout="SYS.06 · CONTACT · CH 01"
-        readoutAt="L+0,b-60"
-      />
+      <CyberLines side="left" n="07" label="Contact" blocks={false} />
       <EventHorizon />
-      <Reveal className="container cta glass glass--panel glass--dark glass--refract">
+      <Reveal className="container cta lg lg--card">
         <HudBrackets inset={-14} size={16} />
         <h2 id="cta-h" className="h-display cta__h">
           <span className="cta__l">
@@ -389,7 +389,7 @@ function Closing() {
           </em>
         </h2>
         <p className="cta__p">From AI systems to full digital growth — tell us what you’re building.</p>
-        <Link to="/contact" className="pill pill--solid">Get in Touch</Link>
+        <Link to="/contact" className="lg lg--pill lg--solid">Get in Touch</Link>
       </Reveal>
     </section>
   );
@@ -401,7 +401,8 @@ function PortfolioScene() {
   const scene = useRef<HTMLElement>(null);
   useScene(scene, { mode: "enter" });
   return (
-    <section ref={scene} className="scene scene--portfolio" aria-labelledby="portfolio-h">
+    <section ref={scene} className="scene scene--portfolio cy-sec" data-tone="dark" aria-labelledby="portfolio-h">
+      <CyberLines side="right" n="04" label="Portfolio" />
       <div className="container">
         <Reveal className="portfolio-head">
           <p className="eyebrow">Portfolio</p>

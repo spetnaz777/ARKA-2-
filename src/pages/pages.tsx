@@ -108,7 +108,7 @@ export function ServicesOverview() {
               const L = LOOK[s.graphic];
               return (
                 <Reveal as="li" key={s.slug} delay={i * 80}>
-                  <TiltCard as={Link} to={`/services/${s.slug}`} className="x-svc-card" style={accVars(L.acc, L.acc2)}>
+                  <TiltCard as={Link} to={`/services/${s.slug}`} className="x-svc-card lg lg--card" style={accVars(L.acc, L.acc2)}>
                     <Photo k={L.hero} alt="" className="x-svc-card__img" sizes="(max-width: 899px) 100vw, 50vw" />
                     <span className="x-svc-card__shade" aria-hidden="true" />
                     <span className="x-svc-card__n">{s.n}</span>
@@ -260,7 +260,7 @@ export function ServicePage({ slug }: { slug: string }) {
             </Reveal>
             {s.capabilities.map((c, i) => (
               <Reveal as="li" key={c.t} delay={i * 50}>
-                <TiltCard className="x-card">
+                <TiltCard className="x-card lg lg--card">
                   <span className="x-card__n">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="x-h4">{c.t}</h3>
                   <p className="x-body">{c.d}</p>
@@ -463,7 +463,7 @@ export function CaseStudy({ slug }: { slug: string }) {
         readout={`CASE.${String(idx + 1).padStart(2, "0")} · ${p.location.toUpperCase()}`}
       >
         <div className="x-hero__ctas">
-          <a className="btn btn--primary" href={p.url} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn--primary lg lg--pill lg--solid" href={p.url} target="_blank" rel="noopener noreferrer">
             <span className="btn__label">Visit live site</span>
             <span className="btn__arrow"><Icon name="arrow-ur" size={16} /></span>
             <span className="sr-only"> (opens in a new tab)</span>
@@ -510,7 +510,7 @@ export function CaseStudy({ slug }: { slug: string }) {
           <ul className="x-scope" role="list">
             {p.scope.map((x, i) => (
               <Reveal as="li" key={x} delay={i * 60}>
-                <TiltCard className="x-card x-card--row">
+                <TiltCard className="x-card x-card--row lg lg--card">
                   <span className="x-card__n">{String(i + 1).padStart(2, "0")}</span>
                   <span className="x-h4">{x}</span>
                 </TiltCard>
@@ -609,7 +609,7 @@ export function About() {
           <ul className="x-principles" role="list">
             {PRINCIPLES.map((p, i) => (
               <Reveal as="li" key={p.t} delay={i * 70}>
-                <TiltCard className="x-card x-card--tall">
+                <TiltCard className="x-card x-card--tall lg lg--card">
                   <span className="x-card__n">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="x-h4">{p.t}</h3>
                   <p className="x-body">{p.d}</p>
@@ -653,19 +653,19 @@ export function Contact() {
             <ContactForm />
           </Reveal>
           <aside className="x-contact__side" aria-label="Other ways to reach ARKA">
-            <Reveal className="x-card">
+            <Reveal className="x-card lg lg--card">
               <p className="x-mono">Email</p>
               <a className="x-contact__big" href={`mailto:${SITE.email}`}>{SITE.email}</a>
               <p className="x-body">For detailed briefs or partnership enquiries.</p>
             </Reveal>
-            <Reveal className="x-card x-contact__based" delay={60}>
+            <Reveal className="x-card x-contact__based lg lg--card" delay={60}>
               <Photo k="orbit-night" alt="" className="x-contact__bg" sizes="420px" />
               <span className="x-contact__bgshade" aria-hidden="true" />
               <p className="x-mono">Based</p>
               <p className="x-contact__big">{SITE.location}</p>
               <p className="x-body">Remote-first — clients worldwide, every time zone.</p>
             </Reveal>
-            <Reveal className="x-card" delay={120}>
+            <Reveal className="x-card lg lg--card" delay={120}>
               <p className="x-mono">What to expect</p>
               <ol className="x-expect">
                 <li>We read every enquiry and reply by email.</li>
@@ -751,7 +751,7 @@ export function PostCards({ slugs }: { slugs: string[] }) {
     <ul className="x-principles x-reading" role="list">
       {posts.map((p, i) => (
         <Reveal as="li" key={p.slug} delay={i * 60}>
-          <TiltCard className="x-card x-card--tall">
+          <TiltCard className="x-card x-card--tall lg lg--card">
             <span className="x-card__n">{p.topic}</span>
             <h3 className="x-h4"><a className="x-card__link" href={`/blog/${p.slug}`}>{p.title}</a></h3>
             <p className="x-body">{p.description}</p>
@@ -768,7 +768,7 @@ function LocalCards({ slugs }: { slugs: string[] }) {
     <ul className="x-principles x-reading" role="list">
       {pages.map((l, i) => (
         <Reveal as="li" key={l.slug} delay={i * 60}>
-          <TiltCard className="x-card x-card--tall">
+          <TiltCard className="x-card x-card--tall lg lg--card">
             <span className="x-card__n">{l.eyebrow.split(" · ")[0]}</span>
             <h3 className="x-h4"><Link className="x-card__link" to={`/${l.slug}`}>{l.metaTitle.replace(/ \| ARKA$/, "")}</Link></h3>
             <p className="x-body">{l.intro}</p>
@@ -819,7 +819,7 @@ export function LocalLanding({ slug }: { slug: string }) {
           <ul className="x-principles" role="list">
             {l.build.map((b, i) => (
               <Reveal as="li" key={b.t} delay={i * 60}>
-                <TiltCard className="x-card x-card--tall">
+                <TiltCard className="x-card x-card--tall lg lg--card">
                   <span className="x-card__n">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="x-h4">{b.t}</h3>
                   <p className="x-body">{b.d}</p>

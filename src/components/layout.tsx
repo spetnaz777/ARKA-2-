@@ -64,7 +64,7 @@ export function Header() {
   return (
     <>
       <header className="gnav site-header" data-tone={tone}>
-        <Link to="/" className="gnav__brand glass glass--pill" aria-label="ARKA — home">
+        <Link to="/" className="gnav__brand lg lg--pill" aria-label="ARKA — home">
           <Wordmark />
         </Link>
         <div className="gnav__bar site-header__nav">
@@ -77,13 +77,13 @@ export function Header() {
           />
         </div>
         <div className="gnav__actions">
-          <Link to="/contact" className="glass glass--pill glass-btn site-header__cta">
+          <Link to="/contact" className="lg lg--pill site-header__cta">
             Get in Touch <Icon name="arrow-ur" size={15} />
           </Link>
           <button
             ref={trigger}
             type="button"
-            className="glass glass--pill menu-btn"
+            className="lg lg--pill menu-btn"
             aria-expanded={open}
             aria-controls="site-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -163,7 +163,7 @@ function MenuPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
       </div>
       <div className="menu-panel__bar container">
         <Wordmark />
-        <button type="button" className="menu-btn menu-btn--close" onClick={onClose} aria-label="Close menu">
+        <button type="button" className="lg lg--pill menu-btn menu-btn--close" onClick={onClose} aria-label="Close menu">
           <Icon name="close" size={22} />
         </button>
       </div>
@@ -213,7 +213,7 @@ export function ContactBanner({ id }: { id?: string }) {
         mobile={{ traces: [{ pts: "l12,t20 l12,b-10", tone: "faint" }], nodes: [] }}
       />
       <div className="container">
-        <div className="cbanner chamfer chamfer--raised" style={{ ["--cut" as string]: "26px" }}>
+        <div className="cbanner lg lg--card" style={{ ["--cut" as string]: "26px" }}>
           <div className="cbanner__video" aria-hidden="true">
             <LazyVideo name="horizon-loop" />
           </div>

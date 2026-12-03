@@ -41,7 +41,8 @@ export function Button({ to, variant = "primary", arrow = "ur", children, classN
       )}
     </>
   );
-  const cls = `btn btn--${variant} ${className}`;
+  const glass = variant === "ghost" ? "" : ` lg lg--pill${variant === "primary" ? " lg--solid" : ""}`;
+  const cls = `btn btn--${variant}${glass} ${className}`;
   if (to)
     return (
       <Link to={to} className={cls} onClick={onClick} {...rest}>
