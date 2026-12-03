@@ -30,13 +30,14 @@
 
   /* ── 4 · Hero ───────────────────────────────────────────── */
   .h-hero {
-    font-size: clamp(2.1rem, 10vw, 3rem);
-    letter-spacing: -0.025em;
-    line-height: 1.05;
+    font-size: clamp(2.6rem, 11vw, 3.6rem);
+    letter-spacing: -0.04em;
+    line-height: 1.0;
+    font-weight: 700;
   }
   .hero__content { padding-top: calc(var(--header-h) + 36px); padding-bottom: 32px; }
-  .hero__ctas { gap: 16px 20px; margin-top: 28px; }
-  .hero__copy { font-size: 16px; max-width: 36ch; }
+  .hero__ctas { gap: 14px 18px; margin-top: 32px; }
+  .hero__copy { font-size: 17px; max-width: 36ch; }
 
   /* Moon: scale down on small screens, center it */
   .hero__moon { width: clamp(360px, 90vw, 540px); left: 50%; transform: translateX(-50%); top: 4%; }
@@ -91,16 +92,18 @@
   .menu-btn { width: 44px; height: 44px; }
 
   /* ── 13 · Typography ceilings ───────────────────────────── */
-  .h-sec { font-size: clamp(1.6rem, 7vw, 2rem); }
-  .h-card { font-size: clamp(1.2rem, 5vw, 1.5rem); }
-  .h-mini, .svc-beat__t { font-size: 18px; }
-  .lead { font-size: 15px; }
-  .eyebrow { font-size: 10px; letter-spacing: 0.1em; }
+  .h-sec { font-size: clamp(2.2rem, 9vw, 2.8rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.0; }
+  .h-card { font-size: clamp(1.4rem, 5.5vw, 1.8rem); }
+  .h-mini, .svc-beat__t { font-size: clamp(1.6rem, 7vw, 2.2rem) !important; font-weight: 700; letter-spacing: -0.03em; }
+  .lead { font-size: 17px; }
+  .eyebrow { font-size: 13px; letter-spacing: -0.005em; text-transform: none; opacity: 0.65; font-weight: 500; }
+  .cta__h { font-size: clamp(2.4rem, 10vw, 3.4rem); font-weight: 700; letter-spacing: -0.04em; }
 
   /* ── 14 · Section padding ───────────────────────────────── */
-  .scene { padding-block: clamp(60px, 12vw, 80px); }
-  .scene--portfolio { padding-block: 60px 72px; }
-  .logos-sec { padding-block: 64px; }
+  .scene { padding-block: clamp(72px, 14vw, 96px); }
+  .scene--hero, .scene--film, .scene--cta, .scene--svc { padding-block: 0; }
+  .scene--portfolio { padding-block: 72px 88px; }
+  .logos-sec { padding-block: 72px; }
 
   /* ── 15 · Footer ────────────────────────────────────────── */
   .site-footer__top { grid-template-columns: 1fr; gap: 14px; justify-items: start; }
@@ -149,5 +152,6 @@
 @media (max-width: 360px) {
   .label { gap: 10px; }
   .hero__ctas .btn { width: 100%; }
-  .h-hero { font-size: clamp(1.8rem, 9vw, 2.4rem); }
+  .h-hero { font-size: clamp(2.2rem, 10vw, 2.8rem); }
+  .h-sec { font-size: clamp(1.9rem, 8.5vw, 2.4rem); }
 }

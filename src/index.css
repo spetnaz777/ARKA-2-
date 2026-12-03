@@ -2006,3 +2006,184 @@ html.intro-skip .scene--hero .hero__orbit { animation-duration: 16s, 8s !importa
 /* the sphere itself: only the (JS-lerped) pointer parallax moves it; the old float keyframes
    fought that transform and made it jump */
 .scene--hero .hero__orbit .hero__sphere { animation: none !important; }
+
+/* ════════════════════════════════════════════════════════════
+   v10 · Apple transformation pass
+   Remove sci-fi HUD decoration; keep moon, black hole, airlock.
+   ════════════════════════════════════════════════════════════ */
+
+/* 1 · Hide circuit lines, HUD brackets, terminal, scan grid, readouts */
+svg.lines,
+.stage > .lines,
+.scene > .lines,
+.band > .lines { display: none !important; }
+
+.hud,
+.hud-brackets { display: none !important; }
+
+.term { display: none !important; }
+
+.scangrid { display: none !important; }
+
+.readout,
+[class*="readout"] { display: none !important; }
+
+/* 2 · Section breathing room — Apple-level padding */
+.scene { padding-block: clamp(96px, 12vw, 160px); }
+.scene--hero { padding-block: 0; }
+.scene--film { padding-block: 0; min-height: clamp(560px, 90vh, 980px); }
+.scene--cta { padding-block: 0; }
+.scene--svc { padding-block: 0; }
+
+/* 3 · Section headlines: Apple bold, giant, tight */
+.h-sec, .h-display {
+  font-size: clamp(44px, 6.4vw, 96px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.0;
+}
+.sec__intro .h-sec, .svc-stage__head .h-sec {
+  font-size: clamp(40px, 5vw, 76px);
+}
+
+/* 4 · Hero headline: biggest on the page */
+.h-hero {
+  font-size: clamp(56px, 9.6vw, 152px);
+  font-weight: 700;
+  letter-spacing: -0.048em;
+  line-height: 0.96;
+}
+
+/* 5 · Service beat card: clean Apple glass */
+.svc-beat {
+  border-radius: 32px !important;
+}
+.scene--svc .svc-beat__t {
+  font-size: clamp(44px, 5.2vw, 88px) !important;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.0;
+}
+.scene--svc .svc-beat__n {
+  font-size: 11px !important;
+  letter-spacing: 0.14em !important;
+  opacity: 0.55;
+  font-weight: 500 !important;
+  font-family: var(--sans) !important;
+  text-transform: uppercase;
+}
+.scene--svc .svc-beat__d {
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 46ch;
+}
+
+/* 6 · Work scene: pure white background for maximum contrast */
+.scene--work { background: #fff !important; }
+
+/* 7 · Studio / numerals section: white bg, big numbers */
+.scene--studio { background: #fff !important; }
+.studio__h { font-size: clamp(44px, 6vw, 96px); font-weight: 700; letter-spacing: -0.04em; }
+.numerals__v { font-size: clamp(44px, 6vw, 88px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+
+/* 8 · Process: pure white, numbered cards */
+.scene--process { background: #fff !important; }
+
+/* 9 · Eye-brow label: Apple product category style (plain, subdued) */
+.eyebrow {
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  text-transform: none;
+  opacity: 0.65;
+}
+
+/* 10 · CTA headline: fills the dark canvas */
+.cta__h {
+  font-size: clamp(48px, 7.2vw, 112px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+/* 11 · Film card: clean, centered */
+.film__card {
+  border-radius: 32px !important;
+}
+.film__card .h-sec {
+  font-size: clamp(32px, 3.4vw, 54px) !important;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+/* 12 · Buttons: bigger, Apple pill standard */
+.pill {
+  min-height: 54px;
+  padding: 0 32px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  border-radius: 999px;
+}
+.pill--solid { background: #f5f5f7; color: #1d1d1f; }
+.pill--solid:hover { background: #fff; }
+[data-tone="dark"] .pill--solid,
+.pill--solid.on-light { background: #f5f5f7; color: #1d1d1f; }
+
+/* 13 · Portfolio: clean Apple grid */
+.scene--portfolio {
+  background: #fff;
+  padding-block: clamp(80px, 10vw, 140px);
+}
+
+/* 14 · Logos scene */
+.scene--logos {
+  background: #fff;
+  padding-block: clamp(80px, 10vw, 140px);
+}
+
+/* 15 · Hero label (eyebrow above headline) */
+.hero__label {
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-weight: 500;
+  opacity: 0.65;
+}
+
+/* 16 · Glass material: pump up the premium */
+.glass {
+  -webkit-backdrop-filter: blur(20px) saturate(1.8) brightness(1.05) !important;
+  backdrop-filter: blur(20px) saturate(1.8) brightness(1.05) !important;
+}
+.glass--dark {
+  --tint: rgba(14, 14, 18, 0.5) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.9) !important;
+  backdrop-filter: blur(24px) saturate(1.9) !important;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.18), inset 0 0 0 1px rgba(255,255,255,.10), 0 32px 64px -32px rgba(0,0,0,.7) !important;
+}
+
+/* 17 · Hero content: more top space on desktop */
+@media (min-width: 1100px) {
+  .scene--hero .hero__content { padding-top: 20vh; }
+}
+
+/* 18 · Work slide caption: sharper glass */
+.scene--work .slide__body {
+  background: rgba(255,255,255,.65) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.9) !important;
+  backdrop-filter: blur(28px) saturate(1.9) !important;
+  border-radius: 28px !important;
+}
+
+/* 19 · Studio / terrain film */
+.band__frame { border-radius: 24px; overflow: hidden; }
+
+/* 20 · Footer: pure black like Apple */
+.site-footer {
+  background: #000 !important;
+  color: rgba(245,245,247,.72) !important;
+}
+.site-footer a { color: rgba(245,245,247,.72) !important; }
+.site-footer a:hover { color: #f5f5f7 !important; }
+.site-footer__bottom { border-top-color: rgba(255,255,255,.12) !important; }
