@@ -378,7 +378,7 @@ export const PROCESS = [
 
 /* Capability labels instead of unverified counts (no "50+ projects"). */
 export const STUDIO_FACTS = [
-  { v: "4", l: "Core Services" },
+  { v: "5+", l: "Sites Launched" },
   { v: "AI", l: "Powered Delivery" },
   { v: "1:1", l: "Founder-Led" },
   { v: "GTA", l: "Based · Worldwide" },

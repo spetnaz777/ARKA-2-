@@ -2053,6 +2053,17 @@ svg.lines,
   letter-spacing: -0.048em;
   line-height: 0.96;
 }
+/* Dune accent: the italic "Digital Growth." line gets a subtle warm sweep */
+.h-hero em.sweep {
+  font-style: italic;
+  background: linear-gradient(90deg, #f5f5f7 0%, #e8d5b0 55%, #c9a96e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+@supports not (-webkit-background-clip: text) {
+  .h-hero em.sweep { color: #e8d5b0; }
+}
 
 /* 5 · Service beat card: clean Apple glass */
 .svc-beat {

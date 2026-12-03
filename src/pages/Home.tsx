@@ -226,7 +226,7 @@ function Hero() {
             <span className="h-hero__line"><em className="h-hero__in sweep">Digital Growth.</em></span>
           </h1>
           <p className="hero__copy">
-            We engineer <WordSwap words={["AI systems.", "modern websites.", "real growth."]} />
+            We build <WordSwap words={["AI that works.", "sites that sell.", "growth that lasts."]} />
           </p>
           <div className="hero__ctas">
             <Link to="/contact" className="pill pill--solid">Get Started</Link>
