@@ -1,6 +1,6 @@
 # ARKA
 
-> ARKA is a founder-led AI, software and digital-growth studio based in the Greater Toronto Area (GTA), Ontario, Canada, working with clients worldwide. It builds AI automation and AI chatbots, custom websites, web applications and software, digital marketing and marketing-automation systems, and provides technology consulting for small and growing businesses.
+> ARKA is a founder-led AI consulting company based in the Greater Toronto Area (GTA), Ontario, Canada, working with clients worldwide. It helps small and growing businesses find where AI pays off, then designs, builds and integrates it: AI strategy and readiness, AI automation, chatbots and agents, LLM integration, plus the websites, software and marketing systems those run on.
 
 Key facts:
 - Name: ARKA. Website: https://www.arkalegion.com. Email: arka.secops@gmail.com
@@ -11,10 +11,29 @@ Key facts:
 - ARKA does not publish client performance figures without client approval.
 
 ## Services
-- [AI Solutions](https://www.arkalegion.com/services/ai-solutions): AI automation, AI chatbots and assistants, AI lead generation, AI customer service, internal AI tools and integrations.
+- [AI Consulting & Solutions](https://www.arkalegion.com/services/ai-solutions): AI consulting, AI automation, AI chatbots and assistants, AI lead generation, AI customer service, internal AI tools and integrations.
 - [Web & Software Development](https://www.arkalegion.com/services/web-development): custom websites, web applications, technical SEO, performance and accessibility, integrations.
 - [Digital Marketing](https://www.arkalegion.com/services/digital-marketing): content and social media, paid ads, photo and video, marketing automation, SEO and content strategy, reviews and reputation workflows.
 - [Technology Consulting](https://www.arkalegion.com/services/technology-consulting): AI and automation strategy, systems architecture, tool selection, IT and office setup, cybersecurity.
+
+## AI consulting
+- [AI consulting in Toronto](https://www.arkalegion.com/ai-consulting-toronto)
+- [AI strategy consulting](https://www.arkalegion.com/ai-strategy-consulting)
+- [AI readiness assessment](https://www.arkalegion.com/ai-readiness-assessment)
+- [AI implementation services](https://www.arkalegion.com/ai-implementation-services)
+- [Generative AI consulting](https://www.arkalegion.com/generative-ai-consulting)
+- [LLM integration consulting](https://www.arkalegion.com/llm-integration-consulting)
+- [AI consulting for small businesses](https://www.arkalegion.com/ai-consulting-small-business)
+- [AI consulting for clinics](https://www.arkalegion.com/ai-consulting-for-clinics)
+- [AI consulting for professional services](https://www.arkalegion.com/ai-consulting-professional-services)
+
+## AI consulting guides
+- [What does an AI consultant do?](https://www.arkalegion.com/blog/what-does-an-ai-consultant-do)
+- [How to choose an AI consulting company](https://www.arkalegion.com/blog/how-to-choose-an-ai-consulting-company)
+- [AI readiness checklist](https://www.arkalegion.com/blog/ai-readiness-checklist)
+- [AI strategy for small business](https://www.arkalegion.com/blog/ai-strategy-for-small-business)
+- [Generative AI use cases for business](https://www.arkalegion.com/blog/generative-ai-use-cases-for-business)
+- [AI and privacy in Canada (PIPEDA)](https://www.arkalegion.com/blog/ai-privacy-pipeda-guide)
 
 ## Toronto & GTA
 - [AI automation in Toronto](https://www.arkalegion.com/ai-automation-toronto)

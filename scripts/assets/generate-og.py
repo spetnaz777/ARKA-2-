@@ -16,7 +16,7 @@ logo_png = os.path.join(tempfile.mkdtemp(), "logo.png")
 subprocess.run(["magick", "-background", "none", "-density", "300", P("public/arka-logo.svg"), "-resize", "92x92", logo_png], check=True)
 LOGO = Image.open(logo_png).convert("RGBA")
 
-def card(name, photo, eyebrow, title, sub="AI, Software & Digital Growth · Greater Toronto Area"):
+def card(name, photo, eyebrow, title, sub="AI Consulting · Greater Toronto Area"):
     im = Image.open(P("public/media/v8", f"{photo}-1600.webp")).convert("RGB")
     im = ImageOps.fit(im, (1200, 630), Image.LANCZOS)
     im = ImageOps.grayscale(im).convert("RGB")
@@ -40,7 +40,7 @@ def card(name, photo, eyebrow, title, sub="AI, Software & Digital Growth · Grea
     im.save(os.path.join(OUT, f"{name}.jpg"), "JPEG", quality=84, optimize=True, progressive=True)
 
 PAGES = [
-    ("home", "orbit-day", "AI · Software · Growth", "AI, Software & Digital Growth."),
+    ("home", "orbit-day", "AI Consulting", "AI consulting for what comes next."),
     ("services", "orbit-night", "Services", "Four disciplines, one growth system."),
     ("service-ai-solutions", "ai-datacentre", "AI Solutions", "AI systems that do the repetitive work."),
     ("service-web-development", "web-code", "Web & Software Development", "Websites and platforms built to perform."),
@@ -69,6 +69,15 @@ PAGES = [
     ("local-ai-automation-for-real-estate", "ai-3d", "Real Estate · AI", "AI automation for real estate teams."),
     ("local-local-seo-toronto", "mkt-growth", "Local SEO · Toronto & GTA", "Local SEO for Toronto businesses."),
     ("local-web-app-development-toronto", "web-laptop", "Web Applications · Toronto", "Web apps and portals built for your workflow."),
+    ("local-ai-consulting-toronto", "con-strategy", "AI Consulting · Toronto & GTA", "AI consulting for Toronto businesses."),
+    ("local-ai-strategy-consulting", "con-blueprint", "AI Strategy", "An AI strategy built around how you work."),
+    ("local-ai-readiness-assessment", "mkt-dashboard", "AI Readiness", "Is your business ready for AI?"),
+    ("local-ai-implementation-services", "ai-datacentre", "AI Implementation", "From AI plan to AI in production."),
+    ("local-generative-ai-consulting", "ai-3d", "Generative AI", "Generative AI, applied where it earns its place."),
+    ("local-llm-integration-consulting", "con-network", "LLM Integration", "Large language models, built into your software."),
+    ("local-ai-consulting-small-business", "web-team", "AI · Small Business", "AI consulting sized for small businesses."),
+    ("local-ai-consulting-for-clinics", "case-rehab", "AI · Clinics", "AI for clinics, with privacy designed in."),
+    ("local-ai-consulting-professional-services", "web-desk", "AI · Professional Services", "AI for firms that sell expertise."),
 ]
 for a in PAGES: card(*a)
 

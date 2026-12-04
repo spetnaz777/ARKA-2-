@@ -53,3 +53,14 @@ main { display: block; }
 .b-related li { padding: 12px 0; border-bottom: 1px solid var(--hair); }
 .b-related li a { color: var(--tx); text-decoration: none; }
 .b-related li a:hover { text-decoration: underline; }
+
+/* v12: lean SF, nothing bold (matches the site) */
+:root { --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif; --mono: var(--sans); }
+body { font-weight: 300; }
+.b-brand { font-weight: 400; letter-spacing: 0.42em; }
+.b-nav .b-cta { font-weight: 400; }
+article h1 { font-weight: 200; letter-spacing: -0.02em; line-height: 1.08; }
+article h2 { font-weight: 200; letter-spacing: -0.015em; }
+article h3 { font-weight: 300; }
+article strong, article b { font-weight: 400; }
+.b-hero p, .b-crumbs, .b-meta { font-weight: 400; letter-spacing: 0.24em; }
