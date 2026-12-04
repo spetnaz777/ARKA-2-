@@ -870,6 +870,8 @@ export function BlackHoleHeroSection({
       if (!running) return;
       raf = requestAnimationFrame(tick);
       if (!visible) { lastFrame = now; return; }
+      // phones: hold the frame while a touch scroll is in flight
+      if (document.documentElement.classList.contains("is-scrolling-touch")) { lastFrame = now; return; }
       const minGap = 1000 / Math.max(10, props.current.maxFps) - 2;
       if (lastFrame && now - lastFrame < minGap) return;
       const dt = lastFrame ? Math.min(0.1, (now - lastFrame) / 1000) : 0;

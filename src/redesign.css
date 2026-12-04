@@ -1014,3 +1014,25 @@ html.intro-pending .ec__sun, html.intro-pending .ec__streak, html.intro-pending 
   .scene--film .film__card.container { width: auto !important; max-width: none !important; margin: 0 16px !important; align-self: stretch; box-sizing: border-box; }
   .scene--film .film__bg { width: calc(100% - 32px); }
 }
+
+/* ── Phone type scale: one consistent set of sizes, scaled to the width ── */
+@media (max-width: 767px) {
+  /* section titles */
+  .x-h2, .h-sec, .x-frame__title, .x-kin.x-frame__title { font-size: clamp(26px, 7.8vw, 32px) !important; line-height: 1.12 !important; }
+  .h-display, .h-display.cta__h { font-size: clamp(28px, 8.4vw, 34px) !important; line-height: 1.1 !important; }
+  .airlock__title { font-size: clamp(26px, 8vw, 32px) !important; }
+  /* card / beat titles */
+  .svc-beat__t, .scene--svc .svc-beat__t { font-size: clamp(26px, 7.6vw, 32px) !important; }
+  .slide__title { font-size: clamp(22px, 6.2vw, 26px) !important; }
+  .x-h3, .x-h4, h3.ix__t { font-size: clamp(18px, 5vw, 21px) !important; }
+  /* statements and captions */
+  .x-statement, .x-scrub.x-statement { font-size: clamp(20px, 5.7vw, 23px) !important; line-height: 1.35 !important; }
+  .airlock__tag { font-size: clamp(18px, 5.2vw, 21px) !important; line-height: 1.4 !important; }
+  .x-showcase__cap { font-size: 12px !important; }
+  /* body copy */
+  .x-body, .x-hero__intro, .h-lede, .film__p, .cta__p { font-size: 15.5px !important; line-height: 1.6 !important; }
+}
+@media (max-width: 374px) {
+  .x-h2, .h-sec, .x-frame__title { font-size: 25px !important; }
+  .h-display { font-size: 27px !important; }
+}

@@ -642,7 +642,9 @@ const createFieldController = (canvas: HTMLCanvasElement): FieldController | nul
 
   const tick = () => {
     if (destroyed || !running) return;
-    draw();
+    // phones: hold the frame while a touch scroll is in flight
+    if (document.documentElement.classList.contains("is-scrolling-touch")) lastFrameAt = performance.now();
+    else draw();
     frame = requestAnimationFrame(tick);
   };
 

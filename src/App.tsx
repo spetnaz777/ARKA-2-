@@ -3,7 +3,7 @@ import { RouterProvider, useRouter } from "./lib/router";
 import { canonical, metaFor } from "./lib/seo";
 import { Footer, Header } from "./components/layout";
 import { Gate } from "./components/Gate";
-import { CursorCrosshair, GlassDefs, useGlass, useMagnetic, useSmoothScroll } from "./components/fx";
+import { CursorCrosshair, GlassDefs, useGlass, useMagnetic, useSmoothScroll, useTouchScrollFlag } from "./components/fx";
 import Home from "./pages/Home";
 import { About, CaseStudy, Contact, Journal, LocalLanding, NotFound, Privacy, ServicePage, ServicesOverview, Terms, Work } from "./pages/pages";
 import { LOCAL_PAGES } from "./content/growth";
@@ -67,6 +67,7 @@ function Shell() {
   useHeadSync(path, found);
   useGlass();
   useSmoothScroll();
+  useTouchScrollFlag();
   useMagnetic();
   return (
     <>

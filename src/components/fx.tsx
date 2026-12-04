@@ -486,3 +486,25 @@ export function useSmoothScroll() {
     };
   }, []);
 }
+
+/* Phones: flag the moments the page is being scrolled (html.is-scrolling-touch,
+   cleared ~140 ms after the last scroll event). Canvas/WebGL effects skip
+   drawing while it is set, so every frame of a touch scroll goes to the scroll. */
+export function useTouchScrollFlag() {
+  useEffect(() => {
+    if (!window.matchMedia("(hover: none), (max-width: 767px)").matches) return;
+    const root = document.documentElement;
+    let t = 0;
+    const on = () => {
+      if (!root.classList.contains("is-scrolling-touch")) root.classList.add("is-scrolling-touch");
+      window.clearTimeout(t);
+      t = window.setTimeout(() => root.classList.remove("is-scrolling-touch"), 140);
+    };
+    window.addEventListener("scroll", on, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", on);
+      window.clearTimeout(t);
+      root.classList.remove("is-scrolling-touch");
+    };
+  }, []);
+}
