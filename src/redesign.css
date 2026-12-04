@@ -953,3 +953,42 @@ html.intro-pending .ec__sun, html.intro-pending .ec__streak, html.intro-pending 
 .v8 .x-card:hover > .x-card__n::before { width: 100%; }
 .v8 .x-card .x-card__n { color: rgba(255, 255, 255, 0.45); }
 [data-tone="light"] .v8 .x-card, .v8 [data-tone="light"] .x-card { border-top-color: rgba(0, 0, 0, 0.14) !important; }
+
+/* ── v16 · ARKA pixel field in the sky, copy on the planet ───── */
+.pff { position: relative; isolation: isolate; overflow: hidden; }
+.pff__layer { position: absolute; inset: 0; pointer-events: none; }
+.pff__canvas { display: block; width: 100%; height: 100%; }
+.pff__content { position: relative; z-index: 1; height: 100%; }
+
+.ec { --horizon: 62svh; }
+.ec__pixels {
+  position: absolute !important; z-index: 2; left: 0; right: 0;
+  top: calc(var(--header-h) + 8px); height: calc(var(--horizon) - var(--header-h) - 34px);
+  -webkit-mask-image: radial-gradient(ellipse 62% 70% at 50% 50%, #000 55%, transparent 100%);
+          mask-image: radial-gradient(ellipse 62% 70% at 50% 50%, #000 55%, transparent 100%);
+  opacity: calc(1 - var(--hp) * 1.6);
+  transform: translate3d(0, calc(var(--hp) * -12svh), 0);
+}
+/* the copy now sits on the planet's night side */
+.ec__copy {
+  position: absolute; z-index: 3; left: 0; right: 0; top: calc(var(--horizon) + clamp(34px, 6.5svh, 70px));
+  padding-top: 0; text-align: left;
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: 56px; align-items: end;
+}
+.ec__eyebrow { grid-column: 1 / -1; margin-bottom: 18px; }
+.ec__h { grid-column: 1; grid-row: 2 / span 2; font-size: clamp(34px, 4.2vw, 68px); }
+.ec__lede { grid-column: 2; grid-row: 2; margin: 0; max-width: 38ch; }
+.ec__ctas { grid-column: 2; grid-row: 3; justify-content: flex-start; margin-top: 22px; }
+.ec__readout { top: calc(var(--horizon) - 30px); }
+@media (max-width: 767px) {
+  .ec { --horizon: 52svh; }
+  .ec__pixels { height: calc(var(--horizon) - var(--header-h) - 20px); -webkit-mask-image: none; mask-image: none; }
+  .ec__copy { grid-template-columns: 1fr; top: calc(var(--horizon) + 26px); text-align: left; }
+  .ec__h, .ec__lede, .ec__ctas { grid-column: 1; grid-row: auto; }
+  .ec__h { font-size: clamp(30px, 8.6vw, 40px); }
+  .ec__lede { margin-top: 14px; font-size: 15px; }
+  .ec__ctas { margin-top: 18px; }
+}
+@media (max-width: 767px) {
+  .ec__pixels { -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 78%, transparent); mask-image: linear-gradient(180deg, transparent, #000 18%, #000 78%, transparent); }
+}

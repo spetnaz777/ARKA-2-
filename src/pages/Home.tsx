@@ -32,6 +32,7 @@ const STREAM_IMAGES = [
 ];
 const STREAM_PHONE = { cardWidth: 40, cardHeight: 56, birthHeight: 6, exitHeight: 118, railBirth: -18, railExit: 70, turnExit: 22 };
 const BlackHole = lazy(() => import("../components/ui/blackhole-hero-section"));
+import PixelFlowField from "../components/ui/pixel-flow-field";
 import { PortfolioGallery } from "../components/ui/portfolio-gallery";
 const LogosSection = lazy(() => import("../components/ui/logos-section"));
 
@@ -140,8 +141,39 @@ const FRAMES = ["a", "b", "c"] as const;
    A planet's night side fills the lower screen; on load it rises, its
    atmosphere catches the light and a sun breaks over the horizon.
    Scroll lifts the camera over the horizon; the pointer drifts the sky. */
+const PIXEL_COLORS = ["rgba(255,255,255,0.32)", "#9fb3e0", "#ffffff"];
+
 function Hero() {
   const ref = useRef<HTMLElement>(null);
+  // the word forms once the brand face has loaded and the entry gate is gone
+  const [word, setWord] = useState("");
+  const [held, setHeld] = useState(true);
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    let off = false;
+    document.fonts.load('400 100px "Anurati"').catch(() => {}).finally(() => !off && setWord("A R K A"));
+    const root = document.documentElement;
+    let t = 0;
+    const check = () => {
+      if (root.classList.contains("intro-pending") && !root.classList.contains("gate-done")) return;
+      window.clearTimeout(t);
+      t = window.setTimeout(() => !off && setHeld(false), 700);
+      mo.disconnect();
+    };
+    const mo = new MutationObserver(check);
+    mo.observe(root, { attributes: true, attributeFilter: ["class"] });
+    check();
+    const mq = window.matchMedia("(max-width: 767px)");
+    const on = () => setNarrow(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => {
+      off = true;
+      mo.disconnect();
+      window.clearTimeout(t);
+      mq.removeEventListener("change", on);
+    };
+  }, []);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -186,6 +218,19 @@ function Hero() {
         </div>
       </div>
 
+      <PixelFlowField
+        className="ec__pixels"
+        text={word}
+        fontFamily='"Anurati", sans-serif'
+        weight={400}
+        cellSize={narrow ? 4 : 6}
+        gap={narrow ? 2 : 3}
+        colors={PIXEL_COLORS}
+        pointerRadius={narrow ? 80 : 150}
+        speed={0.8}
+        paused={held || !word}
+      />
+
       <div className="container ec__copy">
         <p className="ec__eyebrow ec-in" style={{ ["--d" as string]: 0 }}>ARKA · AI Consulting · Toronto</p>
         <h1 id="hero-h" className="ec__h">
@@ -201,11 +246,6 @@ function Hero() {
         </div>
       </div>
 
-      <ol className="container ec__panel ec-in" style={{ ["--d" as string]: 6 }} aria-label="How an engagement runs">
-        <li><span className="ec__pn">01</span><b>Strategy</b><em>Find where AI pays off</em></li>
-        <li><span className="ec__pn">02</span><b>Systems</b><em>Build it into your tools</em></li>
-        <li><span className="ec__pn">03</span><b>Ownership</b><em>You keep the code and the results</em></li>
-      </ol>
       <span className="ec__readout ec__readout--l ec-in" style={{ ["--d" as string]: 7 }} aria-hidden="true">N 43.65° · W 79.38°</span>
       <span className="ec__readout ec__readout--r ec-in" style={{ ["--d" as string]: 7 }} aria-hidden="true"><MissionClock /></span>
     </section>
