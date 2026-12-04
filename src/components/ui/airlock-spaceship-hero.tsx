@@ -26,7 +26,21 @@ export interface AirlockHeroProps {
   hud?: [string, string];
   /** Monochrome grade (the moon) or full colour (the astronaut). */
   tone?: "mono" | "color";
+  /** Phones: where the subject sits across the frame over the clip, as
+   *  [clip progress 0–1, horizontal position 0–1] stops. The portrait crop
+   *  follows it so the subject stays centred. */
+  track?: [number, number][];
 }
+
+const along = (stops: [number, number][], t: number) => {
+  if (t <= stops[0][0]) return stops[0][1];
+  for (let i = 1; i < stops.length; i++) {
+    const [t1, x1] = stops[i];
+    const [t0, x0] = stops[i - 1];
+    if (t <= t1) return x0 + ((x1 - x0) * (t - t0)) / (t1 - t0 || 1);
+  }
+  return stops[stops.length - 1][1];
+};
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
@@ -42,9 +56,11 @@ export default function AirlockHero({
   id,
   hud = ["LUNAR APPROACH · 384,400 KM", "SYS.02 · ARKA/ORBIT"],
   tone = "mono",
+  track,
 }: AirlockHeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const posterRef = useRef<HTMLImageElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
   const tagRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
@@ -120,6 +136,18 @@ export default function AirlockHero({
       const ta = 1 - clamp(vp / 0.3, 0, 1);
       const pa = clamp((vp - 0.78) / 0.22, 0, 1);
       video.style.transform = `scale(${1 + vp * 0.08})`;
+      if (narrow && track) {
+        // keep the subject centred in the portrait crop (object-fit: cover)
+        const ew = video.clientWidth || window.innerWidth;
+        const eh = video.clientHeight || window.innerHeight;
+        const ar = video.videoWidth && video.videoHeight ? video.videoWidth / video.videoHeight : 16 / 9;
+        const W = Math.max(ew, eh * ar);
+        const c = along(track, vp);
+        const pos = W > ew ? clamp((c * W - ew / 2) / (W - ew), 0, 1) : 0.5;
+        const op = `${(pos * 100).toFixed(1)}% 50%`;
+        video.style.objectPosition = op;
+        if (posterRef.current) posterRef.current.style.objectPosition = op;
+      }
       if (scrimRef.current) scrimRef.current.style.opacity = String(Math.max(ta, pa) * 0.9);
       if (titleRef.current) {
         titleRef.current.style.opacity = String(ta);
@@ -176,7 +204,7 @@ export default function AirlockHero({
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [videoSrc, mobileVideoSrc]);
+  }, [videoSrc, mobileVideoSrc, track]);
 
   return (
     <section
@@ -188,7 +216,7 @@ export default function AirlockHero({
       style={{ height: reduced ? "100svh" : `${length * 100}svh` }}
     >
       <div className="airlock__stage">
-        {posterSrc && <img className="airlock__poster" src={posterSrc} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
+        {posterSrc && <img ref={posterRef} className="airlock__poster" src={posterSrc} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
         <video
           ref={videoRef}
           src={src ?? undefined}

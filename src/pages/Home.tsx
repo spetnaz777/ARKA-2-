@@ -141,6 +141,10 @@ const FRAMES = ["a", "b", "c"] as const;
    A planet's night side fills the lower screen; on load it rises, its
    atmosphere catches the light and a sun breaks over the horizon.
    Scroll lifts the camera over the horizon; the pointer drifts the sky. */
+/* where the subject sits across each scrub clip (progress, x) — measured from the frames */
+const AIRLOCK_TRACK: [number, number][] = [[0, 0.5], [0.35, 0.48], [0.5, 0.52], [0.62, 0.6], [0.78, 0.66], [1, 0.68]];
+const MOON_TRACK: [number, number][] = [[0, 0.5], [0.45, 0.5], [0.65, 0.55], [0.85, 0.62], [1, 0.63]];
+
 const PIXEL_COLORS = ["rgba(255,255,255,0.32)", "#9fb3e0", "#ffffff"];
 
 function Hero() {
@@ -588,6 +592,7 @@ export default function Home() {
         tone="color"
         videoSrc="/media/airlock-iss-1080.mp4"
         mobileVideoSrc="/media/airlock-iss-540m.mp4"
+        track={AIRLOCK_TRACK}
         posterSrc="/media/airlock-iss-poster.jpg"
         eyebrow="ARKA · Mission 01"
         title="THE AIRLOCK OPENS"
@@ -605,6 +610,7 @@ export default function Home() {
         id="orbit"
         videoSrc="/media/lunar-scrub-1080.mp4"
         mobileVideoSrc="/media/lunar-scrub-540.mp4"
+        track={MOON_TRACK}
         posterSrc="/media/lunar-scrub-poster.jpg"
         eyebrow="ARKA · Orbit"
         title="SYSTEMS ONLINE"

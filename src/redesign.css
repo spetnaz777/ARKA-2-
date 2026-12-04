@@ -993,3 +993,20 @@ html.intro-pending .ec__sun, html.intro-pending .ec__streak, html.intro-pending 
   .ec__pixels { -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 78%, transparent); mask-image: linear-gradient(180deg, transparent, #000 18%, #000 78%, transparent); }
 }
 .tool-logo { display: inline-flex; line-height: 0; }
+
+/* ── Phones: scrub videos crop around the subject (set in JS); the film
+   becomes a framed 16:9 window so nothing is sliced off ─────────────── */
+@media (max-width: 767px) {
+  .airlock--color .airlock__video, .airlock--color .airlock__poster { object-position: 50% 50%; }
+  .scene--film { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 22px; min-height: 0 !important; padding: 72px 0 64px !important; }
+  .scene--film .film__bg {
+    position: relative; inset: auto; width: calc(100% - 2 * var(--pad, 20px)); margin: 0 auto; aspect-ratio: 16 / 9;
+    border-radius: 18px; overflow: hidden; clip-path: none !important;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 30px 80px -30px rgba(120, 150, 255, 0.35);
+  }
+  .scene--film .film__video { transform: none !important; filter: none; }
+  .scene--film .film__bg::after { display: none; }
+  .scene--film .film__card { margin: 0 var(--pad, 20px) !important; max-width: none; text-align: center; }
+  .scene--film .film__card .lg--pill { margin-inline: auto; }
+  .scene--film .film__p { margin-inline: auto; }
+}
