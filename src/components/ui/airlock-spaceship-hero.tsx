@@ -62,17 +62,30 @@ export default function AirlockHero({
     setReduced(rm);
     const narrow = window.matchMedia("(max-width: 767px)").matches;
 
-    // load the clip only when the section is about a screen away
+    // load the clip only when the section is about a screen away. On phones,
+    // also wait for the visitor's first scroll, so someone who leaves from the
+    // hero never downloads it (the poster covers the gap).
+    let near = false;
+    let moved = !narrow || window.scrollY > 20;
+    const load = () => {
+      if (!near || !moved) return;
+      setSrc(narrow && mobileVideoSrc ? mobileVideoSrc : videoSrc);
+      lazy.disconnect();
+      window.removeEventListener("scroll", onFirstScroll);
+    };
+    const onFirstScroll = () => {
+      moved = true;
+      load();
+    };
     const lazy = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) {
-          setSrc(narrow && mobileVideoSrc ? mobileVideoSrc : videoSrc);
-          lazy.disconnect();
-        }
+        near = e.isIntersecting;
+        load();
       },
       { rootMargin: "120% 0px" },
     );
     lazy.observe(section);
+    if (!moved) window.addEventListener("scroll", onFirstScroll, { passive: true });
 
     let duration = 0;
     let target = 0;
@@ -157,6 +170,7 @@ export default function AirlockHero({
       lazy.disconnect();
       vis.disconnect();
       cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onFirstScroll);
       video.removeEventListener("loadedmetadata", onLoaded);
       video.removeEventListener("seeked", onSeeked);
       window.removeEventListener("scroll", onScroll);

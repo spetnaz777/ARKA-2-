@@ -992,3 +992,4 @@ html.intro-pending .ec__sun, html.intro-pending .ec__streak, html.intro-pending 
 @media (max-width: 767px) {
   .ec__pixels { -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 78%, transparent); mask-image: linear-gradient(180deg, transparent, #000 18%, #000 78%, transparent); }
 }
+.tool-logo { display: inline-flex; line-height: 0; }

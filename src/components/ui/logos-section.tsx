@@ -1,4 +1,4 @@
-import { ClaudeAI, Cursor, Github, GoogleGemini, Grok, OpenAI, Replicate, Vercel } from "@designali/logos";
+import { ToolLogo } from "./tool-logos";
 import { GridPattern } from "./grid-pattern";
 
 export default function LogosSection() {
@@ -18,14 +18,14 @@ export default function LogosSection() {
       <div className="logos-sec__inner container">
         <p className="eyebrow logos-sec__label">The tools behind every ARKA build.</p>
         <div className="logos-sec__row">
-          <OpenAI size={36} />
-          <ClaudeAI size={36} />
-          <GoogleGemini size={36} />
-          <Github size={36} />
-          <Vercel size={36} />
-          <Replicate size={36} />
-          <Cursor size={36} />
-          <Grok size={36} />
+          <ToolLogo name="OpenAI" label="OpenAI" />
+          <ToolLogo name="ClaudeAI" label="Claude" />
+          <ToolLogo name="GoogleGemini" label="Google Gemini" />
+          <ToolLogo name="Github" label="GitHub" />
+          <ToolLogo name="Vercel" label="Vercel" />
+          <ToolLogo name="Replicate" label="Replicate" />
+          <ToolLogo name="Cursor" label="Cursor" />
+          <ToolLogo name="Grok" label="Grok" />
         </div>
       </div>
     </section>

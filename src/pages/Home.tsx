@@ -587,7 +587,7 @@ export default function Home() {
         id="airlock"
         tone="color"
         videoSrc="/media/airlock-iss-1080.mp4"
-        mobileVideoSrc="/media/airlock-iss-540.mp4"
+        mobileVideoSrc="/media/airlock-iss-540m.mp4"
         posterSrc="/media/airlock-iss-poster.jpg"
         eyebrow="ARKA · Mission 01"
         title="THE AIRLOCK OPENS"
