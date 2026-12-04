@@ -72,7 +72,7 @@ function EventHorizon() {
             doppler={0.6} exposure={1.05} glow={narrow ? 0.55 : 0.6}
             focus={narrow ? [0.5, 0.7] : [0.72, 0.5]} distance={narrow ? 22 : 17}
             roll={narrow ? -10 : -18} fov={narrow ? 56 : 40} elevation={narrow ? -6 : -5}
-            steps={narrow ? 150 : 190} resolution={narrow ? 0.55 : 0.6} maxDpr={1.25} maxFps={30} maxScenePixels={narrow ? 220_000 : 380_000}
+            steps={narrow ? 150 : 190} resolution={narrow ? 0.5 : 0.55} maxDpr={1.25} maxFps={30} maxScenePixels={narrow ? 200_000 : 300_000}
             scrim={narrow ? "top" : "left"} scrimStrength={0.88} vignette={0.3} starBrightness={0.5}
           />
         </Suspense>
@@ -154,7 +154,11 @@ function Hero() {
     io.observe(el);
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
+    let idle = 0;
     const onScroll = () => {
+      el.classList.add("is-scrolling");
+      window.clearTimeout(idle);
+      idle = window.setTimeout(() => el.classList.remove("is-scrolling"), 160);
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
@@ -178,6 +182,7 @@ function Hero() {
       window.removeEventListener("scroll", onScroll);
       el.removeEventListener("pointermove", onMove);
       cancelAnimationFrame(raf);
+      window.clearTimeout(idle);
     };
   }, []);
 
@@ -196,8 +201,10 @@ function Hero() {
       </div>
       <div className="sx__fade" aria-hidden="true" />
       <div className="sx__core" aria-hidden="true">
+        <span className="sx__flare" />
         <Logo className="sx__logo" />
       </div>
+      <span className="sx__scan" aria-hidden="true" />
 
       {/* the frame: a thin border around the stage */}
       <div className="sxf" aria-hidden="true">

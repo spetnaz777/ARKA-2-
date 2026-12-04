@@ -430,3 +430,59 @@ export function GlassDefs() {
     </svg>
   );
 }
+
+/* Inertial wheel scrolling (Lenis-style): mouse-wheel and trackpad input glide
+   to their target instead of jumping in steps. The page still scrolls
+   natively, so sticky/pinned scenes, anchors, keyboard and the scrollbar all
+   keep working. Off for touch, reduced motion, zoom gestures, open menus and
+   anything that scrolls on its own (lightbox, menu panel, textareas). */
+export function useSmoothScroll() {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const doc = document.documentElement;
+    let target = window.scrollY;
+    let cur = target;
+    let raf = 0;
+    let running = false;
+    const max = () => doc.scrollHeight - window.innerHeight;
+    const ownScroller = (el: EventTarget | null) => {
+      for (let n = el as HTMLElement | null; n && n !== document.body; n = n.parentElement) {
+        if (n.dataset && "noSmooth" in n.dataset) return true;
+        const oy = getComputedStyle(n).overflowY;
+        if ((oy === "auto" || oy === "scroll") && n.scrollHeight > n.clientHeight + 1) return true;
+      }
+      return false;
+    };
+    const step = () => {
+      cur += (target - cur) * 0.11;
+      if (Math.abs(target - cur) < 0.4) { cur = target; running = false; }
+      window.scrollTo({ top: cur, behavior: "instant" as ScrollBehavior });
+      if (running) raf = requestAnimationFrame(step);
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (getComputedStyle(document.body).overflow === "hidden" || doc.style.overflow === "hidden") return;
+      if (ownScroller(e.target)) return;
+      e.preventDefault();
+      if (!running) target = cur = window.scrollY;
+      const d = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+      target = Math.max(0, Math.min(max(), target + d));
+      if (!running) { running = true; raf = requestAnimationFrame(step); }
+    };
+    // keyboard, scrollbar drags, anchor jumps: resync when we are not driving
+    const onScroll = () => { if (!running) target = cur = window.scrollY; };
+    const stop = () => { running = false; cancelAnimationFrame(raf); target = cur = window.scrollY; };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("keydown", stop);
+    window.addEventListener("pointerdown", stop);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", stop);
+      window.removeEventListener("pointerdown", stop);
+    };
+  }, []);
+}
