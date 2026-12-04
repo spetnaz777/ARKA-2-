@@ -247,8 +247,21 @@ export function Footer() {
   const { path } = useRouter();
   const year = new Date().getFullYear();
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-tone="dark">
       <div className="container">
+        <div className="site-footer__sig">
+          <p className="site-footer__k">AI Consulting · Toronto &amp; the GTA · Worldwide</p>
+          <p className="site-footer__line">Tell us where AI could take your business.</p>
+          <Link to="/contact" className="lg lg--pill lg--solid site-footer__cta">Book a strategy call</Link>
+        </div>
+        <ul className="site-footer__links" aria-label="AI consulting">
+          <li><Link to="/ai-consulting-toronto">AI consulting Toronto</Link></li>
+          <li><Link to="/ai-strategy-consulting">AI strategy</Link></li>
+          <li><Link to="/ai-readiness-assessment">AI readiness</Link></li>
+          <li><Link to="/ai-implementation-services">AI implementation</Link></li>
+          <li><Link to="/generative-ai-consulting">Generative AI</Link></li>
+          <li><Link to="/llm-integration-consulting">LLM integration</Link></li>
+        </ul>
         <div className="site-footer__top">
           <Link to="/" aria-label="ARKA — home" className="site-footer__brand">
             <Wordmark />
@@ -281,6 +294,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
+      <div className="site-footer__mark" aria-hidden="true"><span className="anurati">ARKA</span></div>
     </footer>
   );
 }

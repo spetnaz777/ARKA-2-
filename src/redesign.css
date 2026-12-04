@@ -666,3 +666,90 @@ html.intro-pending .sx__stream, html.intro-pending .sx__flare, html.intro-pendin
   border-radius: 2px;
 }
 .sx__cam { transform: perspective(1400px) rotateY(calc(var(--mx) * 6deg)) rotateX(calc(var(--my) * -3.5deg)) scale(calc(1 + var(--hp) * 0.9)); }
+
+/* ════════════════════════════════════════════════════════════
+   v14 — every page in the same language as the home hero
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Monochrome world: photography in silver, accents neutral ── */
+img[src^="/media/v8/"] { filter: grayscale(1) contrast(1.06) brightness(0.92); transition: filter 0.9s var(--rise); }
+.x-svc-card:hover img[src^="/media/v8/"], .x-card:hover img[src^="/media/v8/"] { filter: grayscale(0.35) contrast(1.04) brightness(0.96); }
+.v8, .v8 * { --acc: #ecebe6 !important; --acc2: #7c818d !important; }
+.v8__stars { opacity: 0.6; }
+
+/* ── Page openings: the hero's language ─────────────────────── */
+.op__title, .x-hero__title {
+  text-transform: uppercase; font-weight: 200 !important;
+  font-size: clamp(30px, 4.4vw, 70px) !important; line-height: 1.14 !important;
+  letter-spacing: 0.12em !important; max-width: 20ch !important;
+  animation: op-track 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+.op__title em, .op__title .accent, .x-hero__title em, .x-hero__title [class*="accent"] { color: rgba(255, 255, 255, 0.46) !important; font-style: normal; background: none !important; -webkit-text-fill-color: currentColor; }
+@keyframes op-track { from { letter-spacing: 0.5em; opacity: 0; } to { letter-spacing: 0.12em; opacity: 1; } }
+.x-hero__eyebrow { letter-spacing: 0.42em !important; font-size: 11px !important; }
+.x-hero__intro { font-size: clamp(16px, 1.2vw, 19px) !important; line-height: 1.6; color: rgba(255, 255, 255, 0.68) !important; max-width: 52ch; }
+/* frame: same hairline + readouts as the home hero, plus the scan line */
+.op-hud__c { border-color: rgba(255, 255, 255, 0.7) !important; }
+.op-hud__l { background: rgba(255, 255, 255, 0.16) !important; }
+.op-hud__r { font: 400 10px/1 var(--sans) !important; letter-spacing: 0.32em !important; text-transform: uppercase; color: rgba(255, 255, 255, 0.42) !important; }
+.op-hud::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  animation: op-scan 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.3s both;
+}
+@keyframes op-scan { from { transform: translateY(0); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 0.5; } to { transform: translateY(calc(100svh - var(--header-h) - 60px)); opacity: 0; } }
+/* orbit opening (services): quieter satellites */
+.op-orbit__label { font-size: 10px !important; letter-spacing: 0.28em !important; text-transform: uppercase; }
+.op-orbit__ring { stroke: rgba(255, 255, 255, 0.12) !important; }
+
+/* ── Section heads ─────────────────────────────────────────── */
+.v8 .x-sec h2, .v8 .x-sec .x-h2 { font-weight: 200 !important; letter-spacing: -0.02em !important; }
+.x-eyebrow { letter-spacing: 0.32em !important; font-size: 11px !important; text-transform: uppercase; }
+.x-eyebrow__bar { background: rgba(255, 255, 255, 0.4) !important; }
+
+/* ── Ticker: a thin readout instead of a shouting marquee ───── */
+.x-marquee { padding: 16px 0 !important; border-color: rgba(255, 255, 255, 0.08) !important; }
+.x-marquee__track { animation-duration: 90s !important; }
+.x-marquee__t {
+  font: 300 12px/1 var(--sans) !important; letter-spacing: 0.42em !important; text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5) !important; -webkit-text-stroke: 0 !important; padding-inline: 34px !important;
+}
+.x-marquee__dot { width: 4px !important; height: 4px !important; background: rgba(255, 255, 255, 0.35) !important; transform: rotate(45deg); border-radius: 0 !important; }
+
+/* ── Reveals: slower, softer, cheaper (no blur) ─────────────── */
+.js .reveal { filter: none !important; transform: translate3d(0, 28px, 0); transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) !important; }
+.js .reveal.is-in { transform: none; }
+
+/* ── Cards on inner pages: one glass, one radius, quiet labels ── */
+.v8 .x-card.lg, .v8 .x-svc-card.lg { border-radius: 24px !important; }
+.x-svc-card__n, .x-card__tag, [class*="x-card"] [class*="__tag"] { letter-spacing: 0.3em !important; font-size: 10px !important; text-transform: uppercase; }
+.x-svc-card__t { font-weight: 200 !important; letter-spacing: -0.01em; }
+
+/* ── Footer: signature band + monumental wordmark ───────────── */
+.site-footer { position: relative; overflow: hidden; background: #020305 !important; color: #f5f5f7; padding-top: 0 !important; }
+.site-footer__sig {
+  display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 18px 40px;
+  padding: clamp(64px, 8vw, 120px) 0 40px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.site-footer__k { grid-column: 1 / -1; margin: 0; font: 400 11px/1 var(--sans); letter-spacing: 0.42em; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); }
+.site-footer__line { margin: 0; font: 200 clamp(28px, 3.4vw, 52px)/1.1 var(--sans); letter-spacing: -0.02em; max-width: 20ch; }
+.site-footer__links { display: flex; flex-wrap: wrap; gap: 10px 28px; list-style: none; margin: 0; padding: 26px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.site-footer__links a { color: rgba(255, 255, 255, 0.55); text-decoration: none; font-size: 13px; letter-spacing: 0.06em; transition: color 0.3s ease; }
+.site-footer__links a:hover { color: #fff; }
+.site-footer__top { padding-top: 26px; }
+.site-footer__mark {
+  position: relative; z-index: 0; pointer-events: none; user-select: none; text-align: center;
+  margin-top: 30px; line-height: 0.74; height: 0.62em; overflow: hidden;
+  font-size: clamp(90px, 22vw, 360px); color: rgba(255, 255, 255, 0.06);
+}
+.site-footer__mark .anurati { letter-spacing: 0.08em; }
+@media (max-width: 767px) {
+  .site-footer__sig { grid-template-columns: 1fr; }
+  .site-footer__cta { justify-self: start; }
+  .op__title, .x-hero__title { font-size: clamp(24px, 7.6vw, 34px) !important; letter-spacing: 0.08em !important; }
+  @keyframes op-track { from { letter-spacing: 0.3em; opacity: 0; } to { letter-spacing: 0.08em; opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .op__title, .x-hero__title, .op-hud::before { animation: none !important; }
+}
+.site-footer .site-footer__cta.lg { color: #0a0a0a !important; min-height: 50px; padding: 0 26px; }
