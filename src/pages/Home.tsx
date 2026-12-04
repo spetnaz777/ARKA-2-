@@ -136,7 +136,84 @@ function MissionClock() {
    the vanishing point, thin wide-tracked title. Scrolling flies the camera
    into the corridor (--hp); the corridor drifts with the pointer (--mx/--my). */
 const FRAMES = ["a", "b", "c"] as const;
+/* ── Hero · Eclipse ──────────────────────────────────────────
+   A planet's night side fills the lower screen; on load it rises, its
+   atmosphere catches the light and a sun breaks over the horizon.
+   Scroll lifts the camera over the horizon; the pointer drifts the sky. */
 function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const hp = Math.min(1, Math.max(0, window.scrollY / (el.offsetHeight || 1)));
+        el.style.setProperty("--hp", hp.toFixed(4));
+      });
+    };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      el.style.setProperty("--mx", ((e.clientX / window.innerWidth) * 2 - 1).toFixed(3));
+      el.style.setProperty("--my", ((e.clientY / window.innerHeight) * 2 - 1).toFixed(3));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    el.addEventListener("pointermove", onMove);
+    onScroll();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      el.removeEventListener("pointermove", onMove);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <section ref={ref} className="ec" data-tone="dark" aria-labelledby="hero-h">
+      <div className="ec__sky" aria-hidden="true">
+        <span className="ec__stars ec__stars--far" />
+        <span className="ec__stars ec__stars--near" />
+      </div>
+      <div className="ec__world" aria-hidden="true">
+        <div className="ec__rise">
+          <span className="ec__glow" />
+          <span className="ec__planet" />
+          <span className="ec__rim" />
+          <span className="ec__sun" />
+          <span className="ec__streak" />
+        </div>
+      </div>
+
+      <div className="container ec__copy">
+        <p className="ec__eyebrow ec-in" style={{ ["--d" as string]: 0 }}>ARKA · AI Consulting · Toronto</p>
+        <h1 id="hero-h" className="ec__h">
+          <span className="ec-in" style={{ ["--d" as string]: 1 }}>AI consulting for</span>{" "}
+          <span className="ec-in ec__h-2" style={{ ["--d" as string]: 2 }}>what comes next.</span>
+        </h1>
+        <p className="ec__lede ec-in" style={{ ["--d" as string]: 3 }}>
+          We help businesses <WordSwap words={["adopt AI that works.", "automate the busywork.", "build what comes next."]} />
+        </p>
+        <div className="ec__ctas ec-in" style={{ ["--d" as string]: 4 }}>
+          <Link to="/contact" className="lg lg--pill lg--solid">Book a strategy call</Link>
+          <ShowreelButton className="lg lg--pill" />
+        </div>
+      </div>
+
+      <ol className="container ec__panel ec-in" style={{ ["--d" as string]: 6 }} aria-label="How an engagement runs">
+        <li><span className="ec__pn">01</span><b>Strategy</b><em>Find where AI pays off</em></li>
+        <li><span className="ec__pn">02</span><b>Systems</b><em>Build it into your tools</em></li>
+        <li><span className="ec__pn">03</span><b>Ownership</b><em>You keep the code and the results</em></li>
+      </ol>
+      <span className="ec__readout ec__readout--l ec-in" style={{ ["--d" as string]: 7 }} aria-hidden="true">N 43.65° · W 79.38°</span>
+      <span className="ec__readout ec__readout--r ec-in" style={{ ["--d" as string]: 7 }} aria-hidden="true"><MissionClock /></span>
+    </section>
+  );
+}
+
+/* previous corridor hero, kept for reference (not rendered) */
+export function HeroCorridor() {
   const ref = useRef<HTMLElement>(null);
   const [phone, setPhone] = useState(false);
   const [frame, setFrame] = useState<(typeof FRAMES)[number]>("a");

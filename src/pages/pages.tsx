@@ -745,37 +745,49 @@ export function Terms() {
 }
 
 /* ── Journal + GTA landing pages ─────────────────────────── */
+/* An index, not a wall of cards: one hairline row per entry. */
+function IndexList({ items }: { items: { key: string; kicker: string; title: string; text: string; href: string; internal: boolean }[] }) {
+  return (
+    <ol className="ix" role="list">
+      {items.map((it, i) => {
+        const body = (
+          <>
+            <span className="ix__n">{String(i + 1).padStart(2, "0")}</span>
+            <span className="ix__k">{it.kicker}</span>
+            <h3 className="ix__t">{it.title}</h3>
+            <p className="ix__d">{it.text}</p>
+            <span className="ix__go" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+            </span>
+          </>
+        );
+        return (
+          <Reveal as="li" key={it.key} className="ix__row" delay={Math.min(i, 6) * 50}>
+            {it.internal ? <Link className="ix__a" to={it.href}>{body}</Link> : <a className="ix__a" href={it.href}>{body}</a>}
+          </Reveal>
+        );
+      })}
+    </ol>
+  );
+}
+
 export function PostCards({ slugs }: { slugs: string[] }) {
   const posts = slugs.map(postBySlug).filter(Boolean) as Post[];
   return (
-    <ul className="x-principles x-reading" role="list">
-      {posts.map((p, i) => (
-        <Reveal as="li" key={p.slug} delay={i * 60}>
-          <TiltCard className="x-card x-card--tall lg lg--card">
-            <span className="x-card__n">{p.topic}</span>
-            <h3 className="x-h4"><a className="x-card__link" href={`/blog/${p.slug}`}>{p.title}</a></h3>
-            <p className="x-body">{p.description}</p>
-          </TiltCard>
-        </Reveal>
-      ))}
-    </ul>
+    <IndexList
+      items={posts.map((p) => ({ key: p.slug, kicker: p.topic, title: p.title, text: p.description, href: `/blog/${p.slug}`, internal: false }))}
+    />
   );
 }
 
 function LocalCards({ slugs }: { slugs: string[] }) {
   const pages = slugs.map(localBySlug).filter(Boolean) as typeof LOCAL_PAGES;
   return (
-    <ul className="x-principles x-reading" role="list">
-      {pages.map((l, i) => (
-        <Reveal as="li" key={l.slug} delay={i * 60}>
-          <TiltCard className="x-card x-card--tall lg lg--card">
-            <span className="x-card__n">{l.eyebrow.split(" · ")[0]}</span>
-            <h3 className="x-h4"><Link className="x-card__link" to={`/${l.slug}`}>{l.metaTitle.replace(/ \| ARKA$/, "")}</Link></h3>
-            <p className="x-body">{l.intro}</p>
-          </TiltCard>
-        </Reveal>
-      ))}
-    </ul>
+    <IndexList
+      items={pages.map((l) => ({
+        key: l.slug, kicker: l.eyebrow.split(" · ")[0], title: l.metaTitle.replace(/ \| ARKA$/, ""), text: l.intro, href: `/${l.slug}`, internal: true,
+      }))}
+    />
   );
 }
 
