@@ -1010,3 +1010,7 @@ html.intro-pending .ec__sun, html.intro-pending .ec__streak, html.intro-pending 
   .scene--film .film__card .lg--pill { margin-inline: auto; }
   .scene--film .film__p { margin-inline: auto; }
 }
+@media (max-width: 767px) {
+  .scene--film .film__card.container { width: auto !important; max-width: none !important; margin: 0 16px !important; align-self: stretch; box-sizing: border-box; }
+  .scene--film .film__bg { width: calc(100% - 32px); }
+}
