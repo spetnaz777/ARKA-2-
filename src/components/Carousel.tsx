@@ -89,7 +89,7 @@ export function Carousel({ projects, intro }: { projects: Project[]; intro?: Rea
                   <span>{p.summary}</span>
                 </p>
                 <p className="slide__actions">
-                  <Link to={`/work/${p.slug}`} className="slide__cs">Case study <Icon name="arrow-r" size={16} /></Link>
+                  <Link to={`/work/${p.slug}`} className="slide__cs lg lg--pill">Case study <Icon name="arrow-r" size={16} /></Link>
                   <VisitLink p={p} className="slide__visit" />
                 </p>
               </div>

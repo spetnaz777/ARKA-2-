@@ -8,7 +8,7 @@ export const SITE = {
   email: "arka.secops@gmail.com",
   location: "Greater Toronto Area, Canada",
   locationShort: "GTA-Based · Worldwide",
-  positioning: "AI, Software & Digital Growth",
+  positioning: "AI Consulting",
   cta: "Let's Build What's Next.",
 };
 
@@ -46,15 +46,15 @@ export const SERVICES: Service[] = [
   {
     slug: "ai-solutions",
     n: "01",
-    short: "AI Solutions",
-    name: "AI Solutions",
+    short: "AI Consulting",
+    name: "AI Consulting & Solutions",
     icon: "chip",
-    card: "Custom AI tools, automation and system integration.",
+    card: "AI strategy, automation and custom AI systems, built into how you work.",
     graphic: "ai",
     heroTitle: ["AI systems that do", "the repetitive work."],
     intro:
       "Custom AI tools, automation and integrations built around your workflows: lead follow-up, customer enquiries, scheduling, CRM syncing and the manual work in between.",
-    metaTitle: "AI Automation, Chatbots & Custom AI Tools | ARKA",
+    metaTitle: "AI Consulting, Automation & Custom AI Tools | ARKA",
     metaDesc:
       "Custom AI automation, AI chatbots, lead follow-up and internal AI tools, integrated with the software you already run. GTA-based studio, clients worldwide.",
     problems: [
@@ -226,7 +226,7 @@ export const SERVICES: Service[] = [
     short: "Tech Consulting",
     name: "Technology Consulting",
     icon: "layers",
-    card: "Strategy, architecture and scalable tech solutions.",
+    card: "AI readiness, architecture and the technology decisions around it.",
     graphic: "consulting",
     heroTitle: ["Clear technology decisions,", "built to scale."],
     intro:

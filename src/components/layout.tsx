@@ -232,7 +232,7 @@ export function ContactBanner({ id }: { id?: string }) {
           <span className="cbanner__sep" aria-hidden="true" />
           <div className="cbanner__text">
             <h2 id={`${id ?? "cb"}-h`} className="cbanner__h">Let’s Build What’s Next.</h2>
-            <p>From AI systems to full digital growth — we’re ready to bring your vision to life.</p>
+            <p>Tell us where AI could take your business — we’ll map it with you.</p>
           </div>
           <Button to="/contact" variant="primary" className="cbanner__btn">
             Get in Touch

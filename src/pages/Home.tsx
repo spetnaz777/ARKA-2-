@@ -12,7 +12,7 @@ import { ImageStreamHero } from "../components/ui/image-stream-hero";
 import { lazy, Suspense } from "react";
 
 import { Logo } from "../components/Logo";
-import { CyberLines } from "../components/cyber";
+import { Spine } from "../components/cyber";
 
 /* Corridor imagery: self-hosted (CSP is img-src 'self'), portrait crops with one
    cinematic grade. Sources and licences in public/media/CREDITS.md. */
@@ -131,70 +131,108 @@ function MissionClock() {
   return <span>T+ {p(Math.floor(t / 3600))}:{p(Math.floor(t / 60) % 60)}:{p(t % 60)}</span>;
 }
 
-/* ── Scene 1 · Hero: the image corridor ─────────────────────── */
+/* ── Scene 1 · Hero: the image corridor ─────────────────────
+   Minimal frame (three variants, ?frame=a|b|c for review), plain logo at
+   the vanishing point, thin wide-tracked title. Scrolling flies the camera
+   into the corridor (--hp); the corridor drifts with the pointer (--mx/--my). */
+const FRAMES = ["a", "b", "c"] as const;
 function Hero() {
   const ref = useRef<HTMLElement>(null);
   const [phone, setPhone] = useState(false);
+  const [frame, setFrame] = useState<(typeof FRAMES)[number]>("a");
   useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("frame");
+    if (q && (FRAMES as readonly string[]).includes(q)) setFrame(q as (typeof FRAMES)[number]);
     const mq = window.matchMedia("(max-width: 767px)");
     const on = () => setPhone(mq.matches);
     on();
     mq.addEventListener("change", on);
-    // the corridor stops compositing while it is off-screen
     const el = ref.current;
-    const io = el ? new IntersectionObserver(([e]) => el.classList.toggle("is-off", !e.isIntersecting)) : null;
-    if (el && io) io.observe(el);
-    return () => { mq.removeEventListener("change", on); io?.disconnect(); };
+    if (!el) return () => mq.removeEventListener("change", on);
+    // the corridor stops compositing while it is off-screen
+    const io = new IntersectionObserver(([e]) => el.classList.toggle("is-off", !e.isIntersecting));
+    io.observe(el);
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const hp = Math.min(1, Math.max(0, window.scrollY / (el.offsetHeight || 1)));
+        el.style.setProperty("--hp", hp.toFixed(4));
+      });
+    };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      el.style.setProperty("--mx", ((e.clientX / window.innerWidth) * 2 - 1).toFixed(3));
+      el.style.setProperty("--my", ((e.clientY / window.innerHeight) * 2 - 1).toFixed(3));
+    };
+    if (!still) {
+      window.addEventListener("scroll", onScroll, { passive: true });
+      el.addEventListener("pointermove", onMove);
+      onScroll();
+    }
+    return () => {
+      mq.removeEventListener("change", on);
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      el.removeEventListener("pointermove", onMove);
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
   return (
-    <section ref={ref} className="sx" data-tone="dark" aria-labelledby="hero-h">
+    <section ref={ref} className="sx" data-tone="dark" data-frame={frame} aria-labelledby="hero-h">
       <div className="sx__space" aria-hidden="true" />
-      <ImageStreamHero
-        images={STREAM_IMAGES}
-        cards={9}
-        speed={phone ? 26 : 32}
-        axis={50}
-        path={phone ? STREAM_PHONE : undefined}
-        className="sx__stream"
-        aria-hidden="true"
-      />
+      <div className="sx__cam" aria-hidden="true">
+        <ImageStreamHero
+          images={STREAM_IMAGES}
+          cards={9}
+          speed={phone ? 26 : 32}
+          axis={50}
+          path={phone ? STREAM_PHONE : undefined}
+          className="sx__stream"
+        />
+      </div>
       <div className="sx__fade" aria-hidden="true" />
       <div className="sx__core" aria-hidden="true">
-        <span className="sx__halo" />
         <Logo className="sx__logo" />
       </div>
-      <CyberLines side="left" jog={150} blocks={false} className="sx__lines" />
+
+      {/* the frame: a thin border around the stage */}
+      <div className="sxf" aria-hidden="true">
+        <span className="sxf__edge sxf__edge--t" />
+        <span className="sxf__edge sxf__edge--b" />
+        <span className="sxf__edge sxf__edge--l" />
+        <span className="sxf__edge sxf__edge--r" />
+        <span className="sxf__c sxf__c--tl" />
+        <span className="sxf__c sxf__c--tr" />
+        <span className="sxf__c sxf__c--bl" />
+        <span className="sxf__c sxf__c--br" />
+        <span className="sxf__tick sxf__tick--l" />
+        <span className="sxf__tick sxf__tick--r" />
+        <span className="sxf__tag sxf__tag--tl">ARKA / 01</span>
+        <span className="sxf__tag sxf__tag--tr">N 43.65° · W 79.38°</span>
+        <span className="sxf__tag sxf__tag--bl">SYS · ONLINE</span>
+        <span className="sxf__tag sxf__tag--br"><MissionClock /></span>
+      </div>
 
       <div className="container sx__top">
-        <p className="sx__eyebrow sx-rise" style={{ ["--d" as string]: 0 }}>
-          <span className="sx__dot" aria-hidden="true" /> ARKA · AI Studio · Toronto
-        </p>
+        <p className="sx__eyebrow sx-rise" style={{ ["--d" as string]: 0 }}>ARKA · Toronto</p>
         <h1 id="hero-h" className="sx__h">
-          <span className="sx-rise" style={{ ["--d" as string]: 1 }}>AI, Software &amp;</span>{" "}
-          <span className="sx-rise sx__h-2" style={{ ["--d" as string]: 2 }}>Digital Growth.</span>
+          <span className="sx-rise" style={{ ["--d" as string]: 1 }}>AI Consulting</span>{" "}
+          <span className="sx-rise sx__h-2" style={{ ["--d" as string]: 2 }}>For What Comes Next</span>
         </h1>
       </div>
 
       <div className="container sx__bottom">
         <p className="sx__copy sx-rise" style={{ ["--d" as string]: 3 }}>
-          We build <WordSwap words={["AI that works.", "sites that sell.", "growth that lasts."]} />
+          We help businesses <WordSwap words={["adopt AI that works.", "automate the busywork.", "build what comes next."]} />
         </p>
         <div className="sx__ctas sx-rise" style={{ ["--d" as string]: 4 }}>
           <Link to="/contact" className="lg lg--pill lg--solid">Get Started</Link>
           <ShowreelButton className="lg lg--pill" />
         </div>
-      </div>
-
-      <div className="sx__telemetry" aria-hidden="true">
-        <span>N 43.65° · W 79.38°</span>
-        <span className="sx__tick" />
-        <span>SYS · ONLINE</span>
-      </div>
-      <div className="sx__telemetry sx__telemetry--r" aria-hidden="true">
-        <span>ARKA–01</span>
-        <span className="sx__tick" />
-        <MissionClock />
       </div>
       <span className="sx__scroll" aria-hidden="true"><span /></span>
     </section>
@@ -214,7 +252,8 @@ function Services() {
     window.scrollTo({ top: top + ((k + 0.5) / SERVICES.length) * total, behavior: "auto" });
   };
   return (
-    <section ref={scene} className="scene scene--svc" data-tone="dark" aria-labelledby="svc-h">
+    <section ref={scene} className="scene scene--svc cy-sec" data-tone="dark" aria-labelledby="svc-h">
+      <Spine />
       <div className="stage svc-stage">
         <div className="bgfield bgfield--svc" aria-hidden="true">
           <picture>
@@ -223,10 +262,9 @@ function Services() {
           </picture>
         </div>
         <div className="scangrid" aria-hidden="true" />
-        <CyberLines side="left" n="01" label="Services" />
         <div className="container svc-stage__grid">
           <div className="svc-stage__head">
-            <p className="eyebrow">Services</p>
+            <p className="eyebrow spine-at">Services</p>
             <h2 id="svc-h" className="h-sec">Four disciplines.<br />One system.</h2>
             <ol className="svc-rail" aria-hidden="true">
               {SERVICES.map((s) => (
@@ -244,7 +282,7 @@ function Services() {
                 <span className="svc-beat__n"><Decode text={`SYS.${s.n} // ${s.short.toUpperCase()}`} /></span>
                 <h3 className="svc-beat__t">{s.short}</h3>
                 <p className="svc-beat__d">{s.card}</p>
-                <Link to={`/services/${s.slug}`} className="svc-beat__link" onFocus={() => focusStep(k)}>
+                <Link to={`/services/${s.slug}`} className="svc-beat__link lg lg--pill" onFocus={() => focusStep(k)}>
                   Explore {s.short} <Icon name="arrow-r" size={16} />
                 </Link>
               </li>
@@ -262,14 +300,14 @@ function Work() {
   const scene = useRef<HTMLElement>(null);
   useScene(scene, { mode: "enter" });
   return (
-    <section ref={scene} className="scene scene--work cy-sec cy-grid" data-tone="light" aria-labelledby="work-h">
-      <CyberLines side="left" n="03" label="Featured work" />
+    <section ref={scene} className="scene scene--work cy-sec" data-tone="light" aria-labelledby="work-h">
+      <Spine />
       <div className="container">
         <Carousel
           projects={PROJECTS}
           intro={
             <div className="work-head">
-              <p className="eyebrow">Featured work</p>
+              <p className="eyebrow spine-at">Featured work</p>
               <h2 id="work-h" className="h-sec">Built to perform.</h2>
             </div>
           }
@@ -284,17 +322,17 @@ function Studio() {
   const band = useRef<HTMLDivElement>(null);
   useScene(band, { mode: "enter" });
   return (
-    <section className="scene scene--studio cy-sec cy-grid" data-tone="light" aria-labelledby="about-h">
-      <CyberLines side="right" n="05" label="Studio" />
+    <section className="scene scene--studio cy-sec" data-tone="light" aria-labelledby="about-h">
+      <Spine />
       <div className="container studio">
         <Reveal className="studio__head">
-          <p className="eyebrow">About</p>
+          <p className="eyebrow spine-at">About</p>
           <h2 id="about-h" className="h-display">
             The <span className="anurati">ARKA</span> Studio.
           </h2>
           <p className="studio__p">
-            A modern technology company at the intersection of AI, software, design and growth. We turn ideas into
-            intelligent products and scalable digital systems.
+            An AI consulting company. We help businesses find where AI pays off, then build it — along with the
+            software, sites and growth systems it runs on.
           </p>
         </Reveal>
       </div>
@@ -333,12 +371,12 @@ export function ProcessTimeline({ steps = PROCESS }: { steps?: { n?: string; t: 
 
 function Process() {
   return (
-    <section className="scene scene--process cy-sec cy-grid" data-tone="light" aria-labelledby="proc-h">
+    <section className="scene scene--process cy-sec" data-tone="light" aria-labelledby="proc-h">
       <div className="bgfield bgfield--chrome" aria-hidden="true" />
-      <CyberLines side="left" n="06" label="Process" />
+      <Spine />
       <div className="container">
         <Reveal className="process-head">
-          <p className="eyebrow">Process</p>
+          <p className="eyebrow spine-at">Process</p>
           <h2 id="proc-h" className="h-sec">From idea to growth.</h2>
         </Reveal>
         <Reveal className="process-body">
@@ -354,9 +392,9 @@ function Film() {
   const scene = useRef<HTMLElement>(null);
   useScene(scene, { mode: "enter" });
   return (
-    <section ref={scene} className="scene scene--film" data-tone="dark" aria-labelledby="film-h">
+    <section ref={scene} className="scene scene--film cy-sec" data-tone="dark" aria-labelledby="film-h">
       <div className="scangrid" aria-hidden="true" />
-      <CyberLines side="right" n="02" label="The film" blocks={false} />
+      <Spine />
       <div className="film__bg" aria-hidden="true">
         <LazyVideo name="film-720" poster="/media/film-poster.webp" className="film__video" />
       </div>
@@ -374,9 +412,9 @@ function Film() {
 /* ── Scene 6 · Closing CTA ───────────────────────────────── */
 function Closing() {
   return (
-    <section id="contact" className="scene scene--cta scene--bh" data-tone="dark" aria-labelledby="cta-h">
+    <section id="contact" className="scene scene--cta scene--bh cy-sec" data-tone="dark" aria-labelledby="cta-h">
       <div className="scangrid" aria-hidden="true" />
-      <CyberLines side="left" n="07" label="Contact" blocks={false} />
+      <Spine />
       <EventHorizon />
       <Reveal className="container cta lg lg--card">
         <HudBrackets inset={-14} size={16} />
@@ -388,7 +426,7 @@ function Closing() {
             {"What’s Next.".split(" ").map((w, i) => (<span key={w}>{i > 0 && " "}<span className="whip" style={{ ["--w" as string]: i + 2 }}>{w}</span></span>))}
           </em>
         </h2>
-        <p className="cta__p">From AI systems to full digital growth — tell us what you’re building.</p>
+        <p className="cta__p">Tell us where AI could take your business. We’ll map it with you on a free strategy call.</p>
         <Link to="/contact" className="lg lg--pill lg--solid">Get in Touch</Link>
       </Reveal>
     </section>
@@ -402,10 +440,10 @@ function PortfolioScene() {
   useScene(scene, { mode: "enter" });
   return (
     <section ref={scene} className="scene scene--portfolio cy-sec" data-tone="dark" aria-labelledby="portfolio-h">
-      <CyberLines side="right" n="04" label="Portfolio" />
+      <Spine />
       <div className="container">
         <Reveal className="portfolio-head">
-          <p className="eyebrow">Portfolio</p>
+          <p className="eyebrow spine-at">Portfolio</p>
           <h2 id="portfolio-h" className="h-sec">Work that speaks.</h2>
           <p className="lead">Every site we build is a proof of concept — that great design, real performance and clear messaging can sell a business without saying a word.</p>
         </Reveal>
@@ -429,13 +467,13 @@ export default function Home() {
         posterSrc="/media/airlock-iss-poster.jpg"
         eyebrow="ARKA · Mission 01"
         title="THE AIRLOCK OPENS"
-        tagline="Step outside the template. We build what’s next — AI, software and growth."
+        tagline="Step outside the template. We help you put AI to work — strategy first, then the systems to run it."
         hud={["EVA · LOW EARTH ORBIT", "SYS.02 · ARKA/AIRLOCK"]}
       />
       <Services />
       <Film />
-      <Work />
       <PortfolioScene />
+      <Work />
       <Suspense fallback={null}><LogosSection /></Suspense>
       <Studio />
       <Process />
@@ -446,7 +484,7 @@ export default function Home() {
         posterSrc="/media/lunar-scrub-poster.jpg"
         eyebrow="ARKA · Orbit"
         title="SYSTEMS ONLINE"
-        tagline="Engineered for what’s next — in orbit around your business."
+        tagline="AI, engineered around your business — and built to keep it in orbit."
         length={2.4}
       />
       <Closing />

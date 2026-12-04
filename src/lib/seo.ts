@@ -49,11 +49,15 @@ export const ORGANIZATION = {
   email: SITE.email,
   slogan: SITE.positioning,
   description:
-    "ARKA is a founder-led AI, software and digital-growth studio based in the Greater Toronto Area, Canada. It builds AI automation and chatbots, custom websites and software, digital marketing systems and technology consulting for small and growing businesses, working with clients worldwide.",
+    "ARKA is a founder-led AI consulting company based in the Greater Toronto Area, Canada. It helps small and growing businesses find where AI pays off, then designs, builds and integrates it: AI strategy, automation, chatbots and agents, plus the websites, software and marketing systems they run on. Clients worldwide.",
   address: { "@type": "PostalAddress", addressLocality: "Toronto", addressRegion: "ON", addressCountry: "CA" },
   areaServed: AREA_SERVED,
   contactPoint: { "@type": "ContactPoint", email: SITE.email, contactType: "sales", availableLanguage: ["English"], areaServed: "Worldwide" },
   knowsAbout: [
+    "AI consulting",
+    "AI strategy",
+    "AI implementation",
+    "AI agents",
     "AI automation",
     "AI chatbots",
     "Lead follow-up automation",
@@ -81,7 +85,7 @@ const WEBSITE = {
   "@id": SITE_ID,
   name: "ARKA",
   url: `${SITE.url}/`,
-  description: "AI, software and digital growth studio in the Greater Toronto Area.",
+  description: "AI consulting company in the Greater Toronto Area.",
   publisher: { "@id": ORG_ID },
   inLanguage: "en-CA",
 };
@@ -137,18 +141,18 @@ const page = (
 export const ROUTES: Meta[] = [
   {
     path: "/",
-    title: "ARKA — AI, Software & Digital Growth Studio | GTA",
+    title: "ARKA — AI Consulting Company in Toronto & the GTA",
     description:
-      "ARKA builds AI automation, custom websites, software and marketing systems for growth. Founder-led studio in the Greater Toronto Area, working worldwide.",
+      "ARKA is an AI consulting company in Toronto. We find where AI pays off in your business, then build it: AI strategy, automation, chatbots and agents, and the software around them.",
     ogImage: og("home"),
-    ogImageAlt: "ARKA — AI, Software & Digital Growth",
-    jsonLd: [ORGANIZATION, WEBSITE, webPage("WebPage", "/", "ARKA — AI, Software & Digital Growth Studio", "AI, software and digital growth studio in the Greater Toronto Area.", og("home"))],
+    ogImageAlt: "ARKA — AI Consulting",
+    jsonLd: [ORGANIZATION, WEBSITE, webPage("WebPage", "/", "ARKA — AI Consulting Company", "AI consulting company in the Greater Toronto Area.", og("home"))],
     sitemap: { priority: "1.0", changefreq: "monthly", lastmod: UPDATED },
   },
   page(
     "/services",
-    "Services: AI, Web, Marketing & Tech Consulting | ARKA",
-    "Four connected services from a GTA studio: AI solutions, web and software development, digital marketing and tech consulting, built as one system.",
+    "AI Consulting Services: Strategy, Automation & Build | ARKA",
+    "AI consulting from a GTA company, delivered as one system: AI strategy and solutions, the web and software it runs on, growth marketing and technology consulting.",
     og("services"),
     {
       type: "CollectionPage",
@@ -288,15 +292,15 @@ export const ROUTES: Meta[] = [
   ),
   page(
     "/about",
-    "About ARKA: Founder-Led AI & Software Studio in the GTA",
-    "ARKA is a founder-led technology studio at the intersection of AI, software, design and growth. Based in the Greater Toronto Area, working worldwide.",
+    "About ARKA: Founder-Led AI Consulting Company in the GTA",
+    "ARKA is a founder-led AI consulting company. We help businesses plan, build and adopt AI. Based in the Greater Toronto Area, working worldwide.",
     og("about"),
     { type: "AboutPage", crumbs: [["Home", "/"], ["About", "/about"]], preload: heroPreload("orbit-day"), sitemap: { priority: "0.7", changefreq: "yearly" } },
   ),
   page(
     "/contact",
-    "Contact ARKA: Book a Free Strategy Call",
-    "Tell ARKA about your project. Free strategy call, clear scope and a quote for AI solutions, web development, digital marketing or tech consulting.",
+    "Contact ARKA: Book a Free AI Strategy Call",
+    "Tell ARKA where you want AI to help. Free AI strategy call, a clear scope and a quote, from AI consulting and automation to the software around it.",
     og("contact"),
     { type: "ContactPage", crumbs: [["Home", "/"], ["Contact", "/contact"]], preload: heroPreload("aurora"), sitemap: { priority: "0.8", changefreq: "yearly" } },
   ),

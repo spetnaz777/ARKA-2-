@@ -94,7 +94,7 @@ export function ServicesOverview() {
       >
         <div className="x-hero__ctas">
           <Button to="/contact" variant="primary">Start a Project</Button>
-          <a href="#svc-list" className="x-ghost">See the four services <Arrow dir="r" size={16} /></a>
+          <a href="#svc-list" className="x-ghost lg lg--pill">See the four services <Arrow dir="r" size={16} /></a>
         </div>
       </OrbitOpening>
 
@@ -144,7 +144,7 @@ export function ServicesOverview() {
                     <ul className="x-chips" role="list">
                       {s.capabilities.map((c) => <li key={c.t}>{c.t}</li>)}
                     </ul>
-                    <Link to={`/services/${s.slug}`} className="x-ghost">Explore {s.short} <Arrow dir="r" size={16} /></Link>
+                    <Link to={`/services/${s.slug}`} className="x-ghost lg lg--pill">Explore {s.short} <Arrow dir="r" size={16} /></Link>
                   </>
                 ),
               };
@@ -196,7 +196,7 @@ export function ServicePage({ slug }: { slug: string }) {
       >
         <div className="x-hero__ctas">
           <Button to="/contact" variant="primary">Start a Project</Button>
-          <a href="#problems-h" className="x-ghost">How it works <Arrow dir="r" size={16} /></a>
+          <a href="#problems-h" className="x-ghost lg lg--pill">How it works <Arrow dir="r" size={16} /></a>
         </div>
       </DetailOpening>
 
@@ -385,7 +385,7 @@ export function ProjectCard({ p }: { p: (typeof PROJECTS)[number] }) {
         <Link to={`/work/${p.slug}`} className="x-proj__t">{p.name}</Link>
         <span className="x-proj__d">{p.summary}</span>
         <span className="x-proj__actions">
-          <Link to={`/work/${p.slug}`} className="x-ghost">Case study <Arrow dir="r" size={16} /></Link>
+          <Link to={`/work/${p.slug}`} className="x-ghost lg lg--pill">Case study <Arrow dir="r" size={16} /></Link>
           <VisitLink p={p} />
         </span>
       </div>
@@ -411,7 +411,7 @@ function WorkRow({ p, i }: { p: (typeof PROJECTS)[number]; i: number }) {
             <span>{p.location}</span>
           </span>
           <span className="x-row__actions">
-            <Link to={`/work/${p.slug}`} className="x-ghost">View case study <Arrow dir="r" size={16} /></Link>
+            <Link to={`/work/${p.slug}`} className="x-ghost lg lg--pill">View case study <Arrow dir="r" size={16} /></Link>
             <VisitLink p={p} />
           </span>
         </span>
@@ -559,7 +559,7 @@ export function About() {
         eyebrow="About"
         title="The ARKA"
         accent="Studio."
-        intro="A modern technology company at the intersection of AI, software, design and growth. We turn ideas into intelligent products and scalable digital systems."
+        intro="An AI consulting company. We help businesses find where AI pays off, then build it — along with the software, sites and growth systems it runs on."
       />
 
       <section className="x-sec x-sec--tight" aria-label="Studio facts">
@@ -583,9 +583,9 @@ export function About() {
             <Head n="A" label="Who we are" title="Founder-led," accent="AI-powered." id="who-h" />
             <Reveal className="x-prose">
               <p>
-                ARKA is a founder-led studio based in the Greater Toronto Area, working with clients worldwide. We design and
-                build AI systems, websites and marketing ecosystems, and we stay close to every project from first call to
-                launch.
+                ARKA is a founder-led AI consulting company based in the Greater Toronto Area, working with clients worldwide.
+                We help businesses work out where AI pays off, then design and build it, along with the websites and marketing
+                systems around it, and we stay close to every project from first call to launch.
               </p>
               <p>
                 We combine hands-on experience running a real service business with AI-accelerated production. That means
@@ -798,7 +798,7 @@ export function LocalLanding({ slug }: { slug: string }) {
       >
         <div className="x-hero__ctas">
           <Button to="/contact" variant="primary">Book a Free Strategy Call</Button>
-          <Link to={`/services/${svc.slug}`} className="x-ghost">{svc.name} <Arrow dir="r" size={16} /></Link>
+          <Link to={`/services/${svc.slug}`} className="x-ghost lg lg--pill">{svc.name} <Arrow dir="r" size={16} /></Link>
         </div>
       </CineHero>
 
@@ -929,7 +929,7 @@ export function NotFound() {
       <CineHero photo="nebula" alt="" n="404" eyebrow="Not found" title="Signal" accent="lost." intro="The page you were looking for doesn’t exist or has moved." readout="ERR.404 · NO CARRIER" size="mid">
         <div className="x-hero__ctas">
           <Button to="/" variant="primary">Back to Home</Button>
-          <Link to="/services" className="x-ghost">Our Services <Arrow dir="r" size={16} /></Link>
+          <Link to="/services" className="x-ghost lg lg--pill">Our Services <Arrow dir="r" size={16} /></Link>
         </div>
       </CineHero>
     </Page>
