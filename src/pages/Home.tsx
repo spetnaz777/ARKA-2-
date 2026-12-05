@@ -98,6 +98,12 @@ function Hero() {
           <span className="ec__rim" />
           <span className="ec__sun" />
           <span className="ec__streak" />
+          <span className="k-moon">
+            <picture>
+              <source type="image/avif" srcSet="/media/moon-real-900.avif 900w, /media/moon-real-1600.avif 1400w" sizes="(max-width: 767px) 230vw, 130vw" />
+              <img src="/media/moon-real-1600.webp" srcSet="/media/moon-real-900.webp 900w, /media/moon-real-1600.webp 1400w" sizes="(max-width: 767px) 230vw, 130vw" alt="" width={1400} height={1399} decoding="async" fetchPriority="high" />
+            </picture>
+          </span>
         </div>
       </div>
 
@@ -152,7 +158,7 @@ function WhatWeDo() {
         </Reveal>
         <ol className="k-offers" role="list">
           {HOME_OFFERS.map((o) => (
-            <Reveal as="li" key={o.id} id={o.id} className="k-offer">
+            <Reveal as="li" key={o.id} id={o.id} className="k-offer k-glass">
               <span className="k-offer__n" aria-hidden="true">{o.n}</span>
               <div className="k-offer__main">
                 <h3 className="k-offer__t">{o.t}</h3>
@@ -187,7 +193,7 @@ function Problems() {
         </Reveal>
         <ul className="k-pairs" role="list">
           {HOME_PROBLEMS.map((x, i) => (
-            <Reveal as="li" key={x.p} className="k-pair" delay={i * 60}>
+            <Reveal as="li" key={x.p} className="k-pair k-glass" delay={i * 60}>
               <p className="k-pair__p">{x.p}</p>
               <Link to={x.to} className="k-pair__f"><span>{x.f}</span> <Arrow /></Link>
             </Reveal>
@@ -211,7 +217,7 @@ function WhoWeHelp() {
         <ul className="k-ind" role="list">
           {INDUSTRIES.map((x) => (
             <li key={x.t}>
-              <Link to={x.to} className="k-ind__a">
+              <Link to={x.to} className="k-ind__a k-glass">
                 <span className="k-ind__t">{x.t}</span>
                 <span className="k-ind__d">{x.d}</span>
                 <Arrow />
@@ -235,7 +241,7 @@ function HowItWorks() {
         </Reveal>
         <ol className="k-steps" role="list">
           {HOME_STEPS.map((s, i) => (
-            <Reveal as="li" key={s.t} className="k-step" delay={i * 70}>
+            <Reveal as="li" key={s.t} className="k-step k-glass k-glass--dark" delay={i * 70}>
               <span className="k-step__n">Step {i + 1}</span>
               <h3 className="k-step__t">{s.t}</h3>
               <p className="k-step__d">{s.d}</p>
@@ -284,7 +290,7 @@ function Faq() {
         </Reveal>
         <div className="k-faq">
           {HOME_FAQ.map((f, i) => (
-            <details key={f.q} className="k-faq__i" open={i === 0}>
+            <details key={f.q} className="k-faq__i k-glass" open={i === 0}>
               <summary><h3>{f.q}</h3><span className="k-faq__x" aria-hidden="true" /></summary>
               <p>{f.a}</p>
             </details>
