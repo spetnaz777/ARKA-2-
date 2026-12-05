@@ -390,3 +390,110 @@ export const PRINCIPLES = [
   { t: "AI-powered efficiency", d: "AI accelerates our production, so you get senior-level work without agency overhead." },
   { t: "You own it", d: "Code, workflows and integrations are transferred to you." },
 ];
+
+/* ── Home: plain-language answers to "what do you do and how can you help me?"
+   Every link points to an existing indexable page. No invented numbers. ── */
+export const HOME_OFFERS = [
+  {
+    id: "assistants",
+    n: "01",
+    t: "AI chatbots & receptionists",
+    d: "An assistant trained on your business that answers questions, qualifies leads and books appointments on your site, day and night.",
+    gets: ["Replies in seconds, even after hours", "Leads qualified and booked into your calendar", "Hand-off to a person for anything complex"],
+    to: "/services/ai-solutions",
+    links: [
+      { to: "/ai-receptionist-toronto", label: "AI receptionist" },
+      { to: "/ai-chatbot-development-toronto", label: "AI chatbots" },
+      { to: "/ai-customer-service-toronto", label: "AI customer service" },
+    ],
+  },
+  {
+    id: "automation",
+    n: "02",
+    t: "Automation of the busywork",
+    d: "We connect your inbox, CRM, calendar and spreadsheets so follow-ups, data entry and reports run on their own.",
+    gets: ["No more copying data between tools", "Every lead followed up automatically", "Reports built for you, not by you"],
+    to: "/ai-automation-toronto",
+    links: [
+      { to: "/ai-automation-toronto", label: "AI automation" },
+      { to: "/n8n-make-automation-agency", label: "n8n & Make" },
+      { to: "/crm-automation-toronto", label: "CRM automation" },
+    ],
+  },
+  {
+    id: "strategy",
+    n: "03",
+    t: "AI strategy & consulting",
+    d: "Not sure where AI fits? We look at how your business actually runs, show you where AI pays off, and give you a clear plan and quote.",
+    gets: ["A short list of what is worth doing first", "Honest advice on what AI should not do", "A plan you can build with us or on your own"],
+    to: "/ai-consulting-toronto",
+    links: [
+      { to: "/ai-consulting-toronto", label: "AI consulting" },
+      { to: "/ai-strategy-consulting", label: "AI strategy" },
+      { to: "/ai-readiness-assessment", label: "AI readiness" },
+    ],
+  },
+  {
+    id: "web",
+    n: "04",
+    t: "Websites, software & growth",
+    d: "Fast, mobile-first websites and web apps built to show up on Google and turn visitors into enquiries, plus the marketing that feeds them.",
+    gets: ["Custom design, no templates", "Built for search from day one", "Forms and bookings that reach you"],
+    to: "/services/web-development",
+    links: [
+      { to: "/web-design-toronto", label: "Web design" },
+      { to: "/web-app-development-toronto", label: "Web apps" },
+      { to: "/local-seo-toronto", label: "Local SEO" },
+    ],
+  },
+];
+
+export const HOME_PROBLEMS = [
+  { p: "Leads wait hours for a reply, or never get one.", f: "An AI assistant answers in seconds and books the call.", to: "/ai-receptionist-toronto" },
+  { p: "Your team re-types the same data every day.", f: "Automations move it between your tools for you.", to: "/ai-automation-toronto" },
+  { p: "You know AI could help, but not where to start.", f: "One strategy call gives you a clear first step.", to: "/ai-strategy-consulting" },
+  { p: "Your website looks dated and brings few enquiries.", f: "A fast, clear site built to rank and convert.", to: "/website-redesign-toronto" },
+];
+
+export const INDUSTRIES = [
+  { t: "Clinics & health", d: "Booking, intake and patient questions.", to: "/ai-consulting-for-clinics" },
+  { t: "Real estate", d: "Lead follow-up and listing enquiries.", to: "/ai-automation-for-real-estate" },
+  { t: "Professional services", d: "Intake, documents and client updates.", to: "/ai-consulting-professional-services" },
+  { t: "Home services", d: "Quotes, scheduling and reviews.", to: "/home-service-business-websites" },
+  { t: "Restaurants & retail", d: "Websites, ordering and enquiries.", to: "/restaurant-website-design-toronto" },
+  { t: "Small businesses", d: "Practical AI without the overhead.", to: "/ai-consulting-small-business" },
+];
+
+export const HOME_STEPS = [
+  { t: "Free strategy call", d: "Tell us how your business runs and where time or leads are lost. You leave with clear next steps either way." },
+  { t: "Plan & quote", d: "We scope exactly what to build and send a clear quote before any work starts." },
+  { t: "Build & launch", d: "We build it, test it with real cases, connect it to your tools and go live." },
+  { t: "Support & improve", d: "We monitor results and extend what works. You own everything we deliver." },
+];
+
+export const HOME_FAQ = [
+  {
+    q: "What does ARKA do?",
+    a: "ARKA is an AI consulting company in Toronto. We help small and growing businesses use AI to save time and win more customers: AI chatbots and receptionists, workflow automation, AI strategy, and the websites and software they run on.",
+  },
+  {
+    q: "Who does ARKA work with?",
+    a: "Owner-led and growing businesses such as clinics, real estate teams, professional services firms, home service companies and local shops, across Toronto and the GTA and remotely worldwide.",
+  },
+  {
+    q: "How much does AI consulting cost?",
+    a: "Every project is scoped and quoted individually after a free strategy call, so you only pay for what your business needs. There is no public price list.",
+  },
+  {
+    q: "Do I need to be technical to work with ARKA?",
+    a: "No. You explain the problem in plain terms; we handle everything technical and explain the result in plain terms too.",
+  },
+  {
+    q: "Which AI tools do you use?",
+    a: "Large language models such as Claude, OpenAI and Google Gemini, automation platforms such as n8n and Make, and custom code where a tool does not fit. We choose per project.",
+  },
+  {
+    q: "Who owns what ARKA builds?",
+    a: "You do. The code, workflows and integrations we deliver are transferred to you.",
+  },
+];

@@ -5,6 +5,7 @@ import "./index.css";
 import "./polish.css";
 import "./mobile.css";
 import "./redesign.css";
+import "./clarity.css";
 
 const root = document.getElementById("root")!;
 const app = (

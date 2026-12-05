@@ -78,7 +78,7 @@ export function Header() {
         </div>
         <div className="gnav__actions">
           <Link to="/contact" className="lg lg--pill site-header__cta">
-            Get in Touch <Icon name="arrow-ur" size={15} />
+            Book a free call <Icon name="arrow-ur" size={15} />
           </Link>
           <button
             ref={trigger}
@@ -235,7 +235,7 @@ export function ContactBanner({ id }: { id?: string }) {
             <p>Tell us where AI could take your business — we’ll map it with you.</p>
           </div>
           <Button to="/contact" variant="primary" className="cbanner__btn">
-            Get in Touch
+            Book a free call
           </Button>
         </div>
       </div>
@@ -252,7 +252,7 @@ export function Footer() {
         <div className="site-footer__sig">
           <p className="site-footer__k">AI Consulting · Toronto &amp; the GTA · Worldwide</p>
           <p className="site-footer__line">Tell us where AI could take your business.</p>
-          <Link to="/contact" className="lg lg--pill lg--solid site-footer__cta">Book a strategy call</Link>
+          <Link to="/contact" className="lg lg--pill lg--solid site-footer__cta">Book a free strategy call</Link>
         </div>
         <ul className="site-footer__links" aria-label="AI consulting">
           <li><Link to="/ai-consulting-toronto">AI consulting Toronto</Link></li>

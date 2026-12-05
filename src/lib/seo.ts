@@ -1,4 +1,4 @@
-import { PROJECTS, SERVICES, SITE } from "../content/site";
+import { HOME_FAQ, PROJECTS, SERVICES, SITE } from "../content/site";
 import { GTA_AREAS, LOCAL_PAGES, POSTS } from "../content/growth";
 
 export type Meta = {
@@ -17,7 +17,7 @@ export type Meta = {
 };
 
 /* Bump when a page's content materially changes (drives sitemap <lastmod>). */
-const UPDATED = "2026-11-24";
+const UPDATED = "2026-12-04";
 
 const ORG_ID = `${SITE.url}/#organization`;
 const SITE_ID = `${SITE.url}/#website`;
@@ -141,12 +141,12 @@ const page = (
 export const ROUTES: Meta[] = [
   {
     path: "/",
-    title: "ARKA — AI Consulting Company in Toronto & the GTA",
+    title: "ARKA — AI Consulting & Automation Company in Toronto",
     description:
-      "ARKA is an AI consulting company in Toronto. We find where AI pays off in your business, then build it: AI strategy, automation, chatbots and agents, and the software around them.",
+      "ARKA helps Toronto and GTA businesses put AI to work: AI chatbots and receptionists, workflow automation, AI strategy, and the websites they run on. Free strategy call.",
     ogImage: og("home"),
     ogImageAlt: "ARKA — AI Consulting",
-    jsonLd: [ORGANIZATION, WEBSITE, webPage("WebPage", "/", "ARKA — AI Consulting Company", "AI consulting company in the Greater Toronto Area.", og("home"))],
+    jsonLd: [ORGANIZATION, WEBSITE, webPage("WebPage", "/", "ARKA — AI Consulting & Automation Company in Toronto", "ARKA helps small and growing businesses answer every lead, cut the busywork and grow, with AI chatbots, automation, AI strategy and the websites they run on.", og("home"), { speakable: { "@type": "SpeakableSpecification", cssSelector: [".k-hero__lede", ".k-faq__i p"] } }), faqPage(HOME_FAQ)],
     sitemap: { priority: "1.0", changefreq: "monthly", lastmod: UPDATED },
   },
   page(

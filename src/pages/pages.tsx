@@ -88,12 +88,12 @@ export function ServicesOverview() {
       <OrbitOpening
         n="02"
         eyebrow="Services"
-        title="Four disciplines,"
-        accent="one growth system."
-        intro="AI solutions, web and software development, digital marketing and technology consulting — designed to connect, so every part of your business works with the others."
+        title="What ARKA can"
+        accent="do for you."
+        intro="AI chatbots and automation that answer leads and remove busywork, AI strategy that shows where to start, and the websites, marketing and IT they run on. Pick one, or combine them."
       >
         <div className="x-hero__ctas">
-          <Button to="/contact" variant="primary">Start a Project</Button>
+          <Button to="/contact" variant="primary">Book a free strategy call</Button>
           <a href="#svc-list" className="x-ghost lg lg--pill">See the four services <Arrow dir="r" size={16} /></a>
         </div>
       </OrbitOpening>
@@ -102,7 +102,7 @@ export function ServicesOverview() {
 
       <section className="x-sec" id="svc-list" aria-labelledby="svc-h">
         <div className="container">
-          <Head n="A" label="Disciplines" title="Built to work" accent="together." id="svc-h" lead="Each service stands on its own. Combined, they form one system: AI handles the workload, the website captures demand, marketing feeds it, and the architecture keeps it secure." />
+          <Head n="A" label="Disciplines" title="Four services," accent="one goal: growth." id="svc-h" lead="Each service stands on its own. Combined, they form one system: AI handles the workload, the website captures demand, marketing feeds it, and the architecture keeps it secure." />
           <ul className="x-svc-grid" role="list">
             {SERVICES.map((s, i) => {
               const L = LOOK[s.graphic];
@@ -128,7 +128,7 @@ export function ServicesOverview() {
 
       <section className="x-sec" aria-labelledby="caps-ov-h">
         <div className="container">
-          <Head n="B" label="Capabilities" title="What sits inside" accent="each module." id="caps-ov-h" />
+          <Head n="B" label="Capabilities" title="What is included" accent="in each service." id="caps-ov-h" />
           <StickySwap
             chapters={SERVICES.map((s) => {
               const L = LOOK[s.graphic];
@@ -195,7 +195,7 @@ export function ServicePage({ slug }: { slug: string }) {
         readout={`FIG.${s.n} · ${s.short.toUpperCase()}`}
       >
         <div className="x-hero__ctas">
-          <Button to="/contact" variant="primary">Start a Project</Button>
+          <Button to="/contact" variant="primary">Book a free strategy call</Button>
           <a href="#problems-h" className="x-ghost lg lg--pill">How it works <Arrow dir="r" size={16} /></a>
         </div>
       </DetailOpening>
@@ -207,7 +207,7 @@ export function ServicePage({ slug }: { slug: string }) {
         <div className="container x-problem__grid">
           <div className="x-problem__stage">
             <div className="x-problem__sticky">
-              <Head n="A" label="The problem" title="What gets" accent="in the way." id="problems-h" />
+              <Head n="A" label="The problem" title="Problems" accent="this solves." id="problems-h" />
               <div className="x-problem__photo">
                 <Photo k={L.a} alt={L.aAlt} sizes="(max-width: 999px) 100vw, 45vw" />
                 <Hud readout={`DIAG.${s.n} · ${s.problems.length} BLOCKERS`} />
@@ -246,7 +246,7 @@ export function ServicePage({ slug }: { slug: string }) {
       {/* Capabilities bento */}
       <section className="x-sec" aria-labelledby="caps-h">
         <div className="container">
-          <Head n="C" label="Capabilities" title="What we" accent="deliver." id="caps-h" />
+          <Head n="C" label="Capabilities" title="What you" accent="get." id="caps-h" />
           <ul className="x-bento" role="list">
             <Reveal as="li" className="x-bento__feature">
               <TiltCard className="x-bento__photo">
@@ -278,7 +278,7 @@ export function ServicePage({ slug }: { slug: string }) {
       {/* Use cases */}
       <section className="x-sec" aria-labelledby="uses-h">
         <div className="container x-split">
-          <Head n="D" label="Use cases" title="Where it" accent="fits." id="uses-h" />
+          <Head n="D" label="Use cases" title="How businesses" accent="use it." id="uses-h" />
           <dl className="x-uses">
             {s.useCases.map((u, i) => (
               <Reveal key={u.t} className="x-uses__item" delay={i * 50}>
@@ -292,7 +292,7 @@ export function ServicePage({ slug }: { slug: string }) {
 
       <section className="x-sec" aria-labelledby="flow-h">
         <div className="container">
-          <Head n="E" label="Workflow" title="The" accent="workflow." id="flow-h" />
+          <Head n="E" label="Workflow" title="How it" accent="works." id="flow-h" />
           <StepRail steps={s.workflow} />
         </div>
       </section>
@@ -818,7 +818,7 @@ export function LocalLanding({ slug }: { slug: string }) {
 
       <section className="x-sec" aria-labelledby="loc-ov-h">
         <div className="container x-split">
-          <Head n="A" label="Overview" title="What ARKA" accent="does here." id="loc-ov-h" />
+          <Head n="A" label="Overview" title="What we" accent="do for you." id="loc-ov-h" />
           <Reveal className="x-prose">
             {l.answer.map((t) => <p key={t.slice(0, 24)}>{t}</p>)}
           </Reveal>
@@ -827,7 +827,7 @@ export function LocalLanding({ slug }: { slug: string }) {
 
       <section className="x-sec" aria-labelledby="loc-build-h">
         <div className="container">
-          <Head n="B" label="What we build" title="Systems we" accent="deliver." id="loc-build-h" />
+          <Head n="B" label="What we build" title="What you" accent="get." id="loc-build-h" />
           <ul className="x-principles" role="list">
             {l.build.map((b, i) => (
               <Reveal as="li" key={b.t} delay={i * 60}>
