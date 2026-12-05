@@ -654,6 +654,11 @@ export function Contact() {
           </Reveal>
           <aside className="x-contact__side" aria-label="Other ways to reach ARKA">
             <Reveal className="x-card lg lg--card">
+              <p className="x-mono">Phone</p>
+              <a className="x-contact__big" href={SITE.phoneHref}>{SITE.phone}</a>
+              <p className="x-body">Call or text. Fastest way to book a free strategy call.</p>
+            </Reveal>
+            <Reveal className="x-card lg lg--card">
               <p className="x-mono">Email</p>
               <a className="x-contact__big" href={`mailto:${SITE.email}`}>{SITE.email}</a>
               <p className="x-body">For detailed briefs or partnership enquiries.</p>

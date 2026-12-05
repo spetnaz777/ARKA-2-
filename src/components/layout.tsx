@@ -190,6 +190,7 @@ function MenuPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
             ))}
           </ul>
           <p className="label menu-panel__contact-label"><span>Contact</span></p>
+          <a href={SITE.phoneHref} className="menu-panel__mail">{SITE.phone}</a>
           <a href={`mailto:${SITE.email}`} className="menu-panel__mail">{SITE.email}</a>
           <p className="menu-panel__loc">{SITE.location}</p>
         </div>
@@ -277,10 +278,13 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          <a className="site-footer__mail" href={`mailto:${SITE.email}`}>
-            <Icon name="mail" size={18} />
-            <span>{SITE.email}</span>
-          </a>
+          <div className="site-footer__mail site-footer__contact">
+            <a href={SITE.phoneHref}><span>Call {SITE.phone}</span></a>
+            <a href={`mailto:${SITE.email}`}>
+              <Icon name="mail" size={18} />
+              <span>{SITE.email}</span>
+            </a>
+          </div>
         </div>
         <div className="site-footer__bottom">
           <p>

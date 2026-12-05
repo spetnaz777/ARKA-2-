@@ -3,7 +3,7 @@
 > ARKA is a founder-led AI consulting company based in the Greater Toronto Area (GTA), Ontario, Canada, working with clients worldwide. It helps small and growing businesses find where AI pays off, then designs, builds and integrates it: AI strategy and readiness, AI automation, chatbots and agents, LLM integration, plus the websites, software and marketing systems those run on.
 
 Key facts:
-- Name: ARKA. Website: https://www.arkalegion.com. Email: arka.secops@gmail.com
+- Name: ARKA. Website: https://www.arkalegion.com. Phone: (437) 242-7471. Email: arka.secops@gmail.com
 - Based in the Greater Toronto Area, Canada; works remotely with clients in Toronto, Mississauga, Brampton, Vaughan, Markham, Richmond Hill, Oakville and worldwide.
 - Founder-led: clients work directly with the person designing and building their system.
 - Every build is scoped and quoted per project after a free strategy call; there is no public price list.

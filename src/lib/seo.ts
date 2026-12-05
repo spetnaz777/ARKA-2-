@@ -36,7 +36,7 @@ const AREA_SERVED = [
 ];
 
 /* Organization: verified facts only (name, site, logo, email, GTA base,
-   services). No street address, phone, reviews or sameAs: none are
+   services). No street address, reviews or sameAs: none are
    published/verified yet. */
 export const ORGANIZATION = {
   "@context": "https://schema.org",
@@ -47,12 +47,13 @@ export const ORGANIZATION = {
   logo: { "@type": "ImageObject", url: `${SITE.url}/arka-logo.svg`, width: 400, height: 400 },
   image: og("home"),
   email: SITE.email,
+  telephone: SITE.phoneE164,
   slogan: SITE.positioning,
   description:
     "ARKA is a founder-led AI consulting company based in the Greater Toronto Area, Canada. It helps small and growing businesses find where AI pays off, then designs, builds and integrates it: AI strategy, automation, chatbots and agents, plus the websites, software and marketing systems they run on. Clients worldwide.",
   address: { "@type": "PostalAddress", addressLocality: "Toronto", addressRegion: "ON", addressCountry: "CA" },
   areaServed: AREA_SERVED,
-  contactPoint: { "@type": "ContactPoint", email: SITE.email, contactType: "sales", availableLanguage: ["English"], areaServed: "Worldwide" },
+  contactPoint: { "@type": "ContactPoint", telephone: SITE.phoneE164, email: SITE.email, contactType: "sales", availableLanguage: ["English"], areaServed: "Worldwide" },
   knowsAbout: [
     "AI consulting",
     "AI strategy",
