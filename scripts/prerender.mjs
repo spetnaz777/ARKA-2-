@@ -44,7 +44,7 @@ function head(meta, urlPath) {
     `<meta name="twitter:image:alt" content="${esc(meta.ogImageAlt ?? meta.title)}" />`,
     ...(meta.preload ?? []).map((l) =>
       l.srcset
-        ? `<link rel="preload" as="image" type="${l.type}" imagesrcset="${l.srcset}" imagesizes="${l.sizes ?? "100vw"}" />`
+        ? `<link rel="preload" as="image" type="${l.type}" imagesrcset="${l.srcset}" imagesizes="${l.sizes ?? "100vw"}" fetchpriority="high" />`
         : `<link rel="preload" as="image" href="${l.href}" type="${l.type}"${l.media ? ` media="${l.media}"` : ""} fetchpriority="high" />`,
     ),
     ...(meta.jsonLd ?? []).map((o) => `<script type="application/ld+json">${json(o)}</script>`),

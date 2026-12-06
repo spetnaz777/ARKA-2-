@@ -148,6 +148,7 @@ export const ROUTES: Meta[] = [
       "ARKA helps Toronto and GTA businesses put AI to work: AI receptionists and chatbots, workflow automation, AI strategy, and mobile-first websites. Book a free strategy call.",
     ogImage: og("home"),
     ogImageAlt: "ARKA — AI Consulting",
+    preload: [{ srcset: "/media/moon-real-900.avif 900w, /media/moon-real-1600.avif 1400w", sizes: "(max-width: 900px) 900px, 2600px", type: "image/avif" }],
     jsonLd: [ORGANIZATION, WEBSITE, webPage("WebPage", "/", "ARKA — AI Consulting & Automation · Toronto", "ARKA helps small and growing businesses answer every lead, cut the busywork and grow, with AI chatbots, automation, AI strategy and the websites they run on.", og("home"), { speakable: { "@type": "SpeakableSpecification", cssSelector: [".hh__sub", ".hfaq details p"] } }), faqPage(HOME_FAQ)],
     sitemap: { priority: "1.0", changefreq: "monthly", lastmod: UPDATED },
   },

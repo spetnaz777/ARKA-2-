@@ -99,8 +99,8 @@ export function Moon() {
   return (
     <div aria-hidden="true" className="dc moon">
       <picture>
-        <source type="image/avif" srcSet="/media/moon-real-900.avif 900w, /media/moon-real-1600.avif 1400w" sizes="(max-width: 900px) 1200px, 2600px" />
-        <img src="/media/moon-real-1600.webp" srcSet="/media/moon-real-900.webp 900w, /media/moon-real-1600.webp 1400w" sizes="(max-width: 900px) 1200px, 2600px" alt="" width="1400" height="1399" decoding="async" fetchPriority="high" />
+        <source type="image/avif" srcSet="/media/moon-real-900.avif 900w, /media/moon-real-1600.avif 1400w" sizes="(max-width: 900px) 900px, 2600px" />
+        <img src="/media/moon-real-1600.webp" srcSet="/media/moon-real-900.webp 900w, /media/moon-real-1600.webp 1400w" sizes="(max-width: 900px) 900px, 2600px" alt="" width="1400" height="1399" decoding="async" fetchPriority="high" />
       </picture>
       <span className="moon__shade" />
       <span className="moon__rim" />
