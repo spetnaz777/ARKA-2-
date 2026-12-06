@@ -69,9 +69,9 @@ export function RobotBay({ marker }: { marker: React.ReactNode }) {
               <a className="robot__more" href="#services" onClick={scrollToHash}>{UNIT.more}</a>
             </div>
           </div>
-          <div ref={stage} className="robot__stage" aria-hidden="true">
-            <span className="robot__glow" />
-            <span className="robot__grid" />
+          <div ref={stage} className="robot__stage" role="img" aria-label="ARKA Unit-01, a 3D robot that turns to follow your pointer">
+            <span className="robot__glow" aria-hidden="true" />
+            <span className="robot__grid" aria-hidden="true" />
             {on && (
               <StageGuard>
                 <Suspense fallback={<span className="loader" />}>
@@ -80,11 +80,13 @@ export function RobotBay({ marker }: { marker: React.ReactNode }) {
               </StageGuard>
             )}
             {(still || !on) && <span className="robot__idle mono">{still ? "Unit // standby" : "Unit // booting"}</span>}
-            <span className="robot__c robot__c--tl" /><span className="robot__c robot__c--tr" />
-            <span className="robot__c robot__c--bl" /><span className="robot__c robot__c--br" />
-            <span className="robot__scan" />
-            <span className="mono robot__tag robot__tag--l">UNIT-01 // ARKA</span>
-            <span className="mono robot__tag robot__tag--r">Tracking pointer</span>
+            <span aria-hidden="true">
+              <span className="robot__c robot__c--tl" /><span className="robot__c robot__c--tr" />
+              <span className="robot__c robot__c--bl" /><span className="robot__c robot__c--br" />
+              <span className="robot__scan" />
+              <span className="mono robot__tag robot__tag--l">UNIT-01 // ARKA</span>
+              <span className="mono robot__tag robot__tag--r">Tracking pointer</span>
+            </span>
           </div>
         </Card>
       </div>

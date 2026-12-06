@@ -376,11 +376,24 @@ export function HxPage({ children }: { children: React.ReactNode }) {
   );
 }
 
-/* Wrap sections that should sit on the 8K foggy forest. */
-export function Forest({ children }: { children: React.ReactNode }) {
+/* Foggy-forest bands. Twelve different photographs (public/media/fog);
+   every band picks its own, so no page repeats the same image, and a huge
+   faded word runs down the side like a title card. */
+export const FOG_COUNT = 12;
+const fogSet = (n: number, w: number) => {
+  const f = `/media/fog/fog${String(n).padStart(2, "0")}-${w}`;
+  return `image-set(url("${f}.avif") type("image/avif"), url("${f}.webp") type("image/webp"))`;
+};
+export function fogFor(path: string, i = 0) {
+  let h = 0;
+  for (const c of path) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return ((h + i * 5) % FOG_COUNT) + 1;
+}
+export function Forest({ children, n, word }: { children: React.ReactNode; n: number; word?: string }) {
   return (
-    <div className="forest">
+    <div className="forest" style={{ "--fog-hi": fogSet(n, 3840), "--fog-lo": fogSet(n, 1920) } as React.CSSProperties}>
       <span className="forest__img" aria-hidden="true" />
+      {word && <span className="forest__word dune" aria-hidden="true">{word}</span>}
       <div className="wrap">{children}</div>
     </div>
   );

@@ -8,7 +8,7 @@ import { ShowreelButton } from "../components/Showreel";
 import { Nav, scrollToHash } from "./Nav";
 import { RobotBay } from "./RobotBay";
 import { Signature } from "./Signature";
-import { HeroLogo, HxFooter, useNear } from "../hx/blocks";
+import { Forest, HeroLogo, HxFooter, useNear } from "../hx/blocks";
 import { GlassFilterDefs, LiquidLink } from "@/components/ui/liquid-glass-link";
 import { CLOSING, CONTACT_URL, FAQ, HERO, PROCESS, SECTORS, SERVICES, WORK } from "./content";
 import type { ServiceVisual } from "./content";
@@ -294,19 +294,20 @@ export default function HomeV2() {
       <main id="main">
         <Hero />
         <Signature />
-        <div className="wrap">
+        <Forest n={1} word="AWAKEN">
           <RobotBay marker={<Marker n="01" label="The unit" />} />
+        </Forest>
+        <div className="wrap">
           <Services />
           <Work />
         </div>
-        {/* foggy forest band: the glass panels above it blur it softly */}
-        <div className="forest">
-          <span className="forest__img" aria-hidden="true" />
-          <div className="wrap">
-            <Process />
-            <Faq />
-          </div>
-        </div>
+        {/* foggy forest bands, each its own photograph and title word */}
+        <Forest n={7} word="PATH">
+          <Process />
+        </Forest>
+        <Forest n={11} word="BREATHE">
+          <Faq />
+        </Forest>
         <Closing />
       </main>
       <HxFooter />

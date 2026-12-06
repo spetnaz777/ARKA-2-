@@ -44,34 +44,77 @@ html[data-t="light"] .hx .work__moonshade { background: radial-gradient(140% 120
 .hx .hlogo__mark > span { display: none; }
 .hx .hlogo__mark svg { width: 100%; height: 100%; }
 
-/* ── 6K foggy forest (loaded when near) ───────────────────────────────── */
-.hx .forest { position: relative; z-index: 1; padding: 64px 0; }
+/* ── foggy forest bands (12 photographs, one per band, loaded when near) ─ */
+.hx .forest { position: relative; z-index: 1; padding: 72px 0; isolation: isolate; }
 .hx .forest__img {
-  position: absolute; inset: 0; z-index: -1; pointer-events: none; background: none !important;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  opacity: 0; transition: opacity 1.2s var(--ease);
+  position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background-position: center 40%; background-size: cover; background-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  opacity: 0; transition: opacity 1.4s var(--ease);
 }
-.hx .forest.is-near .forest__img {
-  opacity: 0.95;
-  background: image-set(
-    url("/media/forest-hd-dark-3840.avif") type("image/avif") 1x, url("/media/forest-hd-dark-6000.avif") type("image/avif") 2x,
-    url("/media/forest-hd-dark-3840.webp") type("image/webp") 1x, url("/media/forest-hd-dark-6000.webp") type("image/webp") 2x
-  ) center 35% / cover no-repeat !important;
+.hx .forest.is-near .forest__img { background-image: var(--fog-hi); opacity: 1; }
+/* night: the photo sits under a moonlit dark wash; day: under white fog */
+.hx .forest__img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.12) 40%, rgba(0, 0, 0, 0.5)); }
+html[data-t="light"] .hx .forest__img::after { background: linear-gradient(180deg, rgba(246, 246, 248, 0.6), rgba(246, 246, 248, 0.12) 45%, rgba(246, 246, 248, 0.55)); }
+@media (max-width: 900px) { .hx .forest.is-near .forest__img { background-image: var(--fog-lo); } }
+/* the title word, set like a poster down the right edge */
+.hx .forest__word {
+  position: absolute; z-index: -1; right: clamp(8px, 2vw, 40px); top: 50%; transform: translateY(-50%);
+  writing-mode: vertical-rl; font-size: clamp(110px, 13vw, 240px); line-height: 0.9; letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.11); pointer-events: none; white-space: nowrap; max-height: 100%; overflow: hidden;
 }
-html[data-t="light"] .hx .forest.is-near .forest__img {
-  opacity: 0.9;
-  background-image: image-set(
-    url("/media/forest-hd-light-3840.avif") type("image/avif") 1x, url("/media/forest-hd-light-6000.avif") type("image/avif") 2x,
-    url("/media/forest-hd-light-3840.webp") type("image/webp") 1x, url("/media/forest-hd-light-6000.webp") type("image/webp") 2x
-  ) !important;
-}
-@media (max-width: 900px) {
-  .hx .forest.is-near .forest__img { background-image: image-set(url("/media/forest-hd-dark-1920.avif") type("image/avif") 1x, url("/media/forest-hd-dark-3840.avif") type("image/avif") 2x, url("/media/forest-hd-dark-1920.webp") type("image/webp") 1x) !important; }
-  html[data-t="light"] .hx .forest.is-near .forest__img { background-image: image-set(url("/media/forest-hd-light-1920.avif") type("image/avif") 1x, url("/media/forest-hd-light-3840.avif") type("image/avif") 2x, url("/media/forest-hd-light-1920.webp") type("image/webp") 1x) !important; }
-}
-/* headings and labels sitting straight on the photo get a soft lift */
+html[data-t="light"] .hx .forest__word { color: rgba(110, 122, 116, 0.22); }
 .hx .forest .shead h2, .hx .forest .mk { text-shadow: 0 1px 18px var(--bg); }
+@media (max-width: 900px) {
+  .hx .forest { padding: 48px 0; }
+  .hx .forest__word { writing-mode: horizontal-tb; transform: none; top: 14px; left: 0; right: 0; text-align: center; font-size: min(52px, 11vw); letter-spacing: 0.06em; max-width: 100%; }
+}
+
+/* ── white theme: one light source ────────────────────────────────────
+   Day mode is lit by a warm sun from the upper right: the page glows there,
+   every glass plate catches its highlight on the top-right edge and darkens
+   toward the lower left, and light bars burn warm. Night mode is lit from
+   above by the moon. */
+html[data-t="light"] .hx {
+  background:
+    radial-gradient(55% 40% at 92% -4%, rgba(255, 228, 186, 0.55), transparent 70%),
+    radial-gradient(70% 45% at 50% 6%, #ffffff, transparent 70%),
+    radial-gradient(45% 30% at 8% 68%, rgba(226, 230, 238, 0.9), transparent 70%),
+    linear-gradient(180deg, #f7f7f8, #eeeff2);
+}
+html[data-t="light"] .hx .pl:not(.work__moon):not(.robot) { --edge-a: #fff; background: linear-gradient(225deg, #ffffff 0%, rgba(255, 240, 214, 0.9) 10%, var(--g-edge) 40%, var(--g-edge-lo) 70%, rgba(120, 126, 136, 0.45) 100%); }
+html[data-t="light"] .hx .pl:not(.work__moon):not(.robot)::before {
+  background:
+    linear-gradient(180deg, var(--g-inner) 0, transparent 1.5px),
+    radial-gradient(120% 70% at 92% -14%, rgba(255, 246, 228, 0.95) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(45deg, rgba(70, 78, 92, 0.1) 0%, transparent 40%),
+    linear-gradient(180deg, var(--g-base) 0%, var(--g-base2) 100%);
+}
+html[data-t="light"] .hx .robot, html[data-t="light"] .hx .robot::before { background-image: none; }
+html[data-t="light"] .hx .robot::before { background: linear-gradient(180deg, rgba(10, 11, 14, 0.94), rgba(4, 5, 7, 0.98)); }
+/* status line tells which light the interface is running on */
+.hx .hh__radar .mono::after { content: " · Night"; }
+html[data-t="light"] .hx .hh__radar .mono::after { content: " · Day"; }
+
+/* ── taller heroes ────────────────────────────────────────────────────── */
+.hx .hh:not(.ih) { min-height: clamp(880px, 100svh, 1060px); }
+.hx .hh:not(.ih) .moon { top: 400px; }
+.hx .hh:not(.ih) .hh__mark { margin-top: 84px; }
+.hx .hh:not(.ih) .hh__copy { margin-top: 150px; }
+.hx .hh:not(.ih) .hh__veil { top: 430px; }
+.hx .ih { min-height: 760px; }
+.hx .ih .moon { top: 560px; }
+.hx .ih__copy { padding-top: 170px; }
+@media (max-width: 900px) {
+  .hx .hh:not(.ih) { min-height: max(820px, 100svh); }
+  .hx .hh:not(.ih) .moon { top: 360px; }
+  .hx .hh:not(.ih) .hh__mark { margin-top: 84px; }
+  .hx .hh:not(.ih) .hh__copy { margin-top: 160px; padding-bottom: 72px; }
+  .hx .ih { min-height: 700px; }
+  .hx .ih .moon { top: 560px; }
+  .hx .ih__copy { padding-top: 120px; }
+}
 
 /* ── nav: current page ────────────────────────────────────────────────── */
 .hx .hnav__links .nl[aria-current="page"] { opacity: 1; position: relative; }
@@ -202,3 +245,7 @@ html[data-t="light"] .hx .cform .field__err, html[data-t="light"] .hx .form-aler
   .hx .proc__link { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 10px; padding: 18px 20px; }
   .hx .proc__link .proc__n { grid-row: span 2; }
 }
+
+/* the robot bay is a dark display in both themes: keep its glass button dark */
+html[data-t="light"] .hx .robot .lq { background: rgba(8, 9, 12, 0.32); color: #f5f5f7; }
+@media (max-width: 900px) { .hx .mono { font-size: 12px; line-height: 16px; letter-spacing: 0.12em; } }

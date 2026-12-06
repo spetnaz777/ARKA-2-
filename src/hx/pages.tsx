@@ -5,7 +5,7 @@ import { LOCAL_PAGES, POSTS } from "../content/growth";
 import { FAQ as HOME_FAQ_SHORT } from "../home/content";
 import { ContactForm } from "../components/ContactForm";
 import { PrivacyContent, TermsContent } from "../pages/pages";
-import { Bullets, Chapter, Closing, FaqList, Forest, HxPage, InnerHero, Plates, Prose, Rows, Steps, Wrap } from "./blocks";
+import { Bullets, Chapter, Closing, FaqList, Forest, HxPage, InnerHero, Plates, Prose, Rows, Steps, Wrap, fogFor } from "./blocks";
 
 const pad = (i: number) => String(i + 1).padStart(2, "0");
 const svcCode = ["AI-OPS", "WEB-DEV", "GROWTH", "CONSULT"];
@@ -27,14 +27,18 @@ export function ServicesIndex() {
         <Chapter n="01" label="Systems" title="Four ways we put AI to work." tags={["Pick one", "Or combine them"]}>
           <Plates items={SERVICES.map((s, i) => ({ code: `${s.n} // ${svcCode[i]}`, t: s.name, d: s.card, href: `/services/${s.slug}` }))} />
         </Chapter>
+      </Wrap>
+      <Forest n={10} word="OUTCOME">
         <Chapter n="02" label="Outcomes" title="What you actually get.">
           <Plates cols={2} items={HOME_OFFERS.map((o) => ({ code: `${o.n} // ${o.id.toUpperCase()}`, t: o.t, d: o.d, meta: o.gets.join(" · "), href: o.to }))} />
         </Chapter>
+      </Forest>
+      <Wrap>
         <Chapter n="03" label="Sectors" title="Who we build for.">
           <Rows items={INDUSTRIES.map((x) => ({ name: x.t, sub: x.d, href: x.to }))} />
         </Chapter>
       </Wrap>
-      <Forest>
+      <Forest n={2} word="GTA">
         <Chapter n="04" label="Locations" title="Services across Toronto & the GTA." tags={[`${LOCAL_PAGES.length} guides`]}>
           <Rows items={LOCAL_PAGES.map((l) => ({ name: l.short, sub: l.eyebrow, href: `/${l.slug}` }))} />
         </Chapter>
@@ -62,11 +66,13 @@ export function ServiceDetail({ slug }: { slug: string }) {
         <Chapter n="03" label="Capabilities" title="What we build.">
           <Plates cols={3} items={s.capabilities.map((c, i) => ({ code: `${pad(i)} // CAP`, t: c.t, d: c.d }))} />
         </Chapter>
+      </Wrap>
+      <Forest n={fogFor(slug, 1)} word="PAYOFF">
         <Chapter n="04" label="Use cases" title="Where it pays off.">
           <Plates items={s.useCases.map((c, i) => ({ code: `${pad(i)} // CASE`, t: c.t, d: c.d }))} />
         </Chapter>
-      </Wrap>
-      <Forest>
+      </Forest>
+      <Forest n={fogFor(slug)} word="BUILD">
         <Chapter n="05" label="Workflow" title="How the build runs.">
           <Steps steps={s.workflow} />
         </Chapter>
@@ -110,10 +116,12 @@ export function WorkIndex() {
             </div>
           </div>
         </Chapter>
+      </Wrap>
+      <Forest n={3} word="PROOF">
         <Chapter n="02" label="Sectors" title="Industries in the portfolio.">
           <Plates cols={3} items={PROJECTS.map((p) => ({ code: p.category, t: p.sector, d: `${p.name} · ${p.location}`, href: `/work/${p.slug}` }))} />
         </Chapter>
-      </Wrap>
+      </Forest>
       <Closing title="Your project could be next." />
     </HxPage>
   );
@@ -140,10 +148,14 @@ export function CaseStudyPage({ slug }: { slug: string }) {
             { code: "Type", t: p.category },
           ]} />
         </Chapter>
+      </Wrap>
+      <Forest n={fogFor(slug)} word="LIVE">
         <Chapter n="02" label="Scope" title="What we delivered.">
           <Bullets title="Scope" items={p.scope} />
           <Rows items={[{ n: "↗", name: `Visit ${p.name}`, sub: p.url.replace(/^https?:\/\//, ""), href: p.url, external: true }]} />
         </Chapter>
+      </Forest>
+      <Wrap>
         <Chapter n="03" label="More work" title="Other projects.">
           <Rows items={others.map((o) => ({ name: o.name, sub: o.summary, tag: o.category, href: `/work/${o.slug}` }))} />
         </Chapter>
@@ -158,7 +170,7 @@ export function ProcessIndex() {
   return (
     <HxPage>
       <InnerHero eyebrow="Process // 04 steps" title={["How it works,", "from first call to launch."]} intro="A clear path: a free call, a written plan and quote, a tested build, then support. You own everything we deliver." crumbs={[["Home", "/"], ["Process", "/process"]]} />
-      <Forest>
+      <Forest n={4} word="PATH">
         <Chapter n="01" label="The path" title="Four steps, in order.">
           <Steps steps={STEP_PAGES.map((s) => ({ t: s.t, d: s.d, href: `/process/${s.slug}` }))} />
         </Chapter>
@@ -183,7 +195,7 @@ export function ProcessStep({ slug }: { slug: string }) {
   return (
     <HxPage>
       <InnerHero eyebrow={`Step ${pad(i)} of 04 // Process`} title={[s.t + ".", "Here is what happens."]} intro={s.d} crumbs={[["Home", "/"], ["Process", "/process"], [s.t, `/process/${s.slug}`]]} />
-      <Forest>
+      <Forest n={fogFor(slug)} word="STEP">
         <Chapter n={pad(i)} label="Where you are" title="The full path.">
           <Steps steps={STEP_PAGES.map((x) => ({ t: x.t, d: x.d, href: `/process/${x.slug}` }))} />
         </Chapter>
@@ -214,7 +226,7 @@ export function FaqIndex() {
   return (
     <HxPage>
       <InnerHero eyebrow="FAQ // Plain answers" title={["Questions,", "answered plainly."]} intro="Cost, timing, tools and ownership, plus questions about each service." crumbs={[["Home", "/"], ["FAQ", "/faq"]]} />
-      <Forest>
+      <Forest n={6} word="ASK">
         <Chapter n="01" label="The basics" title="The basics.">
           <FaqList items={HOME_FAQ_SHORT} />
         </Chapter>
@@ -248,7 +260,7 @@ export function AboutPage() {
           <Plates cols={4} items={STUDIO_FACTS.map((f) => ({ code: f.l, t: f.v }))} />
         </Chapter>
       </Wrap>
-      <Forest>
+      <Forest n={5} word="ROOTS">
         <Chapter n="02" label="Principles" title="How we operate.">
           <Plates items={PRINCIPLES.map((p, i) => ({ code: `${pad(i)} // RULE`, t: p.t, d: p.d }))} />
         </Chapter>
@@ -265,7 +277,7 @@ export function ContactPage() {
   return (
     <HxPage>
       <InnerHero eyebrow="Contact // Channel open" title={["Let’s build", "what’s next."]} intro="Tell us what you’re working on. We’ll set up a free strategy call, then send a clear scope and quote." crumbs={[["Home", "/"], ["Contact", "/contact"]]} cta={false} />
-      <Forest>
+      <Forest n={9} word="SIGNAL">
         <section className="hs" aria-labelledby="form-h">
           <div className="mk" aria-hidden="true"><span className="mk__n">01</span><span className="mono mk__l">// Transmit</span></div>
           <div className="hs__body">
@@ -312,6 +324,11 @@ export function JournalIndex() {
   return (
     <HxPage>
       <InnerHero eyebrow="Journal // Field notes" title={["The ARKA", "journal."]} intro="Plain guides on AI, automation, websites and search for growing businesses." crumbs={[["Home", "/"], ["Journal", "/blog"]]} />
+      <Forest n={8} word="READ">
+        <Chapter n="00" label="Latest" title="Latest notes.">
+          <Rows items={[...POSTS].sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 6).map((p) => ({ name: p.title, sub: p.description, tag: p.updated, href: `/blog/${p.slug}` }))} />
+        </Chapter>
+      </Forest>
       <Wrap>
         {topics.map((t, i) => (
           <Chapter key={t} n={pad(i)} label={t} title={t + "."}>
@@ -342,7 +359,7 @@ export function LocalPageHx({ slug }: { slug: string }) {
           <Plates items={l.build.map((b, i) => ({ code: `${pad(i)} // BUILD`, t: b.t, d: b.d }))} />
         </Chapter>
       </Wrap>
-      <Forest>
+      <Forest n={fogFor(slug)} word="LOCAL">
         <Chapter n="03" label="Local" title="Why local matters.">
           <Plates cols={3} items={l.local.map((b, i) => ({ code: `${pad(i)} // GTA`, t: b.t, d: b.d }))} />
         </Chapter>
