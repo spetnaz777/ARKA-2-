@@ -4,13 +4,13 @@ import { canonical, metaFor } from "./lib/seo";
 import { Footer, Header } from "./components/layout";
 import { Gate } from "./components/Gate";
 import { CursorCrosshair, GlassDefs, useGlass, useMagnetic, useSmoothScroll, useTouchScrollFlag } from "./components/fx";
-import Home from "./pages/Home";
+import HomeV2 from "./home/HomeV2";
 import { About, CaseStudy, Contact, Journal, LocalLanding, NotFound, Privacy, ServicePage, ServicesOverview, Terms, Work } from "./pages/pages";
 import { LOCAL_PAGES } from "./content/growth";
 import { PROJECTS, SERVICES } from "./content/site";
 
 export function resolve(path: string): { el: React.ReactNode; found: boolean } {
-  if (path === "/") return { el: <Home />, found: true };
+  if (path === "/") return { el: <HomeV2 />, found: true };
   if (path === "/services") return { el: <ServicesOverview />, found: true };
   const svc = path.match(/^\/services\/([a-z-]+)$/);
   if (svc && SERVICES.some((s) => s.slug === svc[1])) return { el: <ServicePage slug={svc[1]} />, found: true };
@@ -69,6 +69,18 @@ function Shell() {
   useSmoothScroll();
   useTouchScrollFlag();
   useMagnetic();
+  if (path === "/") {
+    // the rebuilt homepage carries its own header, main and footer
+    return (
+      <>
+        <Gate />
+        <div className="site site--hx">
+          <a href="#main" className="skip-link">Skip to content</a>
+          {el}
+        </div>
+      </>
+    );
+  }
   return (
     <>
     <Gate />
