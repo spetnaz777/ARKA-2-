@@ -25,6 +25,9 @@
   color: var(--tx);
   overflow-x: clip;
 }
+/* black-and-white liquid shader behind every inner page (LiquidBackdrop) */
+.v8__liquid { position: fixed; inset: 0; z-index: -2; pointer-events: none; opacity: 0.2; animation: v8-liquid-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both; mix-blend-mode: screen; }
+@keyframes v8-liquid-in { from { opacity: 0; } }
 /* static star field (tiny tiled dots, no animation, no blur) */
 .v8__stars {
   position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.55;

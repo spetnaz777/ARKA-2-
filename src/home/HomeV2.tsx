@@ -6,7 +6,10 @@ import "./materials.css";
 import "./home.css";
 import { ShowreelButton } from "../components/Showreel";
 import { Nav, scrollToHash } from "./Nav";
-import { CLOSING, CONTACT_URL, EMAIL, FAQ, FOOTER_LINKS, HERO, LEGAL, PHONE, PHONE_HREF, PROCESS, SECTORS, SERVICES, WORK } from "./content";
+import { RobotBay } from "./RobotBay";
+import { Signature } from "./Signature";
+import { GlassFilterDefs, LiquidLink } from "@/components/ui/liquid-glass-link";
+import { CLOSING, CONTACT_URL, FAQ, HERO, PROCESS, SECTORS, SERVICES, WORK } from "./content";
 import type { ServiceVisual } from "./content";
 import { Arrow, Barcode, BarsVisual, ChatVisual, Moon, PageFrame, RadarLens, RadarVisual, RecessedA, Slashes, StackVisual } from "./visuals";
 
@@ -115,7 +118,7 @@ function Hero() {
         <p className="hh__sub">{HERO.sub}</p>
         <div className="brow">
           <a className="hb hb--primary" href={CONTACT_URL}>{HERO.primary}<Arrow size={16} /></a>
-          <a className="hb hb--glass glass-live" href="#services" onClick={scrollToHash}>{HERO.secondary}</a>
+          <LiquidLink size="xl" className="lq" href="#services" onClick={scrollToHash}>{HERO.secondary}</LiquidLink>
         </div>
       </div>
     </section>
@@ -126,7 +129,7 @@ function Services() {
   return (
     <section className="hs" aria-labelledby="services-h">
       <span id="services" className="anchor" />
-      <Marker n="01" label="Services" sub="ARKALEGION" />
+      <Marker n="01" label="Capabilities" sub="ARKALEGION" />
       <div className="hs__body">
         <SectionHead id="services-h" title="What we build." tags={["AI systems", "Tools", "Automation", "Growth"]} />
         <div className="svc">
@@ -165,7 +168,7 @@ function Work() {
   return (
     <section className="hs" aria-labelledby="work-h">
       <span id="work" className="anchor" />
-      <Marker n="02" label="Work" />
+      <Marker n="03" label="Proof" />
       <div className="hs__body">
         <div className="shead">
           <h2 id="work-h">Recent work.</h2>
@@ -189,9 +192,9 @@ function Work() {
             </ol>
           </div>
           <div className="pl sB work__moon hm" aria-hidden="true">
-            <picture><source type="image/avif" srcSet="/media/moon-real-900.avif" /><img src="/media/moon-real-900.webp" alt="" width="900" height="900" loading="lazy" decoding="async" /></picture>
+            <span className="work__moonimg" />
             <span className="work__moonshade" />
-            <span className="mono work__moonl">LRO // Lunar limb</span>
+            <span className="mono work__moonl">LRO // Lunar terminator</span>
           </div>
         </div>
       </div>
@@ -203,7 +206,7 @@ function Process() {
   return (
     <section className="hs" aria-labelledby="process-h">
       <span id="process" className="anchor" />
-      <Marker n="03" label="Process" />
+      <Marker n="04" label="The path" />
       <div className="hs__body">
         <SectionHead id="process-h" title="How it works." tags={["Plan and price", "Before any build"]} />
         <div className="proc">
@@ -235,7 +238,7 @@ function Faq() {
   return (
     <section className="hs" aria-labelledby="faq-h">
       <span id="faq" className="anchor" />
-      <Marker n="04" label="FAQ" />
+      <Marker n="05" label="Questions" />
       <div className="hs__body">
         <SectionHead id="faq-h" title="Questions." tags={["The basics", "Ask us on a free call"]} />
         <div className="pl sC spec hfaq">
@@ -262,7 +265,7 @@ function Closing() {
         <Slashes className="hcta__slash" />
         <RecessedA className="hcta__a hm" />
         <span className="tube hcta__tube" aria-hidden="true"><span className="bar blink" /><span className="knob" /></span>
-        <span className="mono hcta__seq hm" aria-hidden="true">ARKA // Start sequence</span>
+        <span className="mono hcta__seq hm" aria-hidden="true">06 // Signal · Start sequence</span>
         <div className="hcta__copy">
           <span className="mono">{CLOSING.label}</span>
           <h2 id="cta-h">{CLOSING.h2}</h2>
@@ -278,52 +281,32 @@ function Closing() {
   );
 }
 
-function Footer() {
-  return (
-    <footer className="hfoot">
-      <div className="hfoot__row">
-        <a className="dune hfoot__mark" href="#top" onClick={scrollToHash} aria-label="ARKA, back to top">ARKA</a>
-        <span className="mono hfoot__tag">AI Consulting &amp; Automation · Toronto</span>
-        <a className="hfoot__tel" href={PHONE_HREF}>
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
-          {PHONE}
-        </a>
-        <span className="hfoot__div hm" aria-hidden="true" />
-        <nav className="hfoot__legal" aria-label="Footer">
-          <a className="nl" href="/blog">Journal</a>
-          {LEGAL.map((l) => <a key={l.href} className="nl" href={l.href}>{l.label}</a>)}
-        </nav>
-        <Barcode w={72} h={16} className="hfoot__code hm" />
-      </div>
-      <div className="hfoot__row hfoot__row--sub">
-        <span className="mono">© 2026 ARKA · GTA-based · Worldwide</span>
-        <nav className="hfoot__nav" aria-label="Site">
-          {FOOTER_LINKS.map((l) => <a key={l.href} className="nl" href={l.href}>{l.label}</a>)}
-          <a className="nl" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-        </nav>
-      </div>
-    </footer>
-  );
-}
-
 export default function HomeV2() {
   const root = useRef<HTMLDivElement>(null);
   useSpecular(root);
   return (
     <div className="hx" ref={root}>
       <PageFrame />
+      <GlassFilterDefs />
       <Nav />
       <main id="main">
         <Hero />
         <div className="wrap">
           <Services />
+          <RobotBay marker={<Marker n="02" label="The unit" />} />
           <Work />
-          <Process />
-          <Faq />
+        </div>
+        {/* foggy forest band: the glass panels above it blur it softly */}
+        <div className="forest">
+          <span className="forest__img" aria-hidden="true" />
+          <div className="wrap">
+            <Process />
+            <Faq />
+          </div>
         </div>
         <Closing />
       </main>
-      <Footer />
+      <Signature />
     </div>
   );
 }

@@ -1,0 +1,93 @@
+/* Chapter 02 of the homepage story: after "what we build", the visitor
+   meets the unit. A 3D robot (Spline) that follows the cursor inside a
+   dark Liquid Glass bay with HUD corners, a scan line and a pointer
+   spotlight. The panel stays dark in both themes, like a lit display. */
+import React, { Suspense, lazy, useEffect, useRef, useState } from "react";
+import { Card } from "@/components/ui/card";
+import { LiquidLink } from "@/components/ui/liquid-glass-link";
+import { CONTACT_URL, UNIT } from "./content";
+import { scrollToHash } from "./Nav";
+
+const RobotStage = lazy(() => import("./RobotStage"));
+
+/* If the 3D runtime fails (no WebGL, blocked script, bad network) the bay
+   falls back to its standby state instead of taking the page down. */
+class StageGuard extends React.Component<{ children: React.ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {}
+  render() {
+    return this.state.failed ? <span className="robot__idle mono">Unit // standby</span> : this.props.children;
+  }
+}
+
+export function RobotBay({ marker }: { marker: React.ReactNode }) {
+  const stage = useRef<HTMLDivElement>(null);
+  const [on, setOn] = useState(false);
+  const [still, setStill] = useState(false);
+
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setStill(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (es) => {
+        if (es.some((e) => e.isIntersecting)) {
+          setOn(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <section className="hs" aria-labelledby="unit-h">
+      <span id="unit" className="anchor" />
+      {marker}
+      <div className="hs__body">
+        <Card className="pl sD robot">
+          <div className="robot__copy">
+            <span className="mono robot__status"><i aria-hidden="true" />{UNIT.status}</span>
+            <h2 id="unit-h">{UNIT.h2a}<br /><span>{UNIT.h2b}</span></h2>
+            <p>{UNIT.body}</p>
+            <ul className="robot__read" aria-label="What the unit does">
+              {UNIT.readouts.map((r) => (
+                <li key={r.k}><span className="mono">{r.k}</span>{r.v}</li>
+              ))}
+            </ul>
+            <div className="brow">
+              <LiquidLink size="xl" className="lq" href={CONTACT_URL}>{UNIT.cta}</LiquidLink>
+              <a className="robot__more" href="#services" onClick={scrollToHash}>{UNIT.more}</a>
+            </div>
+          </div>
+          <div ref={stage} className="robot__stage" aria-hidden="true">
+            <span className="robot__glow" />
+            <span className="robot__grid" />
+            {on && (
+              <StageGuard>
+                <Suspense fallback={<span className="loader" />}>
+                  <RobotStage />
+                </Suspense>
+              </StageGuard>
+            )}
+            {(still || !on) && <span className="robot__idle mono">{still ? "Unit // standby" : "Unit // booting"}</span>}
+            <span className="robot__c robot__c--tl" /><span className="robot__c robot__c--tr" />
+            <span className="robot__c robot__c--bl" /><span className="robot__c robot__c--br" />
+            <span className="robot__scan" />
+            <span className="mono robot__tag robot__tag--l">UNIT-01 // ARKA</span>
+            <span className="mono robot__tag robot__tag--r">Tracking pointer</span>
+          </div>
+        </Card>
+      </div>
+    </section>
+  );
+}

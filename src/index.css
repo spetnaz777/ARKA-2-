@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* `dark:` follows the ARKA theme switch (html[data-t]), not the OS setting */
+@custom-variant dark (&:where([data-t=dark], [data-t=dark] *));
+
 /* ════════════════════════════════════════════════════════════
    ARKA — white futuristic minimalism
    Tokens · fonts · base · chamfer system · graphics · sections

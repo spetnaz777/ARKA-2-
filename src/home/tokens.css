@@ -25,8 +25,8 @@
   --focus: #f5f5f7;
 
   /* glass: smoked graphite */
-  --g-base: rgba(16, 17, 21, 0.72);
-  --g-base2: rgba(10, 11, 14, 0.86);
+  --g-base: rgba(16, 17, 21, 0.6);
+  --g-base2: rgba(10, 11, 14, 0.76);
   --g-sheen: rgba(255, 255, 255, 0.075);
   --g-sheen2: rgba(255, 255, 255, 0.0);
   --g-spec: rgba(255, 255, 255, 0.16);
@@ -37,13 +37,13 @@
   --g-recess: rgba(0, 0, 0, 0.55);
   --g-metal: rgba(190, 200, 220, 0.06);
   --g-blur: 14px;
+  --g-blur-card: 8px;
   --g-hover-edge: rgba(255, 255, 255, 0.9);
 
   /* moon */
-  --moon-shade: radial-gradient(ellipse 58% 16% at 50% 0%, rgba(255, 255, 255, 0.0) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.88) 100%);
-  --moon-filter: grayscale(1) brightness(0.86) contrast(1.12);
-  --rim: rgba(214, 226, 255, 0.6);
-  --rim-glow: rgba(150, 170, 225, 0.22);
+  --moon-filter: saturate(0.25) contrast(1.06);
+  --rim: rgba(214, 226, 255, 0.35);
+  --rim-glow: rgba(150, 170, 225, 0.16);
   --fade: rgba(0, 0, 0, 0.96);
   --head-veil: rgba(0, 0, 0, 0.55);
 
@@ -90,8 +90,8 @@ html[data-t="light"] .hx {
   --focus: #0c0d0f;
 
   /* glass: frosted pearl over titanium */
-  --g-base: rgba(255, 255, 255, 0.62);
-  --g-base2: rgba(236, 238, 242, 0.78);
+  --g-base: rgba(255, 255, 255, 0.55);
+  --g-base2: rgba(236, 238, 242, 0.7);
   --g-sheen: rgba(255, 255, 255, 0.9);
   --g-sheen2: rgba(255, 252, 246, 0.0);
   --g-spec: rgba(255, 255, 255, 0.95);
@@ -103,8 +103,7 @@ html[data-t="light"] .hx {
   --g-metal: rgba(255, 244, 228, 0.18);
   --g-hover-edge: rgba(12, 13, 15, 0.55);
 
-  --moon-shade: radial-gradient(ellipse 58% 16% at 50% 0%, rgba(255, 255, 255, 0.0) 0%, rgba(244, 244, 246, 0.25) 55%, rgba(244, 244, 246, 0.85) 100%);
-  --moon-filter: grayscale(1) brightness(1.32) contrast(0.62);
+  --moon-filter: saturate(0.15) brightness(1.22) contrast(0.86);
   --rim: rgba(255, 255, 255, 0.95);
   --rim-glow: rgba(255, 246, 232, 0.65);
   --fade: rgba(244, 244, 246, 0.98);

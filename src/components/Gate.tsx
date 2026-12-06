@@ -19,11 +19,12 @@ export function Gate() {
   useEffect(() => {
     let done = false;
     try {
-      done = sessionStorage.getItem(KEY) === "true";
+      // the homepage always opens through the gate; other pages once per session
+      done = window.location.pathname !== "/" && sessionStorage.getItem(KEY) === "true";
     } catch {
       /* storage blocked: show the gate */
     }
-    if (done || document.documentElement.classList.contains("gate-done")) {
+    if (done) {
       document.documentElement.classList.remove("intro-pending");
       setState("gone");
       return;

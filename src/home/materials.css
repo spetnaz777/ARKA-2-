@@ -22,6 +22,9 @@
   color: var(--fg);
   text-decoration: none;
   clip-path: var(--p);
+  /* a little background blur, clipped to the plate's own polygon */
+  -webkit-backdrop-filter: blur(var(--g-blur-card)) saturate(1.25);
+  backdrop-filter: blur(var(--g-blur-card)) saturate(1.25);
   background:
     linear-gradient(150deg, var(--edge-a) 0%, var(--edge-b) 18%, var(--edge-c) 48%, var(--edge-b) 82%, var(--edge-a) 100%);
   transition: transform 0.45s var(--ease), --edge-a 0.45s var(--ease);
@@ -101,7 +104,8 @@ html[data-t="light"] .hx .glass-live { box-shadow: inset 0 1px 0 #fff, inset 0 0
 /* the plate surface stays readable for people who ask for less transparency */
 @media (prefers-reduced-transparency: reduce) {
   .hx { --g-base: var(--pl); --g-base2: var(--pl); }
-  .hx .glass-live { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--pl); }
+  .hx .glass-live, .hx .pl { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .hx .glass-live { background: var(--pl); }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .hx .glass-live { background: var(--pl); }

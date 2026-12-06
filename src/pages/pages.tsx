@@ -12,7 +12,8 @@ import {
 import { BrowserPreview, PhonePreview, SiteShot, VisitLink, domainOf } from "../components/SitePreview";
 import { LOCAL_PAGES, POSTS, SERVICE_READING, localBySlug, postBySlug, type Post } from "../content/growth";
 import "./v8.css";
-import { DescentOpening, DetailOpening, HorizonOpening, OrbitOpening, WarpOpening } from "../components/openings";
+import { DetailOpening, OrbitOpening, WarpOpening } from "../components/openings";
+import { LiquidBackdrop } from "../components/LiquidBackdrop";
 
 /* ── Imagery + accent per service / project ──────────────── */
 type Look = { hero: PhotoKey; heroAlt: string; a: PhotoKey; aAlt: string; b: PhotoKey; bAlt: string; c: PhotoKey; acc: string; acc2: string };
@@ -75,6 +76,7 @@ function Head({ n, label, title, accent, lead, id, center = false }: { n?: strin
 function Page({ children, style, className = "" }: { children: React.ReactNode; style?: React.CSSProperties; className?: string }) {
   return (
     <div className={`v8 ${className}`} data-tone="dark" style={style}>
+      <LiquidBackdrop />
       <div className="v8__stars" aria-hidden="true" />
       {children}
     </div>
@@ -554,7 +556,10 @@ export function CaseStudy({ slug }: { slug: string }) {
 export function About() {
   return (
     <Page style={accVars("#4fd6ff", "#a78bff")}>
-      <DescentOpening
+      <DetailOpening
+        photo="forest-mist"
+        alt="Fog drifting between tall trees in a dark forest"
+        readout="SECTOR · FOREST // ARKA"
         n="04"
         eyebrow="About"
         title="The ARKA"
@@ -639,7 +644,10 @@ export function About() {
 export function Contact() {
   return (
     <Page style={accVars("#5cffb0", "#4fd6ff")} className="v8--contact">
-      <HorizonOpening
+      <DetailOpening
+        photo="forest-fog"
+        alt="Morning fog over a forested valley"
+        readout="CHANNEL · OPEN // ARKA"
         n="06"
         eyebrow="Contact"
         title="Let’s Build"

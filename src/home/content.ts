@@ -47,6 +47,21 @@ export const WORK = PROJECTS.map((p, i) => ({
   href: `/work/${p.slug}`,
 }));
 
+/* Chapter 02: the unit (3D robot bay). Copy restates verified services. */
+export const UNIT = {
+  status: "Unit-01 // AI-Ops · Online",
+  h2a: "Meet the unit",
+  h2b: "that never clocks out.",
+  body: "AI receptionists that answer, qualify and book. Automations that keep your tools in sync. Designed, connected and tested by ARKA in Toronto.",
+  readouts: [
+    { k: "Answers", v: "24/7, every lead" },
+    { k: "Books", v: "Straight to your calendar" },
+    { k: "Syncs", v: "Inbox, CRM, sheets" },
+  ],
+  cta: "Put AI to work",
+  more: "See what we build",
+};
+
 export const PROCESS = [
   { n: "01", t: "Free call", d: "We learn how you run." },
   { n: "02", t: "Plan & quote", d: "In writing, before any work." },

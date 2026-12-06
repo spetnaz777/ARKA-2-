@@ -76,3 +76,11 @@ Desaturated 720×1000 crops of images already credited above:
 s01 v8/launch · s02 v8/orbit-night · s03 stock-earthrise · s04 v8/nebula · s05 v8/con-circuit · s06 stock-light-corridor ·
 s07 v8/orbit-day · s08 stock-towers-up · s09 v8/ai-network · s10 stock-glass-tower · s11 stock-peak-clouds · s12 pale-img-space.
 Portfolio screenshots (public/media/shots/*-desktop.webp) are captures of ARKA's own client builds.
+
+## Added 2026-12-06 (v20)
+| File key | Source | Licence / notes |
+|---|---|---|
+| lunar-limb-dark-*, lunar-limb-light-* | NASA SVS 4404 "Moon Phase and Libration, 2016" (https://svs.gsfc.nasa.gov/4404/), frames moon.0092 / moon.0050 (5760x3240, LRO LOLA + LROC data) | NASA, public domain; rotated so the lit limb is on top |
+| forest-fog-*, v8/forest-fog-* | https://images.unsplash.com/photo-1542273917363-3b1817f69a2d | Unsplash License; graded monochrome |
+| forest-mist-*, v8/forest-mist-* | https://images.unsplash.com/photo-1448375240586-882707db888b | Unsplash License; graded monochrome |
+| spline/arka-unit.splinecode | 21st.dev SplineSceneBasic demo scene (prod.spline.design/kZDDjO5HuC9GJUM2) | public community scene; self-hosted copy |

@@ -93,17 +93,15 @@ export function PageFrame() {
   );
 }
 
-/* Lunar horizon: NASA LRO full moon, very large, only the north limb shows.
-   Shading, rim light and the fade into the page are CSS layers. */
+/* Lunar horizon: a NASA SVS render built from LRO elevation and imagery
+   (Moon Phase and Libration 2016, public domain), turned so the sunlit limb
+   is on top. Dark theme uses a crescent (craters in relief along the
+   terminator), white theme a brighter phase. Loaded as a theme-scoped
+   background so only the active theme's file is fetched. */
 export function Moon() {
   return (
     <div aria-hidden="true" className="dc moon">
-      <picture>
-        <source type="image/avif" srcSet="/media/moon-real-900.avif 900w, /media/moon-real-1600.avif 1400w" sizes="(max-width: 900px) 900px, 2600px" />
-        <img src="/media/moon-real-1600.webp" srcSet="/media/moon-real-900.webp 900w, /media/moon-real-1600.webp 1400w" sizes="(max-width: 900px) 900px, 2600px" alt="" width="1400" height="1399" decoding="async" fetchPriority="high" />
-      </picture>
-      <span className="moon__shade" />
-      <span className="moon__rim" />
+      <span className="moon__img" />
     </div>
   );
 }

@@ -18,6 +18,7 @@ export type PhotoKey =
   | "con-circuit" | "con-blueprint" | "con-network"
   | "ai-3d" | "web-laptop" | "mkt-growth" | "con-strategy"
   | "orbit-night" | "orbit-day" | "nebula" | "launch" | "aurora" | "night-sky" | "laptop-glow"
+  | "forest-mist" | "forest-fog"
   | "case-luxury-interior" | "case-rehab" | "case-toronto" | "case-edit-suite" | "case-jet";
 
 export function Photo({ k, alt = "", className = "", sizes = "100vw", eager = false }: { k: PhotoKey; alt?: string; className?: string; sizes?: string; eager?: boolean }) {
