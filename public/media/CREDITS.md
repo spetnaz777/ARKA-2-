@@ -84,3 +84,4 @@ Portfolio screenshots (public/media/shots/*-desktop.webp) are captures of ARKA's
 | forest-fog-*, v8/forest-fog-* | https://images.unsplash.com/photo-1542273917363-3b1817f69a2d | Unsplash License; graded monochrome |
 | forest-mist-*, v8/forest-mist-* | https://images.unsplash.com/photo-1448375240586-882707db888b | Unsplash License; graded monochrome |
 | spline/arka-unit.splinecode | 21st.dev SplineSceneBasic demo scene (prod.spline.design/kZDDjO5HuC9GJUM2) | public community scene; self-hosted copy |
+| forest-hd-{dark,light}-* | https://images.unsplash.com/photo-1448375240586-882707db888b (original 6000x4000) | Unsplash License; graded per theme |

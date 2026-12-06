@@ -1,21 +1,15 @@
-/* The story's last frame: ARKA printed in halftone dots (the Six Side
+/* Chapter 00, right after the hero: A R K A printed in halftone dots (the Six Side
    wordmark footer, re-set in ARKA's Dune face). Dots part around the
    pointer and a click sends a shock ring through the word. Follows the
    theme switch. */
 import { useEffect, useState } from "react";
 import HalftoneWordmarkFooter from "@/components/ui/halftone-wordmark-footer";
-import { EMAIL, PHONE, PHONE_HREF } from "./content";
 
 const PALETTE = {
   dark: { background: "#000000", ink: "#f5f5f7", warm: "#9fb4ff" },
   light: { background: "#f4f4f6", ink: "#0c0d0f", warm: "#c9822f" },
 };
 
-const COLUMNS = [
-  { title: "Navigate", links: [{ label: "Services", href: "#services" }, { label: "The unit", href: "#unit" }, { label: "Work", href: "#work" }, { label: "Process", href: "#process" }] },
-  { title: "Studio", links: [{ label: "Journal", href: "/blog" }, { label: "Contact", href: "/contact" }, { label: "Privacy", href: "/privacy" }, { label: "Terms", href: "/terms" }] },
-  { title: "Signal", links: [{ label: PHONE, href: PHONE_HREF }, { label: EMAIL, href: `mailto:${EMAIL}` }] },
-];
 
 export function Signature() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
@@ -37,13 +31,14 @@ export function Signature() {
   }, []);
 
   return (
-    <div className="sig">
+    <section className="sig sig--band" aria-label="ARKA">
+      <p className="mono sig__cap" aria-hidden="true"><span>00 // Identity</span><span className="hm">Move to disturb the signal · click to send a pulse</span></p>
       <HalftoneWordmarkFooter
-        wordmark="ARKA"
-        label="ARKA — AI Consulting & Automation"
-        meta="© 2026 · Toronto / GTA · Worldwide"
-        columns={COLUMNS}
-        backToTop
+        wordmark="A R K A"
+        label=""
+        meta=""
+        columns={[]}
+        backToTop={false}
         palette={PALETTE[theme]}
         dotGap={small ? 4 : 6}
         radius={small ? 70 : 100}
@@ -55,6 +50,6 @@ export function Signature() {
         monoFamily={'"Geist Mono", ui-monospace, Menlo, monospace'}
         className="sig__band"
       />
-    </div>
+    </section>
   );
 }

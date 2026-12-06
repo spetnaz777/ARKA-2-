@@ -11,10 +11,10 @@ export const PHONE_HREF = SITE.phoneHref; // tel:+14372427471
 export const EMAIL = SITE.email; // arka.secops@gmail.com (owner's only ARKA inbox)
 
 export const NAV = [
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
-  { label: "Process", href: "#process" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
+  { label: "Process", href: "/process" },
+  { label: "FAQ", href: "/faq" },
 ] as const;
 
 export const HERO = {

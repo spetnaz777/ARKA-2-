@@ -462,7 +462,7 @@ html[data-t="light"] .hx .hcta__horizon { background: radial-gradient(closest-si
   --g-edge-hi: rgba(255, 255, 255, 0.55); --g-edge: rgba(255, 255, 255, 0.2); --g-edge-lo: rgba(255, 255, 255, 0.08);
   --g-inner: rgba(255, 255, 255, 0.08); --g-recess: rgba(0, 0, 0, 0.55); --focus: #f5f5f7;
   border: 0; border-radius: 0; box-shadow: none; background-color: transparent;
-  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); min-height: 520px; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); min-height: 620px; overflow: hidden;
   color: var(--fg);
 }
 .hx .robot .lq { color: #f5f5f7; background: rgba(8, 9, 12, 0.32); }
@@ -476,11 +476,11 @@ html[data-t="light"] .hx .hcta__horizon { background: radial-gradient(closest-si
 .hx .robot__read li { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-top: 1px solid var(--ln2); font-size: 13.5px; line-height: 19px; }
 .hx .robot .brow { justify-content: flex-start; align-items: center; gap: 20px; }
 .hx .robot__more { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--ln2); }
-.hx .robot__stage { position: relative; min-height: 520px; }
-.hx .robot__canvas { position: absolute; inset: 0; width: 100%; height: 100%; filter: grayscale(1) contrast(1.08); }
+.hx .robot__stage { position: relative; min-height: 620px; }
+.hx .robot__canvas { position: absolute; inset: 0; width: 100%; height: 100%; filter: saturate(0.35) brightness(1.18) contrast(1.04); }
 .hx .robot__canvas canvas { width: 100% !important; height: 100% !important; outline: none; }
 .hx .robot__spot { z-index: 1; mix-blend-mode: soft-light; }
-.hx .robot__glow { position: absolute; left: 10%; right: 0; top: 10%; bottom: 0; background: radial-gradient(50% 50% at 55% 55%, rgba(170, 185, 230, 0.16), transparent 70%); }
+.hx .robot__glow { position: absolute; left: 5%; right: 0; top: 5%; bottom: 0; background: radial-gradient(50% 55% at 55% 45%, rgba(190, 205, 245, 0.28), transparent 70%); }
 .hx .robot__grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px); background-size: 40px 40px; mask-image: radial-gradient(60% 60% at 60% 55%, #000, transparent); -webkit-mask-image: radial-gradient(60% 60% at 60% 55%, #000, transparent); }
 .hx .robot__c { position: absolute; width: 18px; height: 18px; border: 0 solid rgba(255, 255, 255, 0.6); pointer-events: none; z-index: 3; }
 .hx .robot__c--tl { left: 18px; top: 18px; border-left-width: 1px; border-top-width: 1px; }
@@ -510,7 +510,7 @@ html[data-t="light"] .hx .hcta__horizon { background: radial-gradient(closest-si
   .hx .robot { grid-template-columns: 1fr; min-height: 0; }
   .hx .robot__copy { padding: 30px 22px 8px; }
   .hx .robot__read { grid-template-columns: 1fr; gap: 0; }
-  .hx .robot__stage { min-height: 380px; }
+  .hx .robot__stage { min-height: 440px; }
   .hx .robot .brow { flex-direction: column; align-items: stretch; }
   .hx .robot .lq { width: 100%; }
   .hx .robot__more { justify-content: center; }

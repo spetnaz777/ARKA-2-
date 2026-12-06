@@ -719,9 +719,9 @@ function LegalShell({ title, children }: { title: string; children: React.ReactN
   );
 }
 
-export function Privacy() {
+export function PrivacyContent() {
   return (
-    <LegalShell title="Privacy Policy">
+    <>
       <h2>What we collect</h2>
       <p>When you use the contact form we receive the details you enter: your name, email address, company (optional), the services you’re interested in, your project details and, if you choose, a budget range and timeline. We also receive standard technical information your browser sends with any request (such as IP address and user agent), which our hosting provider processes to deliver and protect the site.</p>
       <h2>How we use it</h2>
@@ -734,13 +734,16 @@ export function Privacy() {
       <p>We keep enquiry emails for as long as needed to respond and to maintain a record of our business correspondence, then delete them.</p>
       <h2>Your choices</h2>
       <p>You can ask us to access, correct or delete the information you sent us by emailing <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
-    </LegalShell>
+    </>
   );
 }
+export function Privacy() {
+  return <LegalShell title="Privacy Policy"><PrivacyContent /></LegalShell>;
+}
 
-export function Terms() {
+export function TermsContent() {
   return (
-    <LegalShell title="Terms of Use">
+    <>
       <h2>Using this site</h2>
       <p>This website provides information about ARKA and its services. You may browse it for your own information. Please don’t misuse it, attempt to disrupt it, or submit unlawful or misleading content through its forms.</p>
       <h2>No offer or advice</h2>
@@ -753,8 +756,11 @@ export function Terms() {
       <p>The site is provided “as is”. To the extent permitted by law, ARKA isn’t liable for losses arising from use of the site.</p>
       <h2>Contact</h2>
       <p>Questions about these terms: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
-    </LegalShell>
+    </>
   );
+}
+export function Terms() {
+  return <LegalShell title="Terms of Use"><TermsContent /></LegalShell>;
 }
 
 /* ── Journal + GTA landing pages ─────────────────────────── */

@@ -8,10 +8,11 @@ import { ShowreelButton } from "../components/Showreel";
 import { Nav, scrollToHash } from "./Nav";
 import { RobotBay } from "./RobotBay";
 import { Signature } from "./Signature";
+import { HeroLogo, HxFooter, useNear } from "../hx/blocks";
 import { GlassFilterDefs, LiquidLink } from "@/components/ui/liquid-glass-link";
 import { CLOSING, CONTACT_URL, FAQ, HERO, PROCESS, SECTORS, SERVICES, WORK } from "./content";
 import type { ServiceVisual } from "./content";
-import { Arrow, Barcode, BarsVisual, ChatVisual, Moon, PageFrame, RadarLens, RadarVisual, RecessedA, Slashes, StackVisual } from "./visuals";
+import { Arrow, Barcode, BarsVisual, ChatVisual, Moon, PageFrame, RadarVisual, RecessedA, Slashes, StackVisual } from "./visuals";
 
 const VISUAL: Record<ServiceVisual, () => React.ReactElement> = { chat: ChatVisual, stack: StackVisual, radar: RadarVisual, bars: BarsVisual };
 const SHAPES = ["sA", "sB", "sC", "sD"];
@@ -99,7 +100,7 @@ function Hero() {
       <span className="hh__veil" aria-hidden="true" />
 
       {/* instruments */}
-      <div className="hh__radar hm" aria-hidden="true"><RadarLens /><span className="mono">SYS // Online</span></div>
+      <div className="hh__radar hm" aria-hidden="true"><HeroLogo /><span className="mono">SYS // Online</span></div>
       <span className="mono hh__coord hm" aria-hidden="true">43.65° N · 79.38° W</span>
       <div className="hh__tube" aria-hidden="true">
         <span className="mono hh__ver hm">ARKA // V1.0</span>
@@ -129,7 +130,7 @@ function Services() {
   return (
     <section className="hs" aria-labelledby="services-h">
       <span id="services" className="anchor" />
-      <Marker n="01" label="Capabilities" sub="ARKALEGION" />
+      <Marker n="02" label="Capabilities" sub="ARKALEGION" />
       <div className="hs__body">
         <SectionHead id="services-h" title="What we build." tags={["AI systems", "Tools", "Automation", "Growth"]} />
         <div className="svc">
@@ -284,6 +285,7 @@ function Closing() {
 export default function HomeV2() {
   const root = useRef<HTMLDivElement>(null);
   useSpecular(root);
+  useNear(root);
   return (
     <div className="hx" ref={root}>
       <PageFrame />
@@ -291,9 +293,10 @@ export default function HomeV2() {
       <Nav />
       <main id="main">
         <Hero />
+        <Signature />
         <div className="wrap">
+          <RobotBay marker={<Marker n="01" label="The unit" />} />
           <Services />
-          <RobotBay marker={<Marker n="02" label="The unit" />} />
           <Work />
         </div>
         {/* foggy forest band: the glass panels above it blur it softly */}
@@ -306,7 +309,7 @@ export default function HomeV2() {
         </div>
         <Closing />
       </main>
-      <Signature />
+      <HxFooter />
     </div>
   );
 }

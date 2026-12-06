@@ -1,30 +1,33 @@
 import React, { useEffect, useRef } from "react";
 import { RouterProvider, useRouter } from "./lib/router";
 import { canonical, metaFor } from "./lib/seo";
-import { Footer, Header } from "./components/layout";
 import { Gate } from "./components/Gate";
-import { CursorCrosshair, GlassDefs, useGlass, useMagnetic, useSmoothScroll, useTouchScrollFlag } from "./components/fx";
+import { useGlass, useSmoothScroll, useTouchScrollFlag } from "./components/fx";
 import HomeV2 from "./home/HomeV2";
-import { About, CaseStudy, Contact, Journal, LocalLanding, NotFound, Privacy, ServicePage, ServicesOverview, Terms, Work } from "./pages/pages";
+import { AboutPage, CaseStudyPage, ContactPage, FaqIndex, JournalIndex, LegalPage, LocalPageHx, NotFoundHx, ProcessIndex, ProcessStep, STEP_PAGES, ServiceDetail, ServicesIndex, WorkIndex } from "./hx/pages";
 import { LOCAL_PAGES } from "./content/growth";
 import { PROJECTS, SERVICES } from "./content/site";
 
 export function resolve(path: string): { el: React.ReactNode; found: boolean } {
   if (path === "/") return { el: <HomeV2 />, found: true };
-  if (path === "/services") return { el: <ServicesOverview />, found: true };
+  if (path === "/services") return { el: <ServicesIndex />, found: true };
   const svc = path.match(/^\/services\/([a-z-]+)$/);
-  if (svc && SERVICES.some((s) => s.slug === svc[1])) return { el: <ServicePage slug={svc[1]} />, found: true };
-  if (path === "/work") return { el: <Work />, found: true };
+  if (svc && SERVICES.some((s) => s.slug === svc[1])) return { el: <ServiceDetail slug={svc[1]} />, found: true };
+  if (path === "/work") return { el: <WorkIndex />, found: true };
   const cs = path.match(/^\/work\/([a-z-]+)$/);
-  if (cs && PROJECTS.some((p) => p.slug === cs[1])) return { el: <CaseStudy slug={cs[1]} />, found: true };
-  if (path === "/about") return { el: <About />, found: true };
-  if (path === "/contact") return { el: <Contact />, found: true };
-  if (path === "/privacy") return { el: <Privacy />, found: true };
-  if (path === "/terms") return { el: <Terms />, found: true };
-  if (path === "/blog") return { el: <Journal />, found: true };
+  if (cs && PROJECTS.some((p) => p.slug === cs[1])) return { el: <CaseStudyPage slug={cs[1]} />, found: true };
+  if (path === "/process") return { el: <ProcessIndex />, found: true };
+  const st = path.match(/^\/process\/([a-z-]+)$/);
+  if (st && STEP_PAGES.some((s) => s.slug === st[1])) return { el: <ProcessStep slug={st[1]} />, found: true };
+  if (path === "/faq") return { el: <FaqIndex />, found: true };
+  if (path === "/about") return { el: <AboutPage />, found: true };
+  if (path === "/contact") return { el: <ContactPage />, found: true };
+  if (path === "/privacy") return { el: <LegalPage kind="privacy" />, found: true };
+  if (path === "/terms") return { el: <LegalPage kind="terms" />, found: true };
+  if (path === "/blog") return { el: <JournalIndex />, found: true };
   const loc = LOCAL_PAGES.find((l) => `/${l.slug}` === path);
-  if (loc) return { el: <LocalLanding slug={loc.slug} />, found: true };
-  return { el: <NotFound />, found: false };
+  if (loc) return { el: <LocalPageHx slug={loc.slug} />, found: true };
+  return { el: <NotFoundHx />, found: false };
 }
 
 /* Keeps <title>, description, canonical and OG tags in sync after client
@@ -68,32 +71,14 @@ function Shell() {
   useGlass();
   useSmoothScroll();
   useTouchScrollFlag();
-  useMagnetic();
-  if (path === "/") {
-    // the rebuilt homepage carries its own header, main and footer
-    return (
-      <>
-        <Gate />
-        <div className="site site--hx">
-          <a href="#main" className="skip-link">Skip to content</a>
-          {el}
-        </div>
-      </>
-    );
-  }
+  // every page carries its own header, main and footer (src/hx)
   return (
     <>
-    <Gate />
-    <div className="site">
-      <a href="#main" className="skip-link">Skip to content</a>
-      <Header />
-      <main id="main" key={path}>
+      <Gate />
+      <div className="site site--hx">
+        <a href="#main" className="skip-link">Skip to content</a>
         {el}
-      </main>
-      <Footer />
-      <GlassDefs />
-    </div>
-    <CursorCrosshair />
+      </div>
     </>
   );
 }

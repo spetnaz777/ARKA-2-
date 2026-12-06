@@ -1,5 +1,15 @@
 import { PROJECTS, SERVICES, SITE } from "../content/site";
 import { FAQ as HOME_FAQ } from "../home/content";
+import { HOME_FAQ as SITE_FAQ, HOME_STEPS } from "../content/site";
+
+const STEP_SEO = [
+  { slug: "free-strategy-call", n: "1", ...HOME_STEPS[0] },
+  { slug: "plan-and-quote", n: "2", ...HOME_STEPS[1] },
+  { slug: "build-and-launch", n: "3", ...HOME_STEPS[2] },
+  { slug: "support-and-improve", n: "4", ...HOME_STEPS[3] },
+];
+/* everything shown on /faq, de-duplicated by question */
+const FAQ_ALL = [...HOME_FAQ, ...SITE_FAQ, ...SERVICES.flatMap((s) => s.faq)].filter((f, i, a) => a.findIndex((x) => x.q === f.q) === i);
 import { GTA_AREAS, LOCAL_PAGES, POSTS } from "../content/growth";
 
 export type Meta = {
@@ -25,10 +35,6 @@ const SITE_ID = `${SITE.url}/#website`;
 const og = (name: string) => `${SITE.url}/og/${name}.jpg`;
 const abs = (path: string) => SITE.url + (path === "/" ? "/" : path);
 
-/* Hero photo preload (AVIF, same srcset/sizes as the CineHero <picture>). */
-const heroPreload = (k: string) => [
-  { srcset: `/media/v8/${k}-800.avif 800w, /media/v8/${k}-1600.avif 1600w`, sizes: "100vw", type: "image/avif" },
-];
 
 const AREA_SERVED = [
   ...GTA_AREAS.map((name) => ({ "@type": "City", name, containedInPlace: { "@type": "AdministrativeArea", name: "Ontario" } })),
@@ -159,7 +165,6 @@ export const ROUTES: Meta[] = [
     {
       type: "CollectionPage",
       crumbs: [["Home", "/"], ["Services", "/services"]],
-      preload: heroPreload("orbit-night"),
       extra: [
         {
           "@context": "https://schema.org",
@@ -173,7 +178,6 @@ export const ROUTES: Meta[] = [
   ...SERVICES.map<Meta>((s) =>
     page(`/services/${s.slug}`, s.metaTitle, s.metaDesc, og(`service-${s.slug}`), {
       crumbs: [["Home", "/"], ["Services", "/services"], [s.name, `/services/${s.slug}`]],
-      preload: heroPreload(({ ai: "ai-datacentre", web: "web-code", marketing: "mkt-analytics", consulting: "con-circuit" } as const)[s.graphic]),
       extra: [
         {
           "@context": "https://schema.org",
@@ -200,7 +204,6 @@ export const ROUTES: Meta[] = [
     const svc = SERVICES.find((s) => s.slug === l.service)!;
     return page(`/${l.slug}`, l.metaTitle, l.metaDesc, og(`local-${l.slug}`), {
       crumbs: [["Home", "/"], ["Services", "/services"], [svc.name, `/services/${svc.slug}`], [l.short, `/${l.slug}`]],
-      preload: heroPreload(l.photo),
       extra: [
         {
           "@context": "https://schema.org",
@@ -226,7 +229,6 @@ export const ROUTES: Meta[] = [
     {
       type: "CollectionPage",
       crumbs: [["Home", "/"], ["Work", "/work"]],
-      preload: heroPreload("night-sky"),
       extra: [
         {
           "@context": "https://schema.org",
@@ -270,7 +272,6 @@ export const ROUTES: Meta[] = [
     {
       type: "CollectionPage",
       crumbs: [["Home", "/"], ["Journal", "/blog"]],
-      preload: heroPreload("night-sky"),
       extra: [
         {
           "@context": "https://schema.org",
@@ -297,15 +298,30 @@ export const ROUTES: Meta[] = [
     "About ARKA: Founder-Led AI Consulting Company in the GTA",
     "ARKA is a founder-led AI consulting company. We help businesses plan, build and adopt AI. Based in the Greater Toronto Area, working worldwide.",
     og("about"),
-    { type: "AboutPage", crumbs: [["Home", "/"], ["About", "/about"]], preload: heroPreload("forest-mist"), sitemap: { priority: "0.7", changefreq: "yearly" } },
+    { type: "AboutPage", crumbs: [["Home", "/"], ["About", "/about"]], sitemap: { priority: "0.7", changefreq: "yearly" } },
   ),
   page(
     "/contact",
     "Contact ARKA: Book a Free AI Strategy Call",
     "Tell ARKA where you want AI to help. Free AI strategy call, a clear scope and a quote, from AI consulting and automation to the software around it.",
     og("contact"),
-    { type: "ContactPage", crumbs: [["Home", "/"], ["Contact", "/contact"]], preload: heroPreload("forest-fog"), sitemap: { priority: "0.8", changefreq: "yearly" } },
+    { type: "ContactPage", crumbs: [["Home", "/"], ["Contact", "/contact"]], sitemap: { priority: "0.8", changefreq: "yearly" } },
   ),
+  page("/process", "How It Works: ARKA's 4-Step AI Project Process", "From a free strategy call to a written plan and quote, a tested build and ongoing support. How ARKA delivers AI, automation and websites.", og("home"), {
+    crumbs: [["Home", "/"], ["Process", "/process"]],
+    sitemap: { priority: "0.7", changefreq: "monthly" },
+  }),
+  ...STEP_SEO.map((s) =>
+    page(`/process/${s.slug}`, `${s.t}: Step ${s.n} of ARKA's Process`, `${s.d} Step ${s.n} of how ARKA plans, builds and supports AI and automation projects in Toronto and the GTA.`, og("home"), {
+      crumbs: [["Home", "/"], ["Process", "/process"], [s.t, `/process/${s.slug}`]],
+      sitemap: { priority: "0.6", changefreq: "monthly" },
+    }),
+  ),
+  page("/faq", "ARKA FAQ: AI Consulting, Automation & Websites", "Plain answers about cost, timing, tools and ownership, plus questions about each ARKA service: AI solutions, web development, marketing and consulting.", og("home"), {
+    crumbs: [["Home", "/"], ["FAQ", "/faq"]],
+    extra: [faqPage(FAQ_ALL)],
+    sitemap: { priority: "0.7", changefreq: "monthly" },
+  }),
   page("/privacy", "Privacy Policy (Draft) | ARKA", "How ARKA handles information submitted through this website, including the contact form. Draft pending legal review.", og("home"), {
     crumbs: [["Home", "/"], ["Privacy", "/privacy"]],
     sitemap: { priority: "0.2", changefreq: "yearly" },

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { CONTACT_URL, NAV, PHONE, PHONE_HREF } from "./content";
+import { useRouter } from "../lib/router";
 import { LiquidButton } from "@/components/ui/liquid-glass-button";
 import { LiquidLink } from "@/components/ui/liquid-glass-link";
 
@@ -61,7 +62,10 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   );
 }
 
+
 export function Nav() {
+  const { path } = useRouter();
+  const cur = (href: string) => path === href || path.startsWith(href + "/");
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
@@ -89,10 +93,10 @@ export function Nav() {
 
   return (
     <header className="hnav">
-      <a className="hnav__mark dune" href="#top" onClick={scrollToHash} aria-label="ARKA, back to top">ARKA</a>
+      <a className="hnav__mark dune" href="/" aria-label="ARKA home">ARKA</a>
       <nav className="hnav__links" aria-label="Primary">
         {NAV.map((n) => (
-          <a key={n.href} className="nl" href={n.href} onClick={scrollToHash}>{n.label}</a>
+          <a key={n.href} className="nl" href={n.href} aria-current={cur(n.href) ? "page" : undefined}>{n.label}</a>
         ))}
       </nav>
       <div className="hnav__end">
