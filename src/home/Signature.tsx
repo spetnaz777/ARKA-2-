@@ -7,7 +7,7 @@ import HalftoneWordmarkFooter from "@/components/ui/halftone-wordmark-footer";
 
 const PALETTE = {
   dark: { background: "#000000", ink: "#f5f5f7", warm: "#9fb4ff" },
-  light: { background: "#f4f4f6", ink: "#0c0d0f", warm: "#c9822f" },
+  light: { background: "#f5f6f8", ink: "#0d0f12", warm: "#6f86b8" },
 };
 
 

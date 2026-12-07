@@ -361,3 +361,64 @@ html[data-t="light"] .hx .forest__img {
    it never ends on a line */
 .hx .forest::before { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 45%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 45%, transparent 100%); }
 .hx .forest::after { -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 45%, transparent 100%); mask-image: linear-gradient(0deg, transparent 0, #000 45%, transparent 100%); }
+
+/* ══ White theme v2: an overcast, foggy morning ═══════════════════════════
+   One light source: soft cool daylight from directly above (the fog sky).
+   Interface surfaces are crisp frosted white, lit on their top edge and
+   falling into a cool shade below. Accents are silver-blue, never amber.
+   Space and screens (hero, robot, moon panel) stay dark windows. */
+html[data-t="light"] .hx {
+  --bg: #f4f5f7;
+  --fg: #0d0f12;
+  --mut: rgba(13, 15, 18, 0.64);
+  --ln: rgba(20, 30, 45, 0.09);
+  --ln2: rgba(20, 30, 45, 0.22);
+  --pl: #ffffff; --pl2: #eef0f3; --pl3: #e2e6eb;
+  --g-base: rgba(255, 255, 255, 0.82);
+  --g-base2: rgba(248, 249, 251, 0.92);
+  --g-sheen: rgba(255, 255, 255, 1);
+  --g-inner: rgba(255, 255, 255, 1);
+  --g-recess: rgba(70, 86, 110, 0.09);
+  --g-edge-hi: #ffffff;
+  --g-edge: rgba(130, 142, 160, 0.42);
+  --g-edge-lo: rgba(150, 160, 176, 0.3);
+  --g-metal: rgba(200, 214, 235, 0.25);
+  --g-hover-edge: rgba(13, 15, 18, 0.5);
+  --bar: linear-gradient(180deg, #ffffff, #eef3ff);
+  --bar-glow: 0 0 0 1px rgba(40, 60, 100, 0.22), 0 0 12px 2px rgba(165, 190, 255, 0.75), 0 0 28px 6px rgba(165, 190, 255, 0.3);
+  background:
+    radial-gradient(80% 45% at 50% -8%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(60% 40% at 15% 55%, rgba(220, 228, 240, 0.55), transparent 70%),
+    radial-gradient(60% 40% at 85% 85%, rgba(214, 224, 236, 0.5), transparent 70%),
+    linear-gradient(180deg, #f8f9fa 0%, #eff1f4 100%);
+}
+/* panels: lit from above, shaded below; no warm cast */
+html[data-t="light"] .hx .pl:not(.work__moon):not(.robot) {
+  background: linear-gradient(180deg, #ffffff 0%, rgba(205, 212, 222, 0.9) 45%, rgba(150, 160, 176, 0.75) 100%);
+}
+html[data-t="light"] .hx .pl:not(.work__moon):not(.robot)::before {
+  background:
+    linear-gradient(180deg, #ffffff 0, rgba(255, 255, 255, 0) 2px),
+    radial-gradient(120% 60% at 50% -20%, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(0deg, rgba(70, 86, 110, 0.08) 0%, transparent 38%),
+    linear-gradient(180deg, var(--g-base) 0%, var(--g-base2) 100%);
+}
+html[data-t="light"] .hx a.pl:not(.work__moon):not(.robot):hover { background: linear-gradient(180deg, #ffffff 0%, rgba(150, 162, 180, 0.9) 50%, rgba(13, 15, 18, 0.55) 100%); }
+/* accents: cool silver-blue */
+html[data-t="light"] .hx .proc__trace .flow, html[data-t="light"] .hx .proc__vtrace .flow { stroke: #6f86b8 !important; filter: drop-shadow(0 0 4px rgba(140, 170, 235, 0.9)); }
+html[data-t="light"] .hx .v-stack .glow { fill: #8fa8e0; opacity: 0.4; }
+html[data-t="light"] .hx .tgl__knob { background: linear-gradient(180deg, #ffffff, #eef3ff); box-shadow: 0 0 0 1px rgba(40, 60, 100, 0.22), 0 0 10px 2px rgba(165, 190, 255, 0.8); }
+html[data-t="light"] .hx .tgl__i--sun { color: #23324f; }
+html[data-t="light"] .hx .sectors__dots i.on { box-shadow: 0 0 6px rgba(140, 170, 235, 0.9); }
+/* the forest in daylight: airy, high-key fog instead of a dark band */
+html[data-t="light"] .hx .forest__img { filter: blur(var(--forest-blur, 4px)) brightness(1.1) contrast(0.9) saturate(0.78); }
+html[data-t="light"] .hx .forest__word { color: rgba(60, 78, 104, 0.16); }
+/* type that sits on the daylight fog gets a white halo */
+html[data-t="light"] .hx .forest .shead h2, html[data-t="light"] .hx .forest .mk__n, html[data-t="light"] .hx .forest .mk__l, html[data-t="light"] .hx .forest .shead__tags {
+  text-shadow: 0 0 2px #fff, 0 1px 14px rgba(255, 255, 255, 0.95), 0 0 34px rgba(255, 255, 255, 0.9);
+}
+/* buttons: graphite primary, frosted secondary */
+html[data-t="light"] .hx .hb--primary { background: linear-gradient(180deg, #2b313b, #0d0f12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 1px #0d0f12, 0 10px 24px -12px rgba(20, 30, 50, 0.55); }
+html[data-t="light"] .hx .lq { background: rgba(255, 255, 255, 0.6); }
+/* the closing panel: daylight glass, not cream */
+html[data-t="light"] .hx .hcta__horizon { background: radial-gradient(closest-side, rgba(165, 190, 255, 0.9), transparent); }
