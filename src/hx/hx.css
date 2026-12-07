@@ -251,3 +251,10 @@ html[data-t="light"] .hx .robot .lq { background: rgba(8, 9, 12, 0.32); color: #
   text-shadow: 0 0 2px var(--bg), 0 1px 14px var(--bg), 0 0 34px var(--bg);
 }
 .hx .forest .mk__line { filter: drop-shadow(0 0 6px var(--bg)); }
+
+/* background blur: the forest sits behind the content like a shallow
+   depth of field; scaled a touch so blurred edges never show */
+.hx .forest { overflow: hidden; }
+.hx .forest__img { filter: blur(var(--forest-blur, 4px)) saturate(1.05); transform: scale(1.08); will-change: opacity; }
+@media (max-width: 900px) { .hx .forest__img { --forest-blur: 3px; } }
+@media (prefers-reduced-transparency: reduce) { .hx .forest__img { --forest-blur: 8px; } }
