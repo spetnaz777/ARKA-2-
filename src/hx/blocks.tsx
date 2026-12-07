@@ -16,6 +16,18 @@ import { forestNo } from "./forest";
 
 const SHAPES = ["sA", "sB", "sC", "sD"];
 
+/* footer links to the most searched-for service pages (internal linking) */
+const POPULAR: [string, string][] = [
+  ["AI consulting Toronto", "/ai-consulting-toronto"],
+  ["AI automation Toronto", "/ai-automation-toronto"],
+  ["AI receptionist", "/ai-receptionist-toronto"],
+  ["AI chatbots", "/ai-chatbot-development-toronto"],
+  ["Web design Toronto", "/web-design-toronto"],
+  ["Local SEO Toronto", "/local-seo-toronto"],
+  ["Website redesign", "/website-redesign-toronto"],
+  ["n8n & Make automation", "/n8n-make-automation-agency"],
+];
+
 /* adds .is-near to each .forest as it approaches, so the 6K photo is only
    fetched when someone scrolls toward it */
 export function useNear(root: React.RefObject<HTMLDivElement | null>) {
@@ -347,6 +359,10 @@ export function HxFooter() {
         </nav>
         <Barcode w={72} h={16} className="hfoot__code hm" />
       </div>
+      <nav className="hfoot__pop" aria-label="Popular services">
+        <span className="mono">Popular</span>
+        {POPULAR.map(([l, h]) => <a key={h} className="nl" href={h}>{l}</a>)}
+      </nav>
       <div className="hfoot__row hfoot__row--sub">
         <span className="mono">© 2026 ARKA · GTA-based · Worldwide</span>
         <nav className="hfoot__nav" aria-label="Site">

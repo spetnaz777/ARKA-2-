@@ -10,6 +10,17 @@ Key facts:
 - Clients own the code, workflows and integrations ARKA delivers.
 - ARKA does not publish client performance figures without client approval.
 
+## How it works & FAQ
+- [How ARKA works: the 4-step process](https://www.arkalegion.com/process)
+- [Step 1: Free strategy call](https://www.arkalegion.com/process/free-strategy-call)
+- [Step 2: Plan & quote](https://www.arkalegion.com/process/plan-and-quote)
+- [Step 3: Build & launch](https://www.arkalegion.com/process/build-and-launch)
+- [Step 4: Support & improve](https://www.arkalegion.com/process/support-and-improve)
+- [FAQ: cost, timing, tools, ownership and each service](https://www.arkalegion.com/faq)
+- [Recent work (case studies)](https://www.arkalegion.com/work)
+- [About ARKA](https://www.arkalegion.com/about)
+- [Contact / book a free strategy call](https://www.arkalegion.com/contact)
+
 ## Services
 - [AI Consulting & Solutions](https://www.arkalegion.com/services/ai-solutions): AI consulting, AI automation, AI chatbots and assistants, AI lead generation, AI customer service, internal AI tools and integrations.
 - [Web & Software Development](https://www.arkalegion.com/services/web-development): custom websites, web applications, technical SEO, performance and accessibility, integrations.

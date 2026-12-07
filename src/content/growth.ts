@@ -1646,7 +1646,7 @@ export const LOCAL_PAGES: LocalPage[] = [
     title: ["An AI strategy built around", "how you actually work."],
     intro:
       "A practical AI strategy for small and growing businesses: which use cases to pursue, in what order, with which tools, and how to measure whether each one is working.",
-    metaTitle: "AI Strategy Consulting for Small & Growing Businesses | ARKA",
+    metaTitle: "AI Strategy Consulting for Small Businesses | ARKA",
     metaDesc:
       "AI strategy consulting that ends in a ranked roadmap: use cases, tools, data, privacy and effort for each, from a founder-led AI consulting company in the GTA.",
     photo: "con-blueprint",
@@ -1919,7 +1919,7 @@ export const LOCAL_PAGES: LocalPage[] = [
     title: ["AI for firms that", "sell expertise."],
     intro:
       "AI consulting for law, accounting, consulting and other professional firms: document drafting, research over your own files, intake and client communication, with confidentiality designed in.",
-    metaTitle: "AI Consulting for Law, Accounting & Professional Firms | ARKA",
+    metaTitle: "AI Consulting for Law & Professional Firms | ARKA",
     metaDesc:
       "AI consulting for professional services firms: drafting, internal knowledge search, intake and client updates, with confidentiality and review built in.",
     photo: "web-desk",

@@ -26,7 +26,7 @@ function head(meta, urlPath) {
     `<meta name="description" content="${esc(meta.description)}" />`,
     meta.noindex
       ? `<meta name="robots" content="noindex, follow" />`
-      : `<meta name="robots" content="index, follow, max-image-preview:large" />`,
+      : `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />`,
     meta.noindex ? "" : `<link rel="canonical" href="${url}" />`,
     `<meta property="og:title" content="${esc(meta.title)}" />`,
     `<meta property="og:description" content="${esc(meta.description)}" />`,

@@ -1,6 +1,10 @@
 import { PROJECTS, SERVICES, SITE } from "../content/site";
 import { FAQ as HOME_FAQ } from "../home/content";
 import { HOME_FAQ as SITE_FAQ, HOME_STEPS } from "../content/site";
+import { aboutFaq, caseFaq, contactFaq, stepFaq, workFaq } from "../hx/faqsets";
+
+/* trims a description to 158 characters at a word boundary */
+const clamp = (d: string, n = 158) => (d.length <= n ? d : d.slice(0, d.lastIndexOf(" ", n - 1)).replace(/[,;:\s]+$/, "") + ".");
 
 const STEP_SEO = [
   { slug: "free-strategy-call", n: "1", ...HOME_STEPS[0] },
@@ -28,7 +32,7 @@ export type Meta = {
 };
 
 /* Bump when a page's content materially changes (drives sitemap <lastmod>). */
-const UPDATED = "2026-12-04";
+const UPDATED = "2026-12-06";
 
 const ORG_ID = `${SITE.url}/#organization`;
 const SITE_ID = `${SITE.url}/#website`;
@@ -151,7 +155,7 @@ export const ROUTES: Meta[] = [
     path: "/",
     title: "ARKA — AI Consulting & Automation · Toronto",
     description:
-      "ARKA helps Toronto and GTA businesses put AI to work: AI receptionists and chatbots, workflow automation, AI strategy, and mobile-first websites. Book a free strategy call.",
+      "ARKA helps Toronto and GTA businesses put AI to work: AI receptionists, workflow automation, AI strategy and mobile-first websites. Free strategy call.",
     ogImage: og("home"),
     ogImageAlt: "ARKA — AI Consulting",
     jsonLd: [ORGANIZATION, WEBSITE, webPage("WebPage", "/", "ARKA — AI Consulting & Automation · Toronto", "ARKA helps small and growing businesses answer every lead, cut the busywork and grow, with AI chatbots, automation, AI strategy and the websites they run on.", og("home"), { speakable: { "@type": "SpeakableSpecification", cssSelector: [".hh__sub", ".hfaq details p"] } }), faqPage(HOME_FAQ)],
@@ -159,8 +163,8 @@ export const ROUTES: Meta[] = [
   },
   page(
     "/services",
-    "AI Consulting Services: Strategy, Automation & Build | ARKA",
-    "AI consulting from a GTA company, delivered as one system: AI strategy and solutions, the web and software it runs on, growth marketing and technology consulting.",
+    "AI Consulting Services: Strategy & Automation | ARKA",
+    "AI consulting from a GTA company, delivered as one system: AI strategy, automation, the web and software it runs on, and growth marketing.",
     og("services"),
     {
       type: "CollectionPage",
@@ -230,6 +234,7 @@ export const ROUTES: Meta[] = [
       type: "CollectionPage",
       crumbs: [["Home", "/"], ["Work", "/work"]],
       extra: [
+        faqPage(workFaq()),
         {
           "@context": "https://schema.org",
           "@type": "ItemList",
@@ -241,8 +246,8 @@ export const ROUTES: Meta[] = [
   ),
   ...PROJECTS.map<Meta>((p) => {
     const title = `${p.name}: ${p.category} Case Study | ARKA`;
-    const desc = `${p.summary} ${p.sector}, ${p.location}. Designed and built by ARKA.`;
-    return page(`/work/${p.slug}`, title.length <= 60 ? title : `${p.name} Case Study | ARKA`, desc.length <= 155 ? desc : `${p.summary} Designed and built by ARKA.`, og(`work-${p.slug}`), {
+    const desc = clamp(`${p.name} case study: ${p.summary} ${p.category} for ${p.sector.toLowerCase()} in ${p.location}, designed and built by ARKA.`);
+    return page(`/work/${p.slug}`, title.length <= 60 ? title : `${p.name} Case Study | ARKA`, desc, og(`work-${p.slug}`), {
       crumbs: [["Home", "/"], ["Work", "/work"], [p.name, `/work/${p.slug}`]],
       extra: [
         {
@@ -260,6 +265,7 @@ export const ROUTES: Meta[] = [
           keywords: p.scope.join(", "),
           inLanguage: "en-CA",
         },
+        faqPage(caseFaq(p.slug)),
       ],
       sitemap: { priority: "0.6", changefreq: "yearly" },
     });
@@ -298,22 +304,24 @@ export const ROUTES: Meta[] = [
     "About ARKA: Founder-Led AI Consulting Company in the GTA",
     "ARKA is a founder-led AI consulting company. We help businesses plan, build and adopt AI. Based in the Greater Toronto Area, working worldwide.",
     og("about"),
-    { type: "AboutPage", crumbs: [["Home", "/"], ["About", "/about"]], sitemap: { priority: "0.7", changefreq: "yearly" } },
+    { type: "AboutPage", crumbs: [["Home", "/"], ["About", "/about"]], extra: [faqPage(aboutFaq())], sitemap: { priority: "0.7", changefreq: "yearly" } },
   ),
   page(
     "/contact",
     "Contact ARKA: Book a Free AI Strategy Call",
     "Tell ARKA where you want AI to help. Free AI strategy call, a clear scope and a quote, from AI consulting and automation to the software around it.",
     og("contact"),
-    { type: "ContactPage", crumbs: [["Home", "/"], ["Contact", "/contact"]], sitemap: { priority: "0.8", changefreq: "yearly" } },
+    { type: "ContactPage", crumbs: [["Home", "/"], ["Contact", "/contact"]], extra: [faqPage(contactFaq())], sitemap: { priority: "0.8", changefreq: "yearly" } },
   ),
   page("/process", "How It Works: ARKA's 4-Step AI Project Process", "From a free strategy call to a written plan and quote, a tested build and ongoing support. How ARKA delivers AI, automation and websites.", og("home"), {
     crumbs: [["Home", "/"], ["Process", "/process"]],
+    extra: [faqPage(SITE_FAQ)],
     sitemap: { priority: "0.7", changefreq: "monthly" },
   }),
   ...STEP_SEO.map((s) =>
-    page(`/process/${s.slug}`, `${s.t}: Step ${s.n} of ARKA's Process`, `${s.d} Step ${s.n} of how ARKA plans, builds and supports AI and automation projects in Toronto and the GTA.`, og("home"), {
+    page(`/process/${s.slug}`, `${s.t}: Step ${s.n} of ARKA's Process`, clamp(`Step ${s.n} of 4: ${s.d} How ARKA delivers AI and automation projects in Toronto.`), og("home"), {
       crumbs: [["Home", "/"], ["Process", "/process"], [s.t, `/process/${s.slug}`]],
+      extra: [faqPage(stepFaq(s.slug))],
       sitemap: { priority: "0.6", changefreq: "monthly" },
     }),
   ),
@@ -322,11 +330,11 @@ export const ROUTES: Meta[] = [
     extra: [faqPage(FAQ_ALL)],
     sitemap: { priority: "0.7", changefreq: "monthly" },
   }),
-  page("/privacy", "Privacy Policy (Draft) | ARKA", "How ARKA handles information submitted through this website, including the contact form. Draft pending legal review.", og("home"), {
+  page("/privacy", "Privacy Policy (Draft) | ARKA AI Consulting", "How ARKA handles information submitted through this website, including the contact form. Draft pending legal review.", og("home"), {
     crumbs: [["Home", "/"], ["Privacy", "/privacy"]],
     sitemap: { priority: "0.2", changefreq: "yearly" },
   }),
-  page("/terms", "Terms of Use (Draft) | ARKA", "Terms governing use of the ARKA website, its content and external links. Draft pending legal review.", og("home"), {
+  page("/terms", "Terms of Use (Draft) | ARKA AI Consulting", "Terms for using the ARKA website: acceptable use, no-advice notice, intellectual property, external links and liability. Draft pending legal review.", og("home"), {
     crumbs: [["Home", "/"], ["Terms", "/terms"]],
     sitemap: { priority: "0.2", changefreq: "yearly" },
   }),

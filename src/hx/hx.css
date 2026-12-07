@@ -258,3 +258,43 @@ html[data-t="light"] .hx .robot .lq { background: rgba(8, 9, 12, 0.32); color: #
 .hx .forest__img { filter: blur(var(--forest-blur, 4px)) saturate(1.05); transform: scale(1.08); will-change: opacity; }
 @media (max-width: 900px) { .hx .forest__img { --forest-blur: 3px; } }
 @media (prefers-reduced-transparency: reduce) { .hx .forest__img { --forest-blur: 8px; } }
+
+/* ── soft seams ─────────────────────────────────────────────────────────
+   No hard line where a forest band meets the page: the top and bottom
+   180px of every band blur progressively and dissolve into the page
+   colour, so sections melt into each other. The middle of each photo
+   stays at full strength. */
+.hx .forest::before,
+.hx .forest::after {
+  content: ""; position: absolute; left: 0; right: 0; z-index: -1; height: 200px; pointer-events: none;
+  -webkit-backdrop-filter: blur(18px) saturate(1.1); backdrop-filter: blur(18px) saturate(1.1);
+}
+.hx .forest::before {
+  top: 0;
+  background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 30%, color-mix(in srgb, var(--bg) 20%, transparent) 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 100%); mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
+}
+.hx .forest::after {
+  bottom: 0;
+  background: linear-gradient(0deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 30%, color-mix(in srgb, var(--bg) 20%, transparent) 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(0deg, #000 35%, transparent 100%); mask-image: linear-gradient(0deg, #000 35%, transparent 100%);
+}
+/* the photo itself also eases in at the very edges, under the blur */
+.hx .forest__img {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%);
+}
+/* back-to-back bands overlap a little so their fades cross instead of meeting */
+.hx .forest + .forest { margin-top: -120px; padding-top: 168px; }
+/* the lunar hero dissolves the same way into whatever follows it */
+.hx .hh:not(.ih)::after, .hx .ih::after { height: 300px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg) 65%, transparent) 50%, var(--bg) 92%); }
+html[data-t="light"] .hx .hh + .forest::before, html[data-t="light"] .hx .hh + .wrap .forest::before { height: 160px; }
+@media (max-width: 900px) {
+  .hx .forest::before, .hx .forest::after { height: 130px; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .hx .forest__img { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%); }
+  .hx .forest + .forest { margin-top: -80px; padding-top: 120px; }
+}
+
+.hx .hfoot__pop { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; font-size: 13px; border-top: 1px solid var(--ln); padding-top: 6px; }
+.hx .hfoot__pop a { display: inline-flex; align-items: center; min-height: 44px; }
+.hx .hfoot__pop .mono { margin-right: 6px; }

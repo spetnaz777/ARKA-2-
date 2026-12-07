@@ -4,6 +4,7 @@ import { HOME_FAQ, HOME_OFFERS, HOME_STEPS, INDUSTRIES, PRINCIPLES, PROJECTS, SE
 import { LOCAL_PAGES, POSTS } from "../content/growth";
 import { FAQ as HOME_FAQ_SHORT } from "../home/content";
 import { ContactForm } from "../components/ContactForm";
+import { CASE_GUIDES, aboutFaq, caseFaq, contactFaq, stepFaq, workFaq } from "./faqsets";
 import { PrivacyContent, TermsContent } from "../pages/pages";
 import { Bullets, Chapter, Closing, FaqList, Forest, HxPage, InnerHero, Plates, Prose, Rows, Steps, Wrap } from "./blocks";
 
@@ -12,10 +13,10 @@ const svcCode = ["AI-OPS", "WEB-DEV", "GROWTH", "CONSULT"];
 
 /* ── Process: one page per step ─────────────────────────── */
 export const STEP_PAGES = [
-  { slug: "free-strategy-call", ...HOME_STEPS[0], faq: [0, 2] },
-  { slug: "plan-and-quote", ...HOME_STEPS[1], faq: [2, 3] },
-  { slug: "build-and-launch", ...HOME_STEPS[2], faq: [4, 3] },
-  { slug: "support-and-improve", ...HOME_STEPS[3], faq: [5, 1] },
+  { slug: "free-strategy-call", ...HOME_STEPS[0] },
+  { slug: "plan-and-quote", ...HOME_STEPS[1] },
+  { slug: "build-and-launch", ...HOME_STEPS[2] },
+  { slug: "support-and-improve", ...HOME_STEPS[3] },
 ];
 
 /* ── Services ───────────────────────────────────────────── */
@@ -122,6 +123,14 @@ export function WorkIndex() {
           <Plates cols={3} items={PROJECTS.map((p) => ({ code: p.category, t: p.sector, d: `${p.name} · ${p.location}`, href: `/work/${p.slug}` }))} />
         </Chapter>
       </Forest>
+      <Wrap>
+        <Chapter n="03" label="Method" title="How every build runs.">
+          <Steps steps={STEP_PAGES.map((x) => ({ t: x.t, d: x.d, href: `/process/${x.slug}` }))} />
+        </Chapter>
+        <Chapter n="04" label="Questions" title="Questions about our work.">
+          <FaqList items={workFaq()} />
+        </Chapter>
+      </Wrap>
       <Closing title="Your project could be next." />
     </HxPage>
   );
@@ -156,7 +165,19 @@ export function CaseStudyPage({ slug }: { slug: string }) {
         </Chapter>
       </Forest>
       <Wrap>
-        <Chapter n="03" label="More work" title="Other projects.">
+        <Chapter n="03" label="Services" title="Services behind this build.">
+          <Plates cols={3} items={[
+            ...["web-development", "digital-marketing"].map((k) => serviceBySlug(k)).filter(Boolean).map((sv) => ({ code: `${sv!.n} // SERVICE`, t: sv!.name, d: sv!.card, href: `/services/${sv!.slug}` })),
+            ...(CASE_GUIDES[slug] ?? []).map((g) => LOCAL_PAGES.find((l) => l.slug === g)).filter(Boolean).map((l) => ({ code: l!.eyebrow, t: l!.short, href: `/${l!.slug}` })),
+          ]} />
+        </Chapter>
+        <Chapter n="04" label="Method" title="How the build ran.">
+          <Steps steps={STEP_PAGES.map((x) => ({ t: x.t, d: x.d, href: `/process/${x.slug}` }))} />
+        </Chapter>
+        <Chapter n="05" label="Questions" title={`Questions about a build like ${p.name}.`}>
+          <FaqList items={caseFaq(slug)} />
+        </Chapter>
+        <Chapter n="06" label="More work" title="Other projects.">
           <Rows items={others.map((o) => ({ name: o.name, sub: o.summary, tag: o.category, href: `/work/${o.slug}` }))} />
         </Chapter>
       </Wrap>
@@ -208,7 +229,7 @@ export function ProcessStep({ slug }: { slug: string }) {
       </Forest>
       <Wrap>
         <Chapter n="?" label="Questions" title="Questions at this step.">
-          <FaqList items={s.faq.map((k) => HOME_FAQ[k]).filter(Boolean)} />
+          <FaqList items={stepFaq(s.slug)} />
         </Chapter>
         {next && (
           <Chapter n="→" label="Next" title="Next step.">
@@ -268,6 +289,11 @@ export function AboutPage() {
           <Steps steps={STEP_PAGES.map((x) => ({ t: x.t, d: x.d, href: `/process/${x.slug}` }))} />
         </Chapter>
       </Forest>
+      <Wrap>
+        <Chapter n="04" label="Questions" title="About ARKA.">
+          <FaqList items={aboutFaq()} />
+        </Chapter>
+      </Wrap>
       <Closing />
     </HxPage>
   );
@@ -298,6 +324,14 @@ export function ContactPage() {
           </div>
         </section>
       </Forest>
+      <Wrap>
+        <Chapter n="02" label="What happens next" title="After you send it.">
+          <Steps steps={STEP_PAGES.map((x) => ({ t: x.t, d: x.d, href: `/process/${x.slug}` }))} />
+        </Chapter>
+        <Chapter n="03" label="Questions" title="Before you reach out.">
+          <FaqList items={contactFaq()} />
+        </Chapter>
+      </Wrap>
     </HxPage>
   );
 }
