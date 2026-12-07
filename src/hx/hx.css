@@ -514,3 +514,59 @@ html[data-t="light"] .hx .hh::after, html[data-t="light"] .hx .ih::after {
 /* heavy text glows: lighter */
 .hx .forest .shead h2, .hx .forest .mk__n, .hx .forest .mk__l, .hx .forest .shead__tags { text-shadow: 0 0 2px var(--bg), 0 1px 12px var(--bg); }
 html[data-t="light"] .hx .forest .shead h2, html[data-t="light"] .hx .forest .mk__n, html[data-t="light"] .hx .forest .mk__l, html[data-t="light"] .hx .forest .shead__tags { text-shadow: 0 0 2px #fff, 0 1px 12px rgba(255, 255, 255, 0.95); }
+
+/* ══ contact form, both themes ═══════════════════════════════════════════ */
+.hx .cform label, .hx .cform legend, .hx .cform__note { color: var(--mut) !important; }
+.hx .cform input:not([type="checkbox"]), .hx .cform textarea, .hx .cform select {
+  background: var(--pl) !important; color: var(--fg) !important; border: 1px solid var(--ln2) !important;
+  -webkit-text-fill-color: var(--fg); caret-color: var(--fg);
+}
+html[data-t="light"] .hx .cform input:not([type="checkbox"]), html[data-t="light"] .hx .cform textarea, html[data-t="light"] .hx .cform select {
+  background: #ffffff !important; border-color: rgba(20, 30, 45, 0.24) !important; box-shadow: inset 0 1px 2px rgba(20, 30, 45, 0.06);
+}
+.hx .cform ::placeholder { color: var(--mut); opacity: 0.8; -webkit-text-fill-color: var(--mut); }
+.hx .cform input:focus, .hx .cform textarea:focus, .hx .cform select:focus { border-color: var(--fg) !important; outline: 2px solid color-mix(in srgb, var(--fg) 25%, transparent); outline-offset: 1px; }
+.hx .cform select option { color: #0d0f12; background: #fff; }
+.hx .cform .field.has-err input, .hx .cform .field.has-err textarea { border-color: #d4473f !important; }
+/* service pills */
+.hx .cform .check { font-weight: 400 !important; }
+.hx .cform .check span { color: inherit !important; }
+.hx .cform .check:not(.is-on) { background: var(--pl) !important; color: var(--fg) !important; border: 1px solid var(--ln2) !important; }
+.hx .cform .check.is-on { background: var(--fg) !important; color: var(--bg) !important; border: 1px solid var(--fg) !important; }
+html[data-t="light"] .hx .cform .check.is-on { background: #0d0f12 !important; color: #ffffff !important; }
+.hx .cform .check:focus-within { outline: 2px solid var(--fg); outline-offset: 2px; }
+/* consent */
+.hx .cform .consent { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-family: var(--sans) !important; font-size: 14px !important; letter-spacing: -0.005em !important; text-transform: none !important; line-height: 21px; color: var(--mut) !important; }
+.hx .cform .consent a { color: var(--fg); }
+.hx .cform .consent input { margin-top: 2px; flex: none; }
+/* send */
+.hx .cform__submit { display: flex; align-items: center; gap: 14px; }
+.hx .cform__send {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 30px; border: 0; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: 15.5px; font-weight: 400 !important; letter-spacing: -0.01em;
+  background: linear-gradient(180deg, #ffffff, #e9eaee); color: #0b0c10;
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(255, 255, 255, 0.4), 0 10px 26px -12px rgba(255, 255, 255, 0.35);
+  transition: transform 0.2s var(--ease), opacity 0.2s;
+}
+html[data-t="light"] .hx .cform__send { background: linear-gradient(180deg, #2b313b, #0d0f12); color: #ffffff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 1px #0d0f12, 0 10px 24px -12px rgba(20, 30, 50, 0.55); }
+.hx .cform__send:hover { transform: translateY(-1px); }
+.hx .cform__send:active { transform: scale(0.98); }
+.hx .cform__send:disabled { opacity: 0.6; cursor: progress; transform: none; }
+.hx .cform__send:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+/* error box with fallbacks */
+.hx .form-alert { padding: 16px 18px; border: 1px solid #d4473f; background: color-mix(in srgb, #d4473f 10%, var(--pl)); color: var(--fg) !important; font-size: 14.5px !important; line-height: 22px; }
+.hx .form-alert p + p { margin-top: 6px; }
+.hx .form-alert__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.hx .cform__alt { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; text-decoration: none; font-size: 14px; background: var(--fg); color: var(--bg) !important; }
+.hx .cform__alt + .cform__alt { background: transparent; color: var(--fg) !important; border: 1px solid var(--ln2); }
+.hx .field__err { color: #ff8f8f !important; }
+html[data-t="light"] .hx .field__err { color: #b3261e !important; }
+/* success */
+.hx .form-success { padding: 26px 24px; border: 1px solid var(--ln2); background: var(--pl); }
+.hx .form-success__label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mut); }
+.hx .form-success__h { margin: 8px 0 10px; font-size: 24px; line-height: 30px; letter-spacing: -0.02em; }
+.hx .form-success p { font-size: 15px; line-height: 24px; color: var(--mut); }
+.hx .form-success p + p { margin-top: 8px; }
+.hx .form-success strong { color: var(--fg); font-weight: 500 !important; }
+.hx .cform__again { margin-top: 14px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--ln2); background: transparent; color: var(--fg); cursor: pointer; font: inherit; font-size: 14px; }
+@media (max-width: 900px) { .hx .cform__send { width: 100%; justify-content: center; } }

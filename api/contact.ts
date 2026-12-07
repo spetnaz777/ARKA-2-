@@ -11,7 +11,8 @@
    If any are missing the function returns 503 and the form shows an honest
    "not sent" message with the direct email address. It never fakes success. */
 
-const SERVICES = ["AI Solutions", "Web & Software Development", "Digital Marketing", "Technology Consulting"];
+/* the current names (site.ts SERVICES[].name) plus the older label still in caches */
+const SERVICES = ["AI Consulting & Solutions", "AI Solutions", "Web & Software Development", "Digital Marketing", "Technology Consulting"];
 const BUDGETS = ["", "Under $5k", "$5k – $15k", "$15k – $50k", "$50k+", "Not sure yet"];
 const TIMELINES = ["", "As soon as possible", "Within 1–3 months", "3–6 months", "Just exploring"];
 

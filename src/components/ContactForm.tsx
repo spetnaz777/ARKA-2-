@@ -1,6 +1,5 @@
 import React, { useRef, useState } from "react";
 import { SERVICES, SITE } from "../content/site";
-import { Button } from "./ui";
 import { Link } from "../lib/router";
 
 /* Contact form. Validated in the browser for fast feedback and again on the
@@ -34,6 +33,17 @@ export function validate(f: Fields) {
   if (f.details.length > 5000) e.details = "Please keep project details under 5,000 characters.";
   if (!f.consent) e.consent = "Please confirm we may contact you about your enquiry.";
   return e;
+}
+
+/* the whole enquiry as a pre-filled email, for when online delivery fails */
+function mailtoFor(f: Fields) {
+  const lines = [`Name: ${f.name}`, `Email: ${f.email}`];
+  if (f.company) lines.push(`Company: ${f.company}`);
+  if (f.services.length) lines.push(`Services: ${f.services.join(", ")}`);
+  if (f.budget) lines.push(`Budget: ${f.budget}`);
+  if (f.timeline) lines.push(`Timeline: ${f.timeline}`);
+  const body = [...lines, "", f.details].join("\n");
+  return `mailto:${SITE.email}?subject=${encodeURIComponent(`Enquiry from ${f.name || "the website"}`)}&body=${encodeURIComponent(body)}`;
 }
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; ticket?: string } | { kind: "error"; msg: string };
@@ -85,12 +95,12 @@ export function ContactForm() {
 
   if (status.kind === "sent") {
     return (
-      <div className="form-success chamfer chamfer--raised" role="status" tabIndex={-1}>
-        <p className="label"><span>Received</span></p>
-        <h2 className="h-card">Thank you — your message has been delivered.</h2>
+      <div className="form-success" role="status" tabIndex={-1}>
+        <p className="form-success__label">Received</p>
+        <h3 className="form-success__h">Thank you, your message has been delivered.</h3>
         {status.ticket && <p>Your reference is <strong>{status.ticket}</strong>. A confirmation is on its way to your inbox.</p>}
-        <p>We’ll reply to the email address you provided, usually within one business day. If it’s urgent, write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
-        <button type="button" className="textlink" onClick={() => setStatus({ kind: "idle" })}>Send another message</button>
+        <p>We’ll reply to the email address you provided, usually within one business day. If it’s urgent, call <a href={SITE.phoneHref}>{SITE.phone}</a>.</p>
+        <button type="button" className="cform__again" onClick={() => setStatus({ kind: "idle" })}>Send another message</button>
       </div>
     );
   }
@@ -109,8 +119,16 @@ export function ContactForm() {
 
       {status.kind === "error" && (
         <div ref={summary} tabIndex={-1} className="form-alert" role="alert">
-          <strong>Message not sent.</strong> {status.msg}{" "}
-          You can email us directly at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+          <p><strong>Message not sent.</strong> {status.msg}</p>
+          {!Object.keys(errors).some((k) => errors[k as keyof Fields]) && (
+            <>
+              <p>Your details are still here. Send them another way, nothing to retype:</p>
+              <div className="form-alert__actions">
+                <a className="cform__alt" href={mailtoFor(f)}>Email it instead</a>
+                <a className="cform__alt" href={SITE.phoneHref}>Call {SITE.phone}</a>
+              </div>
+            </>
+          )}
         </div>
       )}
 
@@ -138,7 +156,7 @@ export function ContactForm() {
           {SERVICES.map((s) => {
             const on = f.services.includes(s.name);
             return (
-              <label key={s.slug} className={`check chamfer ${on ? "chamfer--ink is-on" : "chamfer--raised"}`} style={{ ["--cut" as string]: "8px" }}>
+              <label key={s.slug} className={`check${on ? " is-on" : ""}`}>
                 <input
                   type="checkbox"
                   name="services"
@@ -195,9 +213,10 @@ export function ContactForm() {
       </div>
 
       <div className="cform__submit">
-        <Button type="submit" variant="primary" disabled={status.kind === "sending"}>
-          {status.kind === "sending" ? "Sending…" : "Send Message"}
-        </Button>
+        <button type="submit" className="cform__send" disabled={status.kind === "sending"}>
+          <span>{status.kind === "sending" ? "Sending…" : "Send message"}</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5" /></svg>
+        </button>
         <span className="sr-only" aria-live="polite">{status.kind === "sending" ? "Sending your message" : ""}</span>
       </div>
     </form>
