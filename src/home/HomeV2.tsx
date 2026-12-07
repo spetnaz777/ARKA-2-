@@ -294,7 +294,7 @@ export default function HomeV2() {
       <main id="main">
         <Hero />
         <Signature />
-        <Forest n={1} word="AWAKEN">
+        <Forest id="home:unit" word="AWAKEN">
           <RobotBay marker={<Marker n="01" label="The unit" />} />
         </Forest>
         <div className="wrap">
@@ -302,10 +302,10 @@ export default function HomeV2() {
           <Work />
         </div>
         {/* foggy forest bands, each its own photograph and title word */}
-        <Forest n={7} word="PATH">
+        <Forest id="home:path" word="PATH">
           <Process />
         </Forest>
-        <Forest n={11} word="BREATHE">
+        <Forest id="home:faq" word="BREATHE">
           <Faq />
         </Forest>
         <Closing />
