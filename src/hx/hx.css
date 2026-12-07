@@ -570,3 +570,23 @@ html[data-t="light"] .hx .field__err { color: #b3261e !important; }
 .hx .form-success strong { color: var(--fg); font-weight: 500 !important; }
 .hx .cform__again { margin-top: 14px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--ln2); background: transparent; color: var(--fg); cursor: pointer; font: inherit; font-size: 14px; }
 @media (max-width: 900px) { .hx .cform__send { width: 100%; justify-content: center; } }
+
+/* ── v31 seam fix: no hard lines between back-to-back forest bands ──────
+   Stacked bands used to overlap by 120px, so the second band's solid top
+   fade sat on top of the first band's photo and drew a hard edge across
+   the page (plus a second one where the poster word was clipped). Now the
+   bands sit edge to edge and each one fades fully to the page colour, and
+   the fades paint over the poster word too, so nothing ends in a line. */
+.hx .forest + .forest { margin-top: 0 !important; padding-top: 72px; }
+/* eased fade (smoothstep-like stops) so the dark between bands has no crease */
+.hx .forest::before, .hx .forest::after, html[data-t="light"] .hx .forest::before, html[data-t="light"] .hx .forest::after { height: 300px; }
+.hx .forest::before, html[data-t="light"] .hx .forest::before {
+  background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 94%, transparent) 12%, color-mix(in srgb, var(--bg) 80%, transparent) 26%, color-mix(in srgb, var(--bg) 58%, transparent) 42%, color-mix(in srgb, var(--bg) 34%, transparent) 60%, color-mix(in srgb, var(--bg) 14%, transparent) 78%, transparent 100%) !important;
+}
+.hx .forest::after, html[data-t="light"] .hx .forest::after {
+  background: linear-gradient(0deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 94%, transparent) 12%, color-mix(in srgb, var(--bg) 80%, transparent) 26%, color-mix(in srgb, var(--bg) 58%, transparent) 42%, color-mix(in srgb, var(--bg) 34%, transparent) 60%, color-mix(in srgb, var(--bg) 14%, transparent) 78%, transparent 100%) !important;
+}
+@media (max-width: 900px) { .hx .forest::before, .hx .forest::after, html[data-t="light"] .hx .forest::before, html[data-t="light"] .hx .forest::after { height: 170px; } .hx .forest + .forest { margin-top: 0 !important; } }
+.hx .forest > .wrap { position: relative; z-index: 1; }
+.hx .forest::before, .hx .forest::after { z-index: 0 !important; }
+@media (max-width: 900px) { .hx .forest + .forest { padding-top: 48px; } }
