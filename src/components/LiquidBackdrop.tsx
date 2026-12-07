@@ -11,6 +11,8 @@ export function LiquidBackdrop() {
   useEffect(() => {
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     if (saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // a full-screen shader costs every frame; phones and touch screens skip it
+    if (!window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)").matches) return;
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
     const go = () => setOn(true);
     if (w.requestIdleCallback) w.requestIdleCallback(go, { timeout: 2500 });

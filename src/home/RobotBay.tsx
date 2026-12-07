@@ -36,6 +36,18 @@ export function RobotBay({ marker }: { marker: React.ReactNode }) {
       setStill(true);
       return;
     }
+    // load the 3D scene while the page is idle (not mid-scroll), or as soon
+    // as the bay comes near, whichever happens first
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+    const desktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    let idle = 0;
+    if (desktop) {
+      const t = window.setTimeout(() => {
+        if (w.requestIdleCallback) idle = w.requestIdleCallback(() => setOn(true), { timeout: 4000 });
+        else setOn(true);
+      }, 2500);
+      idle = t;
+    }
     const io = new IntersectionObserver(
       (es) => {
         if (es.some((e) => e.isIntersecting)) {
@@ -43,10 +55,13 @@ export function RobotBay({ marker }: { marker: React.ReactNode }) {
           io.disconnect();
         }
       },
-      { rootMargin: "300px 0px" },
+      { rootMargin: "900px 0px" },
     );
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      window.clearTimeout(idle);
+    };
   }, []);
 
   return (

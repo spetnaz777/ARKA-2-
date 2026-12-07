@@ -422,3 +422,55 @@ html[data-t="light"] .hx .hb--primary { background: linear-gradient(180deg, #2b3
 html[data-t="light"] .hx .lq { background: rgba(255, 255, 255, 0.6); }
 /* the closing panel: daylight glass, not cream */
 html[data-t="light"] .hx .hcta__horizon { background: radial-gradient(closest-side, rgba(165, 190, 255, 0.9), transparent); }
+
+/* ══ 120 Hz pass ══════════════════════════════════════════════════════════
+   Nothing is blurred live while scrolling: the forest photos carry their
+   blur baked in, the soft seams come from a pre-blurred low-res copy under
+   the photo's faded edges, and glass blur is kept to desktop. Off-screen
+   sections are skipped by the renderer. */
+.hx .forest__img, html[data-t="light"] .hx .forest__img { filter: none; will-change: auto; }
+.hx .forest__edge {
+  position: absolute; inset: -32px; z-index: -3; pointer-events: none;
+  background-position: center 40%; background-size: cover; background-repeat: no-repeat;
+  opacity: 0; transition: opacity 0.9s var(--ease);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 32px, #000 110px, transparent 300px, transparent calc(100% - 300px), #000 calc(100% - 110px), transparent calc(100% - 32px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, transparent 32px, #000 110px, transparent 300px, transparent calc(100% - 300px), #000 calc(100% - 110px), transparent calc(100% - 32px), transparent 100%);
+}
+.hx .forest.is-near .forest__edge { background-image: var(--fog-edge); opacity: 1; }
+/* daylight grade without a live filter: a soft white veil */
+html[data-t="light"] .hx .forest__img::after { content: ""; position: absolute; inset: 0; background: rgba(250, 251, 253, 0.16); }
+/* seams: colour fades only, no live backdrop blur */
+.hx .forest::before, .hx .forest::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html[data-t="light"] .hx .hh::before { display: none; }
+/* glass blur only where it's cheap: desktop with a mouse */
+@media (hover: none), (pointer: coarse), (max-width: 900px) {
+  .hx .pl, .hx .glass-live { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .hx .glass-live { background: var(--g-base2); }
+  .hx .pl::before { background-color: var(--pl); }
+}
+/* skip rendering of sections far off screen */
+.hx .hs, .hx .forest, .hx .closing, .hx .hfoot { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+.hx .robot__stage { contain: layout paint; }
+
+/* ══ phones ═══════════════════════════════════════════════════════════════ */
+.hx a, .hx button, .hx summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+/* hover lifts only where there is a hover; touch gets an instant press */
+@media (hover: none) {
+  .hx a.pl:hover, .hx .hb:hover, .hx .filmlink:hover, .hx .proc__step:has(.proc__link:hover) { transform: none; }
+  .hx a.pl:active, .hx .proc__link:active { transform: scale(0.985); transition-duration: 0.08s; }
+  .hx .hb:active, .hx .lq:active, .hx .filmlink:active, .hx .tgl:active { transform: scale(0.97); transition-duration: 0.08s; }
+  .hx .work__row:active::before { opacity: 1; }
+}
+/* iOS zooms into inputs under 16px */
+@media (max-width: 900px) {
+  .hx .cform input:not([type="checkbox"]), .hx .cform textarea, .hx .cform select { font-size: 16px; }
+}
+/* notch / home-indicator safe areas */
+.hx .hnav { padding-left: max(48px, env(safe-area-inset-left)); padding-right: max(48px, env(safe-area-inset-right)); }
+@media (max-width: 900px) {
+  .hx .hnav { padding-left: max(22px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+  .hx .hfoot { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
+}
+/* smoother anchor jumps and no scroll chaining jank inside the menu */
+html:has(.hx) { scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
+.hx .hmenu { overscroll-behavior: contain; }

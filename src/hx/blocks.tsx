@@ -396,14 +396,16 @@ export function HxPage({ children }: { children: React.ReactNode }) {
 /* Foggy-forest bands. Twelve different photographs (public/media/fog);
    every band picks its own, so no page repeats the same image, and a huge
    faded word runs down the side like a title card. */
-const forestSet = (n: number, w: number) => {
-  const f = `/media/forest/f${String(n).padStart(2, "0")}-${w}`;
-  return `image-set(url("${f}.avif") type("image/avif"), url("/media/forest/f${String(n).padStart(2, "0")}-1920.webp") type("image/webp"))`;
+const forestSet = (n: number, w: number | "edge") => {
+  const id = String(n).padStart(2, "0");
+  const fallback = w === "edge" ? "edge" : "1920";
+  return `image-set(url("/media/forest/f${id}-${w}.avif") type("image/avif"), url("/media/forest/f${id}-${fallback}.webp") type("image/webp"))`;
 };
 export function Forest({ children, id, word }: { children: React.ReactNode; id: string; word?: string }) {
   const n = forestNo(id);
   return (
-    <div className="forest" data-forest={n} style={{ "--fog-hi": forestSet(n, 3840), "--fog-lo": forestSet(n, 1920) } as React.CSSProperties}>
+    <div className="forest" data-forest={n} style={{ "--fog-hi": forestSet(n, 3840), "--fog-lo": forestSet(n, 1920), "--fog-edge": forestSet(n, "edge") } as React.CSSProperties}>
+      <span className="forest__edge" aria-hidden="true" />
       <span className="forest__img" aria-hidden="true" />
       {word && <span className="forest__word dune" aria-hidden="true">{word}</span>}
       <div className="wrap">{children}</div>

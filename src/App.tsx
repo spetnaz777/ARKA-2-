@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { RouterProvider, useRouter } from "./lib/router";
 import { canonical, metaFor } from "./lib/seo";
 import { Gate } from "./components/Gate";
-import { useGlass, useSmoothScroll, useTouchScrollFlag } from "./components/fx";
+import { useGlass, useTouchScrollFlag } from "./components/fx";
 import HomeV2 from "./home/HomeV2";
 import { AboutPage, CaseStudyPage, ContactPage, FaqIndex, JournalIndex, LegalPage, LocalPageHx, NotFoundHx, ProcessIndex, ProcessStep, STEP_PAGES, ServiceDetail, ServicesIndex, WorkIndex } from "./hx/pages";
 import { LOCAL_PAGES } from "./content/growth";
@@ -69,7 +69,6 @@ function Shell() {
   const { el, found } = resolve(path);
   useHeadSync(path, found);
   useGlass();
-  useSmoothScroll();
   useTouchScrollFlag();
   // every page carries its own header, main and footer (src/hx)
   return (
