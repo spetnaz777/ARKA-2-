@@ -4,7 +4,7 @@ import { Suspense, lazy, useEffect, useState } from "react";
    fixed backdrop behind every inner page. It mounts after the page has
    painted (idle), fades in at low opacity under the content, pauses when
    the tab is hidden, and is skipped for reduced motion or Save-Data. */
-const ShaderBackground = lazy(() => import("./ui/bw-liquid").then((m) => ({ default: m.ShaderBackground })));
+const ShaderBackground = lazy(() => import("./ui/bw-liquid-lite").then((m) => ({ default: m.ShaderBackgroundLite })));
 
 export function LiquidBackdrop() {
   const [on, setOn] = useState(false);

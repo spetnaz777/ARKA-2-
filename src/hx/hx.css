@@ -474,3 +474,43 @@ html[data-t="light"] .hx .hh::before { display: none; }
 /* smoother anchor jumps and no scroll chaining jank inside the menu */
 html:has(.hx) { scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
 .hx .hmenu { overscroll-behavior: contain; }
+
+/* ══ 60 fps floor (any screen, any power mode) ════════════════════════════
+   Everything that made the GPU redo work while scrolling is gone:
+   no live backdrop blur, no SVG refraction filter, no masks on large
+   layers. Fades are plain painted gradients over a flat page colour. */
+.hx .pl, .hx .glass-live, .hx .pl::before, .hx .hmenu::before,
+.hx .lq .lqg__glass, .hx .lq > div[style], html.lg-refract .hx .lq .lqg__glass, html.lg-refract .hx .lq > div[style] {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+.hx .glass-live { background: var(--g-base2); }
+.hx .hmenu::before { background: linear-gradient(180deg, var(--g-inner) 0, transparent 1.5px), var(--pl) !important; }
+/* forest: no masks; the fade is a painted gradient to the page colour */
+.hx .forest__img, html[data-t="light"] .hx .forest__img, .hx .forest__edge { -webkit-mask-image: none !important; mask-image: none !important; }
+.hx .forest__edge { display: none; }
+.hx .forest__img { inset: 0; }
+.hx .forest::before, .hx .forest::after, html[data-t="light"] .hx .forest::before, html[data-t="light"] .hx .forest::after {
+  -webkit-mask-image: none !important; mask-image: none !important; height: 240px;
+}
+.hx .forest::before, html[data-t="light"] .hx .forest::before {
+  background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 82%, transparent) 22%, color-mix(in srgb, var(--bg) 45%, transparent) 55%, transparent 100%) !important;
+}
+.hx .forest::after, html[data-t="light"] .hx .forest::after {
+  background: linear-gradient(0deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 82%, transparent) 22%, color-mix(in srgb, var(--bg) 45%, transparent) 55%, transparent 100%) !important;
+}
+/* flat page colour in the white theme so the painted fades match exactly */
+html[data-t="light"] .hx { background: var(--bg); }
+html[data-t="light"]:has(.hx) { background: #f4f5f7; }
+/* white-theme hero: fade with a painted gradient, not a mask */
+html[data-t="light"] .hx .hh, html[data-t="light"] .hx .ih { -webkit-mask-image: none !important; mask-image: none !important; }
+html[data-t="light"] .hx .hh::after, html[data-t="light"] .hx .ih::after {
+  z-index: 3; height: 320px;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0) 20%, color-mix(in srgb, #f4f5f7 55%, transparent) 62%, #f4f5f7 100%) !important;
+}
+/* the dot band: no mask either */
+.hx .sig--band { -webkit-mask-image: none; mask-image: none; }
+/* robot: render the 3D canvas at half size and scale it up (4x fewer pixels) */
+.hx .robot__canvas { width: 50% !important; height: 50% !important; transform: scale(2); transform-origin: 0 0; }
+/* heavy text glows: lighter */
+.hx .forest .shead h2, .hx .forest .mk__n, .hx .forest .mk__l, .hx .forest .shead__tags { text-shadow: 0 0 2px var(--bg), 0 1px 12px var(--bg); }
+html[data-t="light"] .hx .forest .shead h2, html[data-t="light"] .hx .forest .mk__n, html[data-t="light"] .hx .forest .mk__l, html[data-t="light"] .hx .forest .shead__tags { text-shadow: 0 0 2px #fff, 0 1px 12px rgba(255, 255, 255, 0.95); }
