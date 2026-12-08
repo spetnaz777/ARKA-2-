@@ -40,8 +40,6 @@ function mailtoFor(f: Fields) {
   const lines = [`Name: ${f.name}`, `Email: ${f.email}`];
   if (f.company) lines.push(`Company: ${f.company}`);
   if (f.services.length) lines.push(`Services: ${f.services.join(", ")}`);
-  if (f.budget) lines.push(`Budget: ${f.budget}`);
-  if (f.timeline) lines.push(`Timeline: ${f.timeline}`);
   const body = [...lines, "", f.details].join("\n");
   return `mailto:${SITE.email}?subject=${encodeURIComponent(`Enquiry from ${f.name || "the website"}`)}&body=${encodeURIComponent(body)}`;
 }
@@ -176,23 +174,6 @@ export function ContactForm() {
         <label htmlFor="cf-details">Project details *</label>
         <textarea id="cf-details" name="details" rows={6} value={f.details} onChange={(e) => set("details", e.target.value)} aria-invalid={!!errors.details} aria-describedby={desc("details")} required maxLength={5000} placeholder="What are you building, what’s slowing you down, and what would success look like?" />
         {err("details")}
-      </div>
-
-      <div className="cform__row">
-        <div className="field">
-          <label htmlFor="cf-budget">Budget (optional)</label>
-          <select id="cf-budget" name="budget" value={f.budget} onChange={(e) => set("budget", e.target.value)}>
-            <option value="">Select…</option>
-            {BUDGETS.map((b) => <option key={b}>{b}</option>)}
-          </select>
-        </div>
-        <div className="field">
-          <label htmlFor="cf-timeline">Timeline (optional)</label>
-          <select id="cf-timeline" name="timeline" value={f.timeline} onChange={(e) => set("timeline", e.target.value)}>
-            <option value="">Select…</option>
-            {TIMELINES.map((b) => <option key={b}>{b}</option>)}
-          </select>
-        </div>
       </div>
 
       {/* honeypot: hidden from people and assistive tech */}

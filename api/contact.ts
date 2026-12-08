@@ -102,8 +102,6 @@ export async function POST(request: Request): Promise<Response> {
     ["Email", d.email],
     ["Company", d.company || "—"],
     ["Services", d.services.join(", ")],
-    ["Budget", d.budget || "—"],
-    ["Timeline", d.timeline || "—"],
   ];
 
   // 1) The enquiry to ARKA. This one must land, or the visitor is told it was not sent.
