@@ -79,8 +79,8 @@
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
-  { "@type": "Question", "name": "What is n8n?", "acceptedAnswer": { "@type": "Answer", "text": "n8n is an open-source workflow automation platform. It lets you connect apps and APIs through a visual node editor, run JavaScript inside workflows and host everything on your own server." } },
-  { "@type": "Question", "name": "Is n8n free?", "acceptedAnswer": { "@type": "Answer", "text": "n8n is open-source and free to self-host. n8n Cloud (managed hosting) has a free tier with limits and paid plans beyond that. Self-hosting has no per-task cost but requires a server and maintenance." } },
+  { "@type": "Question", "name": "What is n8n?", "acceptedAnswer": { "@type": "Answer", "text": "n8n is a self-hostable, fair-code workflow automation platform. It lets you connect apps and APIs through a visual editor and run JavaScript in workflows. Data sent to connected services is handled by those services." } },
+  { "@type": "Question", "name": "Is n8n free?", "acceptedAnswer": { "@type": "Answer", "text": "You can self-host n8n Community Edition for eligible uses under its licence. Hosting and maintenance still cost money. n8n Cloud offers a free trial and paid plans." } },
   { "@type": "Question", "name": "When should I use n8n instead of Zapier?", "acceptedAnswer": { "@type": "Answer", "text": "n8n makes more sense when you need complex branching logic, want to run code inside workflows, need to self-host for data control or find Zapier's per-task pricing unsustainable at your volume." } },
   { "@type": "Question", "name": "Do I need a developer to use n8n?", "acceptedAnswer": { "@type": "Answer", "text": "For simple workflows connecting supported apps, no. For custom nodes, API integrations with authentication, self-hosting and production reliability, yes — a developer saves significant debugging time." } }
  ]
@@ -99,7 +99,7 @@
 <h1>n8n Workflow Automation: A Practical Guide</h1>
 <p class="b-meta">By ARKA &middot; Published <time datetime="2026-11-29">November 29, 2026</time></p>
 
-<p>n8n is an open-source workflow automation platform that lets you connect apps, APIs and databases through a visual node editor — and write JavaScript when the visual tools run out of road. Unlike Zapier or Make, it runs on your own server, keeps data inside your infrastructure and charges no per-task fees. This guide covers what it is, how it compares to alternatives, when to use it and how to get started.</p>
+<p>n8n is a self-hostable, fair-code workflow automation platform. Use its visual editor to connect apps, APIs and databases, and write JavaScript when the built-in nodes aren't enough. You can run n8n yourself or use n8n Cloud. This guide explains how it works, when it makes sense and what to consider before you start.</p>
 
 <h2>What n8n actually does</h2>
 <p>n8n automates multi-step processes by connecting triggers (a form submission, a scheduled time, a webhook from an app) to a chain of actions (read a CRM record, transform some data, send an email, update a spreadsheet). Each step is a node. You drag nodes onto a canvas, wire them together and define what data flows from one to the next.</p>
@@ -111,8 +111,8 @@
 <p><strong>n8n</strong> is the right choice when you need to self-host (data residency, privacy compliance, internal networks), need custom code inside a workflow, have high volume that makes per-task pricing unsustainable, or need to integrate with internal systems that aren't on anyone's integration list.</p>
 
 <h2>Hosting n8n: self-hosted vs n8n Cloud</h2>
-<p>Self-hosting runs n8n on a server you control — a VPS, a container on your existing infrastructure, or a dedicated cloud instance. It costs the price of the server (typically $5–$20/month for a small instance) and requires someone to maintain it: updates, SSL certificates, backups and monitoring. The benefit is complete data control and no per-task cost.</p>
-<p>n8n Cloud is managed hosting run by the n8n team. No server to maintain, faster to start and covered by n8n's uptime SLA. It has a free tier with limited workflow runs and paid plans from there. For businesses with strict data residency requirements, Cloud may not be appropriate.</p>
+<p>Self-hosting runs n8n on infrastructure you control, such as a virtual server or a container. Budget for hosting, updates, certificates, backups and monitoring. You choose where n8n runs, but data sent to external AI models, CRMs or other APIs still goes to those providers.</p>
+<p>n8n Cloud is managed hosting from the n8n team. It offers a free trial and paid plans based on workflow executions. If data residency matters, check the current hosting terms and every connected service before choosing a deployment.</p>
 
 <h2>Building your first workflow</h2>
 <p>A good first n8n workflow is something with a clear input, a small number of steps and a measurable output. Lead capture to CRM is a classic: form submitted (trigger) → extract fields (transform) → check if contact exists (IF node) → create or update contact (CRM node) → send confirmation email (Email node).</p>
@@ -123,7 +123,7 @@
 
 <h2>Key things to know before you start</h2>
 <ul>
-<li>n8n's open-source licence (Sustainable Use License) allows self-hosting for internal use; deploying it as a managed service for external customers requires a commercial licence.</li>
+<li>n8n's Community Edition is available under the <a href="https://github.com/n8n-io/n8n/blob/master/LICENSE.md">Sustainable Use License</a> for eligible uses, including internal business use. Check the current licence and commercial options before offering hosted access to customers.</li>
 <li>Webhooks in n8n require the instance to be reachable from the internet on a stable URL — not always straightforward on a home network or behind a corporate firewall.</li>
 <li>n8n's data handling should be reviewed if you're processing personal data under PIPEDA or GDPR — confirm your hosting region and document what the workflow touches.</li>
 <li>Community nodes (third-party nodes not built by n8n) are available but vary in quality. Test before relying on them in production.</li>

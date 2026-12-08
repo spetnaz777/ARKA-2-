@@ -927,9 +927,9 @@ export const LOCAL_PAGES: LocalPage[] = [
     photo: "con-circuit",
     photoAlt: "Electronic circuit board with blue-lit connection paths representing automated workflows",
     answer: [
-      "n8n is an open-source workflow automation platform that lets you connect almost any tool or API without hard-coding every integration from scratch. Unlike Zapier or Make, n8n can run on your own server, keeps your data inside your infrastructure and lets a developer extend it with custom JavaScript nodes when the built-in ones don't cover your process.",
+      "n8n is a self-hostable, fair-code workflow automation platform. Its visual editor connects apps and APIs, and you can add JavaScript when the built-in nodes don't cover your process.",
       "ARKA uses n8n to build automation for Toronto and GTA businesses that need more control than consumer platforms offer — connecting CRMs, inboxes, databases, internal APIs and AI models into multi-step workflows that run on a schedule or trigger in real time. We set up hosting, monitoring and error handling so a failed step notifies someone rather than silently disappearing.",
-      "Because n8n is self-hostable, it's often the right choice for businesses with privacy requirements around where data lives: healthcare-adjacent businesses, law firms and others where routing data through a US-based SaaS platform is a concern. All n8n deployments we manage run on infrastructure you control, with documentation of what each workflow does and touches.",
+      "Self-hosting lets you choose where n8n runs. Data you send to an external AI model, CRM or other API still goes to that provider. If data residency matters, scope the hosting and integrations together and document what data goes where.",
     ],
     build: [
       { t: "CRM and inbox automation", d: "New leads routed, logged and followed up without manual copy-paste between tools." },
@@ -938,13 +938,13 @@ export const LOCAL_PAGES: LocalPage[] = [
       { t: "Scheduled batch jobs", d: "Overnight or hourly runs that pull, transform and push data between systems on a timed trigger." },
     ],
     local: [
-      { t: "Data residency", d: "Self-hosted n8n keeps your data on infrastructure you control — important for businesses with privacy obligations under PIPEDA or sector-specific rules." },
+      { t: "Data residency", d: "Choose where n8n runs and check where connected tools process or store workflow data. Self-hosting alone does not establish compliance." },
       { t: "Eastern-time support", d: "ARKA is based in the GTA and works in Eastern Time, so maintenance, fixes and new workflow requests happen during your business day." },
       { t: "Handover and documentation", d: "Every workflow is documented so your team or a future developer can read and change it without needing us on retainer." },
     ],
     projects: [],
     faq: [
-      { q: "What is n8n and why would I use it over Zapier?", a: "n8n is an open-source automation platform you can host on your own server. The main reasons to choose it over Zapier are cost at scale (no per-task pricing), data control, and the ability to write custom code inside a workflow when no connector exists." },
+      { q: "What is n8n and why would I use it over Zapier?", a: "n8n is a fair-code automation platform you can host yourself or use through n8n Cloud. Consider it if you need control over hosting, custom code or complex branching. Compare current plans and hosting and maintenance costs for your expected volume." },
       { q: "Do we need a developer to use n8n?", a: "To build custom nodes, integrate with internal APIs or run a reliable self-hosted setup, yes. For simple connecting of supported apps, less so. ARKA handles the technical layer so your team just sees the result." },
       { q: "Can you build on our existing n8n instance?", a: "Yes. We work with existing self-hosted or n8n cloud instances, review what's already there and extend or refactor it." },
       { q: "What does n8n automation typically cost?", a: "Build cost depends on how many workflows you need and how complex each one is. ARKA scopes and quotes per project; there is no public price list." },
