@@ -3,6 +3,15 @@ import { RouterProvider, useRouter } from "./lib/router";
 import { Gate } from "./components/Gate";
 import { useGlass } from "./components/fx";
 
+// The route chunks' stylesheets, imported here so they keep the place they
+// had in the single CSS bundle when the routes were static imports: before
+// index.css and the other global sheets (main.tsx). Order decides the cascade
+// (and which "Anurati" @font-face wins).
+import "./home/tokens.css";
+import "./home/materials.css";
+import "./home/home.css";
+import "./hx/hx.css";
+
 /* Route chunks. The homepage and the inner pages are separate bundles, so a
    phone opening the homepage doesn't download (or parse) every inner page and
    its ~190 KB of landing-page copy, and an inner page doesn't carry the
