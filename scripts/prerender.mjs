@@ -8,12 +8,34 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const ssr = await import(pathToFileURL(path.join(root, "dist-ssr", "entry-server.js")).href);
-// Inline the single stylesheet: removes the render-blocking request (small file).
-let template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-template = template.replace(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/, (m, href) => {
-  const css = fs.readFileSync(path.join(dist, href), "utf8");
-  return css.length < 140000 ? `<style>${css}</style>` : m;
-});
+await ssr.prepare(); // route code is split into chunks: load them all before rendering
+const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+const cssLink = template.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/);
+if (!cssLink) throw new Error("stylesheet link missing from dist/index.html");
+
+// Route chunks (see src/App.tsx): the page's own chunk is modulepreloaded so it
+// downloads in parallel with the entry script instead of after it; the other
+// one is prefetched at idle priority (download only, nothing runs) so the first
+// click to another kind of page is quick.
+const manifestPath = path.join(dist, ".vite", "manifest.json");
+const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+fs.rmSync(path.join(dist, ".vite"), { recursive: true, force: true }); // not for the public site
+function chunkFiles(key, seen = new Set()) {
+  const m = manifest[key];
+  if (!m || seen.has(key) || m.isEntry) return [];
+  seen.add(key);
+  return [m.file, ...(m.imports ?? []).flatMap((k) => chunkFiles(k, seen))];
+}
+const ROUTE_CHUNKS = { home: chunkFiles("src/home/HomeV2.tsx"), pages: chunkFiles("src/hx/routes.tsx") };
+if (!ROUTE_CHUNKS.home.length || !ROUTE_CHUNKS.pages.length) throw new Error("route chunks missing from the Vite manifest");
+function chunkLinks(urlPath) {
+  const own = urlPath === "/" ? ROUTE_CHUNKS.home : ROUTE_CHUNKS.pages;
+  const other = (urlPath === "/" ? ROUTE_CHUNKS.pages : ROUTE_CHUNKS.home).filter((f) => !own.includes(f));
+  return [
+    ...own.map((f) => `<link rel="modulepreload" crossorigin href="/${f}" />`),
+    ...other.map((f) => `<link rel="prefetch" as="script" crossorigin href="/${f}" />`),
+  ];
+}
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const DEFAULT_OG = "https://www.arkalegion.com/og/home.jpg";
@@ -48,6 +70,7 @@ function head(meta, urlPath) {
         : `<link rel="preload" as="image" href="${l.href}" type="${l.type}"${l.media ? ` media="${l.media}"` : ""} fetchpriority="high" />`,
     ),
     ...(meta.jsonLd ?? []).map((o) => `<script type="application/ld+json">${json(o)}</script>`),
+    ...chunkLinks(urlPath),
   ];
   return tags.filter(Boolean).join("\n    ");
 }
@@ -58,14 +81,21 @@ function page(meta, urlPath, renderPath = urlPath) {
 }
 
 const today = new Date().toISOString().slice(0, 10);
-let count = 0;
+const out = []; // [file, html], written once the stylesheet is final
 for (const meta of ssr.ROUTES) {
-  const out = meta.path === "/" ? path.join(dist, "index.html") : path.join(dist, meta.path.slice(1), "index.html");
-  fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, page(meta, meta.path));
-  count++;
+  const file = meta.path === "/" ? path.join(dist, "index.html") : path.join(dist, meta.path.slice(1), "index.html");
+  out.push([file, page(meta, meta.path)]);
 }
-fs.writeFileSync(path.join(dist, "404.html"), page(ssr.NOT_FOUND, "/404"));
+out.push([path.join(dist, "404.html"), page(ssr.NOT_FOUND, "/404")]);
+const count = ssr.ROUTES.length;
+
+// Inline the single stylesheet when it is small: removes the render-blocking request.
+const css = fs.readFileSync(path.join(dist, cssLink[1]), "utf8");
+const cssTag = css.length < 140000 ? `<style>${css}</style>` : cssLink[0];
+for (const [file, html] of out) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html.replace(cssLink[0], cssTag));
+}
 
 // sitemap: prerendered routes + static blog articles (dist/blog/<slug>.html)
 const blogDir = path.join(dist, "blog");

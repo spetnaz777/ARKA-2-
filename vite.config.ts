@@ -37,5 +37,13 @@ function vercelLikePreview(): Plugin {
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), tailwindcss(), vercelLikePreview()],
   resolve: { alias: { "@": path.resolve(__dirname, "src") } },
-  build: { target: "es2020", cssCodeSplit: false, copyPublicDir: !isSsrBuild },
+  build: {
+    target: "es2020",
+    cssCodeSplit: false,
+    copyPublicDir: !isSsrBuild,
+    manifest: !isSsrBuild, // read by scripts/prerender.mjs for the route chunks
+    // the landing-page and article copy (~190 KB) is only used by inner pages:
+    // keep it in its own chunk so the homepage never downloads it
+    rollupOptions: isSsrBuild ? undefined : { output: { manualChunks: (id: string) => (/[\\/]src[\\/]content[\\/]growth\.ts$/.test(id) ? "growth" : undefined) } },
+  },
 }));

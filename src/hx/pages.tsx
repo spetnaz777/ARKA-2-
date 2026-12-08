@@ -5,7 +5,7 @@ import { LOCAL_PAGES, POSTS } from "../content/growth";
 import { FAQ as HOME_FAQ_SHORT } from "../home/content";
 import { ContactForm } from "../components/ContactForm";
 import { CASE_GUIDES, aboutFaq, caseFaq, contactFaq, stepFaq, workFaq } from "./faqsets";
-import { PrivacyContent, TermsContent } from "../pages/pages";
+import { PrivacyContent, TermsContent } from "./legal";
 import { Bullets, Chapter, Closing, FaqList, Forest, HxPage, InnerHero, Plates, Prose, Rows, Steps, Wrap } from "./blocks";
 
 const pad = (i: number) => String(i + 1).padStart(2, "0");
