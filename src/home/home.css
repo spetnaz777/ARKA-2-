@@ -511,3 +511,17 @@ html[data-t="light"] .hx .hcta__horizon { background: radial-gradient(closest-si
 .hx .robot__glow, .hx .robot__grid, .hx .robot__c, .hx .robot__scan, .hx .robot__tag, .hx .robot__spot { pointer-events: none; }
 .hx .robot__canvas canvas { touch-action: pan-y !important; cursor: crosshair; }
 .hx .robot__fill { position: absolute !important; inset: 0; }
+/* phones: a still of the unit stands in while the live scene is not loaded
+   (it loads only when the visitor stops on the bay, see RobotBay), then
+   dissolves into it. Same framing as the scene: fitted to the stage height,
+   centred. Desktop keeps the booting readout. */
+.hx .robot__poster { display: none; }
+@media (hover: none) and (max-width: 900px) {
+  .hx .robot__poster {
+    display: block; position: absolute; inset: 0; pointer-events: none;
+    background: image-set(url("/media/robot-unit.avif") type("image/avif"), url("/media/robot-unit.webp") type("image/webp")) center top / auto 100% no-repeat;
+    transition: opacity 0.5s var(--ease);
+  }
+  .hx .robot__stage.is-live .robot__poster { opacity: 0; }
+  .hx .robot__stage .robot__idle, .hx .robot__stage .loader { display: none; }
+}

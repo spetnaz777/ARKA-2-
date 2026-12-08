@@ -27,14 +27,49 @@ export function RobotBay({ marker }: { marker: React.ReactNode }) {
   const stage = useRef<HTMLDivElement>(null);
   const [on, setOn] = useState(false);
   const [still, setStill] = useState(false);
+  const [live, setLive] = useState(false);
 
   useEffect(() => {
     const el = stage.current;
     if (!el) return;
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string }; deviceMemory?: number };
+    if (nav.connection?.saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setStill(true);
       return;
+    }
+    // Phones: a still of the unit (.robot__poster) stands in from the start.
+    // The live scene is ~2.5 MB and several seconds of main-thread work on a
+    // mid-range phone, so it loads only once the visitor stops on the bay
+    // (half of it on screen, no scrolling for 1.2 s), never in the middle of a
+    // scroll, and not at all on slow connections or low-memory phones.
+    if (window.matchMedia("(hover: none) and (max-width: 900px)").matches) {
+      const slow = /(^|-)(2g|3g)$/.test(nav.connection?.effectiveType ?? "") || (nav.deviceMemory ?? 8) < 4;
+      if (slow) return;
+      let t = 0;
+      let seen = false;
+      const arm = () => {
+        window.clearTimeout(t);
+        if (seen) t = window.setTimeout(wake, 1200);
+      };
+      const io = new IntersectionObserver(
+        ([e]) => {
+          seen = !!e && e.isIntersecting && e.intersectionRatio >= 0.5;
+          arm();
+        },
+        { threshold: [0, 0.5] },
+      );
+      const stop = () => {
+        io.disconnect();
+        window.removeEventListener("scroll", arm);
+        window.clearTimeout(t);
+      };
+      const wake = () => {
+        stop();
+        setOn(true);
+      };
+      io.observe(el);
+      window.addEventListener("scroll", arm, { passive: true });
+      return stop;
     }
     // load the 3D scene while the page is idle (not mid-scroll), or as soon
     // as the bay comes near, whichever happens first
@@ -84,13 +119,14 @@ export function RobotBay({ marker }: { marker: React.ReactNode }) {
               <a className="robot__more" href="#services" onClick={scrollToHash}>{UNIT.more}</a>
             </div>
           </div>
-          <div ref={stage} className="robot__stage" role="img" aria-label="ARKA Unit-01, a 3D robot that turns to follow your pointer">
+          <div ref={stage} className={`robot__stage${live ? " is-live" : ""}`} role="img" aria-label="ARKA Unit-01, a 3D robot that turns to follow your pointer">
             <span className="robot__glow" aria-hidden="true" />
             <span className="robot__grid" aria-hidden="true" />
+            <span className="robot__poster" aria-hidden="true" />
             {on && (
               <StageGuard>
                 <Suspense fallback={<span className="loader" />}>
-                  <RobotStage />
+                  <RobotStage onReady={() => setLive(true)} />
                 </Suspense>
               </StageGuard>
             )}

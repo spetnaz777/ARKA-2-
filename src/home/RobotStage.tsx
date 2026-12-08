@@ -9,7 +9,7 @@ import { Spotlight } from "@/components/ui/spotlight";
 
 const Spline = lazy(() => import("@splinetool/react-spline"));
 
-export default function RobotStage() {
+export default function RobotStage({ onReady }: { onReady?: () => void }) {
   const wrap = useRef<HTMLDivElement>(null);
   const app = useRef<Application | null>(null);
   const onScreen = useRef(true);
@@ -58,6 +58,7 @@ export default function RobotStage() {
           onLoad={(a) => {
             app.current = a;
             if (!onScreen.current) a.stop();
+            onReady?.();
           }}
         />
       </Suspense>
