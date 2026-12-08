@@ -476,6 +476,9 @@ html[data-t="light"] .hx .hcta__horizon { background: radial-gradient(closest-si
 .hx .robot__tag { position: absolute; z-index: 3; bottom: 24px; pointer-events: none; }
 .hx .robot__tag--l { left: 44px; }
 .hx .robot__tag--r { right: 54px; }
+/* narrow phones: the two readouts would run into each other at the foot of
+   the bay, so the right one moves up to the top corner */
+@media (max-width: 480px) { .hx .robot__tag--r { top: 24px; bottom: auto; } }
 .hx .robot__idle { position: absolute; inset: 0; display: grid; place-items: center; }
 .hx .loader { position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.18); border-top-color: #fff; }
 @media (prefers-reduced-motion: no-preference) {
