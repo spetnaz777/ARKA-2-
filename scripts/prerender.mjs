@@ -16,9 +16,11 @@ const cssLink = template.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]
 if (!cssLink) throw new Error("stylesheet link missing from dist/index.html");
 
 // Route chunks (see src/App.tsx): the page's own chunk is modulepreloaded so it
-// downloads in parallel with the entry script instead of after it; the other
-// one is prefetched at idle priority (download only, nothing runs) so the first
-// click to another kind of page is quick.
+// downloads in parallel with the entry script instead of after it. The other
+// set is listed in <meta name="arka-prefetch">; src/main.tsx prefetches it
+// (download only, nothing runs) once the page has loaded and gone idle, so it
+// never competes with the first paint but the first click to another kind of
+// page is still quick.
 const manifestPath = path.join(dist, ".vite", "manifest.json");
 const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 fs.rmSync(path.join(dist, ".vite"), { recursive: true, force: true }); // not for the public site
@@ -35,7 +37,7 @@ function chunkLinks(urlPath) {
   const other = (urlPath === "/" ? ROUTE_CHUNKS.pages : ROUTE_CHUNKS.home).filter((f) => !own.includes(f));
   return [
     ...own.map((f) => `<link rel="modulepreload" crossorigin href="/${f}" />`),
-    ...other.map((f) => `<link rel="prefetch" as="script" crossorigin href="/${f}" />`),
+    other.length ? `<meta name="arka-prefetch" content="${other.map((f) => `/${f}`).join(" ")}" />` : "",
   ];
 }
 
@@ -92,27 +94,23 @@ out.push([path.join(dist, "404.html"), page(ssr.NOT_FOUND, "/404")]);
 const count = ssr.ROUTES.length;
 
 // Stylesheet: keep only the rules some page or script can match (see
-// purge-css.mjs), then inline it when it is small, which removes the
-// render-blocking request; otherwise publish it under a new content hash.
+// purge-css.mjs) and publish the result under its own content hash, so it is
+// cached for good (vercel.json: /assets are immutable). Kept as a file rather
+// than inlined: inlining would add ~25 KB compressed to every HTML response
+// and measured no faster on a throttled phone profile.
 const cssFile = path.join(dist, cssLink[1]);
 const fullCss = fs.readFileSync(cssFile, "utf8");
 const css = await purgeCss(fullCss, out.map(([, html]) => html), path.join(dist, "assets"));
-let cssTag;
-if (css.length < 140000) {
-  cssTag = `<style>${css}</style>`;
-  fs.rmSync(cssFile);
-} else {
-  const hash = crypto.createHash("sha256").update(css).digest("base64url").slice(0, 8);
-  const href = cssLink[1].replace(/-[\w-]+\.css$/, `-${hash}.css`);
-  fs.rmSync(cssFile);
-  fs.writeFileSync(path.join(dist, href), css);
-  cssTag = cssLink[0].replace(cssLink[1], href);
-}
+const hash = crypto.createHash("sha256").update(css).digest("hex").slice(0, 10);
+const href = cssLink[1].replace(/-[\w-]+\.css$/, `-${hash}.css`);
+fs.rmSync(cssFile);
+fs.writeFileSync(path.join(dist, href), css);
+const cssTag = cssLink[0].replace(cssLink[1], href);
 for (const [file, html] of out) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html.replace(cssLink[0], cssTag));
 }
-console.log(`stylesheet: ${(fullCss.length / 1024).toFixed(0)} KB -> ${(css.length / 1024).toFixed(0)} KB (${css.length < 140000 ? "inlined" : "linked"})`);
+console.log(`stylesheet: ${(fullCss.length / 1024).toFixed(0)} KB -> ${(css.length / 1024).toFixed(0)} KB (${href})`);
 
 // sitemap: prerendered routes + static blog articles (dist/blog/<slug>.html)
 const blogDir = path.join(dist, "blog");

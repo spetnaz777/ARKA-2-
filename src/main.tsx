@@ -24,3 +24,28 @@ const start = () => {
   else createRoot(root).render(app);
 };
 loadRoute(normalize(window.location.pathname)).then(start, start);
+
+// The other route set (homepage <-> inner pages) is listed by the prerender in
+// <meta name="arka-prefetch">. Download it, without running it, once the page
+// has loaded and the main thread is idle, so it never competes with the first
+// paint; skipped on data-saver and 2G connections.
+const prefetchOtherRoutes = () => {
+  const list = document.querySelector<HTMLMetaElement>('meta[name="arka-prefetch"]')?.content.split(" ").filter(Boolean) ?? [];
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  if (!list.length || conn?.saveData || /(^|-)2g$/.test(conn?.effectiveType ?? "")) return;
+  for (const href of list) {
+    const l = document.createElement("link");
+    l.rel = "prefetch";
+    l.as = "script";
+    l.crossOrigin = "";
+    l.href = href;
+    document.head.appendChild(l);
+  }
+};
+const whenIdle = () => {
+  const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+  if (w.requestIdleCallback) w.requestIdleCallback(prefetchOtherRoutes, { timeout: 4000 });
+  else window.setTimeout(prefetchOtherRoutes, 1500);
+};
+if (document.readyState === "complete") whenIdle();
+else window.addEventListener("load", whenIdle, { once: true });
