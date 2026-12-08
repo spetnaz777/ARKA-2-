@@ -3,7 +3,9 @@
 // Runs after `vite build` (client) and `vite build --ssr` (server entry).
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { purgeCss } from "./purge-css.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -89,13 +91,28 @@ for (const meta of ssr.ROUTES) {
 out.push([path.join(dist, "404.html"), page(ssr.NOT_FOUND, "/404")]);
 const count = ssr.ROUTES.length;
 
-// Inline the single stylesheet when it is small: removes the render-blocking request.
-const css = fs.readFileSync(path.join(dist, cssLink[1]), "utf8");
-const cssTag = css.length < 140000 ? `<style>${css}</style>` : cssLink[0];
+// Stylesheet: keep only the rules some page or script can match (see
+// purge-css.mjs), then inline it when it is small, which removes the
+// render-blocking request; otherwise publish it under a new content hash.
+const cssFile = path.join(dist, cssLink[1]);
+const fullCss = fs.readFileSync(cssFile, "utf8");
+const css = await purgeCss(fullCss, out.map(([, html]) => html), path.join(dist, "assets"));
+let cssTag;
+if (css.length < 140000) {
+  cssTag = `<style>${css}</style>`;
+  fs.rmSync(cssFile);
+} else {
+  const hash = crypto.createHash("sha256").update(css).digest("base64url").slice(0, 8);
+  const href = cssLink[1].replace(/-[\w-]+\.css$/, `-${hash}.css`);
+  fs.rmSync(cssFile);
+  fs.writeFileSync(path.join(dist, href), css);
+  cssTag = cssLink[0].replace(cssLink[1], href);
+}
 for (const [file, html] of out) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html.replace(cssLink[0], cssTag));
 }
+console.log(`stylesheet: ${(fullCss.length / 1024).toFixed(0)} KB -> ${(css.length / 1024).toFixed(0)} KB (${css.length < 140000 ? "inlined" : "linked"})`);
 
 // sitemap: prerendered routes + static blog articles (dist/blog/<slug>.html)
 const blogDir = path.join(dist, "blog");
