@@ -49,7 +49,7 @@ export function Gate() {
       setState("gone");
       document.documentElement.classList.add("gate-done");
       document.getElementById("main")?.focus({ preventScroll: true });
-    }, reduce ? 0 : 550);
+    }, reduce ? 0 : 280);
   };
 
   const start = () => {
@@ -57,13 +57,13 @@ export function Gate() {
     setLoading(true);
     let c = 0;
     const t = window.setInterval(() => {
-      c += 5;
+      c += 20;
       setProgress(c);
       if (c >= 100) {
         window.clearInterval(t);
-        window.setTimeout(finish, 320);
+        window.setTimeout(finish, 60);
       }
-    }, 70);
+    }, 45);
   };
 
   if (state === "gone") return null;

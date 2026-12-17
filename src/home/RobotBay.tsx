@@ -37,66 +37,41 @@ export function RobotBay({ marker }: { marker: React.ReactNode }) {
       setStill(true);
       return;
     }
-    // Phones: a still of the unit (.robot__poster) stands in from the start.
-    // The live scene is ~2.5 MB and several seconds of main-thread work on a
-    // mid-range phone, so it loads only once the visitor stops on the bay
-    // (half of it on screen, no scrolling for 1.2 s), never in the middle of a
-    // scroll, and not at all on slow connections or low-memory phones.
-    if (window.matchMedia("(hover: none) and (max-width: 900px)").matches) {
-      const slow = /(^|-)(2g|3g)$/.test(nav.connection?.effectiveType ?? "") || (nav.deviceMemory ?? 8) < 4;
-      if (slow) return;
-      let t = 0;
-      let seen = false;
-      const arm = () => {
-        window.clearTimeout(t);
-        if (seen) t = window.setTimeout(wake, 1200);
-      };
-      const io = new IntersectionObserver(
-        ([e]) => {
-          seen = !!e && e.isIntersecting && e.intersectionRatio >= 0.5;
-          arm();
-        },
-        { threshold: [0, 0.5] },
-      );
-      const stop = () => {
-        io.disconnect();
-        window.removeEventListener("scroll", arm);
-        window.clearTimeout(t);
-      };
-      const wake = () => {
-        stop();
-        setOn(true);
-      };
-      io.observe(el);
-      window.addEventListener("scroll", arm, { passive: true });
-      return stop;
-    }
-    // load the 3D scene while the page is idle (not mid-scroll), or as soon
-    // as the bay comes near, whichever happens first
-    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+    // A still of the unit (.robot__poster) stands in from the start. The live
+    // scene is ~2.5 MB plus a long main-thread compile (shaders, wasm), which
+    // froze the page when it loaded in the background. So on every device it
+    // loads only once the visitor stops on the bay (half of it on screen, no
+    // scrolling for a moment), never mid-scroll or while reading the hero,
+    // and not at all on slow connections or low-memory devices.
+    const slow = /(^|-)(2g|3g)$/.test(nav.connection?.effectiveType ?? "") || (nav.deviceMemory ?? 8) < 4;
+    if (slow) return;
     const desktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    let idle = 0;
-    if (desktop) {
-      const t = window.setTimeout(() => {
-        if (w.requestIdleCallback) idle = w.requestIdleCallback(() => setOn(true), { timeout: 4000 });
-        else setOn(true);
-      }, 2500);
-      idle = t;
-    }
-    const io = new IntersectionObserver(
-      (es) => {
-        if (es.some((e) => e.isIntersecting)) {
-          setOn(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: "900px 0px" },
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      window.clearTimeout(idle);
+    const pause = desktop ? 500 : 1200;
+    let t = 0;
+    let seen = false;
+    const arm = () => {
+      window.clearTimeout(t);
+      if (seen) t = window.setTimeout(wake, pause);
     };
+    const io = new IntersectionObserver(
+      ([e]) => {
+        seen = !!e && e.isIntersecting && e.intersectionRatio >= 0.5;
+        arm();
+      },
+      { threshold: [0, 0.5] },
+    );
+    const stop = () => {
+      io.disconnect();
+      window.removeEventListener("scroll", arm);
+      window.clearTimeout(t);
+    };
+    const wake = () => {
+      stop();
+      setOn(true);
+    };
+    io.observe(el);
+    window.addEventListener("scroll", arm, { passive: true });
+    return stop;
   }, []);
 
   return (

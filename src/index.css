@@ -720,7 +720,7 @@ main h1:focus { outline: none; }
 @font-face { font-family: "Exo"; src: url("/fonts/exo-latin.woff2") format("woff2"), url("/fonts/Exo-VariableFont_wght.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
 html.gate-done .arka-gate { display: none; }
 html.gate-open, html.gate-open body { overflow: hidden; }
-.arka-gate { color: #f0f0fa; font-family: "Exo", system-ui, sans-serif; opacity: 1; transform: none; transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+.arka-gate { color: #f0f0fa; font-family: "Exo", system-ui, sans-serif; opacity: 1; transform: none; transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
 .arka-gate.is-leaving { opacity: 0; transform: scale(1.02); pointer-events: none; }
 .gate-brand { font-family: "Anurati", "Exo", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.22em; color: #f0f0fa; }
 .gate-label, .gate-enter { font-family: "Michroma", sans-serif; text-transform: uppercase; letter-spacing: 0.12em; }
