@@ -593,6 +593,12 @@ html[data-t="light"] .hx .field__err { color: #b3261e !important; }
 
 /* the hero's ARKA rises as the entry gate opens, not unseen behind it */
 html.intro-pending .hx .rise { animation-play-state: paused; }
+/* the gate's moon glides onto the hero's (src/gate/gate.html): the hero's own
+   moon stays hidden until it lands, and its words rise in once the gate is gone */
+html.gate-handoff .hx .hh .moon { visibility: hidden; }
+html.gate-quiet .hx :is(.hh__copy, .ih__copy) { opacity: 0; }
+html.gate-reveal .hx :is(.hh__copy, .ih__copy) { animation: hx-gate-copy 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes hx-gate-copy { from { opacity: 0; transform: translate3d(0, 16px, 0); } to { opacity: 1; transform: none; } }
 
 /* ── Headlines: no lone word on the last line ──────────────────────────── */
 .hx :where(h1, h2, h3) { text-wrap: balance; }

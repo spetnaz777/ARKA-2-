@@ -1,118 +1,82 @@
-<dialog id="agate" class="agate" aria-label="Welcome to ARKA">
+<dialog id="agate" class="ag" aria-label="Welcome to ARKA" tabindex="-1">
 <style>
 /* ARKA entry gate (Dec 2026). Plain HTML, CSS and a few lines of script,
    written into every prerendered page by vite.config.ts (arkaGate), so it
-   shows the moment the HTML lands and Enter works before React or any font,
-   image or stylesheet has loaded. Motion is transform and opacity only. */
+   shows the moment the HTML lands and Enter works before React loads.
+   The scene is the moon rising out of the dark; the only control is one
+   lens of liquid glass sitting on the horizon. The glass bends what is
+   behind it with an SVG displacement filter, applied to its own copy of
+   the scene (not backdrop-filter), so it refracts in every browser. */
 html.gate-open,html.gate-open body{overflow:hidden}
 #agate:not([open]){display:none}
 html.gate-open #agate{display:block}
-#agate{position:fixed;inset:0;z-index:2147483000;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:#f5f5f7;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;--mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--e:cubic-bezier(.22,1,.36,1)}
+#agate{--H:100vh;--D:2600px;--hz:.6;--pw:260px;--ph:72px;--pk:.3;--e:cubic-bezier(.16,1,.3,1);position:fixed;inset:0;z-index:2147483000;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;outline:0;background:#000;color:#f5f5f7;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+@supports (height:100dvh){#agate{--H:100dvh}}
+@media (max-width:900px){#agate{--D:1500px;--pw:212px;--ph:60px}}
 #agate::backdrop{background:transparent}
 #agate *,#agate *::before,#agate *::after{box-sizing:border-box}
-.agate__bg{position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 38%,#0b0d14 0,#000 70%)}
-.agate__sky{position:absolute;inset:0;opacity:0;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 27% 8%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 44% 22%,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(1.3px 1.3px at 63% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 26%,rgba(255,255,255,.6) 50%,transparent 51%),radial-gradient(1.1px 1.1px at 90% 9%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 8% 46%,rgba(255,255,255,.5) 50%,transparent 51%),radial-gradient(1px 1px at 93% 52%,rgba(255,255,255,.5) 50%,transparent 51%),radial-gradient(1px 1px at 35% 60%,rgba(255,255,255,.35) 50%,transparent 51%),radial-gradient(1px 1px at 70% 64%,rgba(255,255,255,.35) 50%,transparent 51%)}
-.agate__tw{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(200,215,255,.8);opacity:.3}
-.agate__tw:nth-of-type(1){left:21%;top:31%}.agate__tw:nth-of-type(2){left:82%;top:18%}.agate__tw:nth-of-type(3){left:57%;top:41%}
-/* the moon's limb along the foot of the screen */
-.agate__hz{position:absolute;left:0;right:0;bottom:0;height:46vh;opacity:0;transform:translate3d(0,14%,0);background:radial-gradient(150% 100% at 50% 178%,#000 0 61.4%,rgba(226,234,255,.95) 61.75%,rgba(170,188,235,.42) 62.6%,rgba(130,150,210,.12) 66%,transparent 73%)}
-.agate__hz::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 100%,rgba(150,170,225,.2),transparent 70%)}
-/* instrument frame */
-.agate__c{position:absolute;width:18px;height:18px;border:0 solid rgba(255,255,255,.45);opacity:0}
-.agate__c--tl{left:20px;top:20px;border-left-width:1px;border-top-width:1px}.agate__c--tr{right:20px;top:20px;border-right-width:1px;border-top-width:1px}
-.agate__c--bl{left:20px;bottom:20px;border-left-width:1px;border-bottom-width:1px}.agate__c--br{right:20px;bottom:20px;border-right-width:1px;border-bottom-width:1px}
-.agate__m{position:absolute;font-family:var(--mono);font-size:10px;line-height:14px;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,245,247,.6);opacity:0;white-space:nowrap}
-.agate__m--tl{left:46px;top:22px}.agate__m--tr{right:46px;top:22px}.agate__m--bl{left:46px;bottom:22px}.agate__m--br{right:46px;bottom:22px;color:#f5f5f7;display:flex;align-items:center;gap:9px}
-.agate__dot{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(200,215,255,.7)}
-.agate__ok{display:none}html.is-loaded .agate__ok{display:inline}html.is-loaded .agate__ld{display:none}
-/* the centre */
-.agate__core{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:100%;padding:72px 22px 15vh;text-align:center}
-.agate__radar{position:relative;display:grid;place-items:center;width:92px;height:92px;border-radius:50%;opacity:0;transform:scale(.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 0 0 6px #0d0e11,0 0 0 7px rgba(255,255,255,.1),0 0 40px rgba(200,215,255,.14)}
-.agate__sweep{position:absolute;inset:1px;border-radius:50%;background:conic-gradient(from 0deg,rgba(200,215,255,.32),transparent 24%)}
-.agate__logo{position:relative;width:62px;height:62px;color:#fff;filter:drop-shadow(0 0 10px rgba(255,255,255,.25))}
-.agate__word{width:min(76vw,500px);height:auto;margin-top:10px;opacity:0;transform:translate3d(0,10px,0);overflow:visible;filter:drop-shadow(0 0 22px rgba(255,255,255,.12))}
-.agate__tag{margin:0;font-family:var(--mono);font-size:10.5px;line-height:16px;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:rgba(245,245,247,.62);opacity:0}
-.agate__line{margin:-6px 0 0;font-size:15px;line-height:22px;color:rgba(245,245,247,.82);opacity:0}
-/* the boot panel: a chamfered plate like the site's own */
-.agate__panel{--c:16px;position:relative;width:min(100%,360px);margin-top:10px;padding:1px;opacity:0;transform:translate3d(0,12px,0);clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c));background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,.18) 22%,rgba(255,255,255,.07) 50%,rgba(255,255,255,.18) 80%,rgba(255,255,255,.55))}
-.agate__in{position:relative;display:flex;flex-direction:column;gap:16px;padding:18px 20px 20px;clip-path:inherit;background:linear-gradient(180deg,rgba(255,255,255,.07) 0,transparent 1.5px),radial-gradient(130% 70% at 12% -12%,rgba(255,255,255,.08),transparent 62%),linear-gradient(180deg,rgba(20,21,26,.94),rgba(9,10,13,.97))}
-.agate__boot{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-family:var(--mono);font-size:10px;line-height:14px;letter-spacing:.14em;text-transform:uppercase;text-align:left}
-.agate__boot li{display:flex;align-items:center;gap:10px;opacity:0;transform:translate3d(-6px,0,0)}
-.agate__boot span{color:rgba(245,245,247,.78)}
-.agate__boot i{flex:1;height:1px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.32) 0 2px,transparent 2px 6px);transform:scaleX(0);transform-origin:0 50%}
-.agate__boot b{font-weight:400;color:#f5f5f7;opacity:0;display:flex;align-items:center;gap:7px}
-.agate__boot b::before{content:"";width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(200,215,255,.8)}
-.agate__enter{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:52px;padding:0 26px;border:0;border-radius:999px;cursor:pointer;font:inherit;font-size:15.5px;letter-spacing:-.01em;color:#0b0c10;background:linear-gradient(180deg,#fff,#e6e7ec);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.12),0 0 0 1px rgba(255,255,255,.4);-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .25s var(--e)}
-.agate__enter::after{content:"";position:absolute;inset:-6px;border-radius:999px;box-shadow:0 0 28px 4px rgba(200,215,255,.35);opacity:0;pointer-events:none}
-.agate__enter svg{transition:transform .3s var(--e)}
-.agate__enter:hover svg{transform:translateX(3px)}
-.agate__enter:active{transform:scale(.97);transition-duration:.08s}
-.agate__enter:focus-visible{outline:2px solid #fff;outline-offset:4px}
-.agate__hint{margin:-4px 0 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,245,247,.45)}
-@media (hover:none),(pointer:coarse){.agate__hint{display:none}}
-@media (max-width:640px){.agate__m--tr,.agate__m--bl{display:none}.agate__c{width:14px;height:14px}.agate__c--tl,.agate__c--bl{left:14px}.agate__c--tr,.agate__c--br{right:14px}.agate__c--tl,.agate__c--tr{top:14px}.agate__c--bl,.agate__c--br{bottom:14px}.agate__m--tl{left:36px;top:16px}.agate__m--br{right:36px;bottom:16px}.agate__core{gap:16px;padding:60px 18px 13vh}.agate__radar{width:78px;height:78px}.agate__logo{width:52px;height:52px}.agate__tag{font-size:9.5px;letter-spacing:.3em;padding-left:.3em}}
-@media (max-height:620px){.agate__boot{display:none}.agate__core{gap:12px;padding-top:44px}}
-/* intro: everything lands within ~1.3 s; the button is live from the start */
+/* the scene: drawn once full screen, and again inside the lens */
+.ag-scene{position:absolute;left:0;top:0;width:100vw;height:var(--H);overflow:hidden;pointer-events:none}
+.ag-sky{position:absolute;inset:0;background:#000}
+.ag-air{position:absolute;left:50%;top:calc(var(--H)*var(--hz) - 260px);width:1800px;height:520px;margin-left:-900px;background:radial-gradient(50% 50% at 50% 50%,rgba(150,170,225,.16),rgba(150,170,225,.05) 45%,transparent 70%)}
+.ag-moon{position:absolute;left:50%;top:calc(var(--H)*var(--hz));width:var(--D);height:var(--D);margin-left:calc(var(--D)/-2);border-radius:50%;overflow:hidden;background:#000;transform-origin:50% 0;box-shadow:0 -1px 0 rgba(214,226,255,.35),0 -14px 50px rgba(150,170,225,.16),0 -50px 140px -40px rgba(150,170,225,.16)}
+.ag-moon i{position:absolute;left:0;top:0;width:100%;height:calc(var(--D)*.2736);background:url("/media/lunar-limb-dark-2780.webp") center top/100% 100% no-repeat;background-image:image-set(url("/media/lunar-limb-dark-2780.avif") type("image/avif"),url("/media/lunar-limb-dark-2780.webp") type("image/webp"));filter:saturate(.25) contrast(1.06)}
+.ag-moon i::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#000 100%)}
+@media (max-width:900px){.ag-moon i{background-image:url("/media/lunar-limb-dark-1400.webp");background-image:image-set(url("/media/lunar-limb-dark-1400.avif") type("image/avif"),url("/media/lunar-limb-dark-1400.webp") type("image/webp"))}}
+/* identity */
+.ag-id{position:absolute;left:0;right:0;top:calc(var(--H)*var(--hz)*.56);transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 24px;text-align:center;pointer-events:none}
+.ag-word{display:block;width:min(62vw,420px);height:auto;overflow:visible}
+.ag-tag{margin:0;font-size:15px;line-height:22px;font-weight:400;letter-spacing:-.005em;color:rgba(245,245,247,.6)}
+/* the lens */
+.ag-lens{position:absolute;left:calc(50vw - var(--pw)/2);top:calc(var(--H)*var(--hz) - var(--ph)*var(--pk));width:var(--pw);height:var(--ph);margin:0;padding:0;border:0;border-radius:999px;background:transparent;color:#fff;font:inherit;cursor:pointer;isolation:isolate;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform-origin:50% calc(var(--ph)*var(--pk));transition:scale .6s cubic-bezier(.34,1.56,.64,1)}
+.ag-glass{position:absolute;inset:0;z-index:-2;border-radius:inherit;overflow:hidden}
+.ag-glass .ag-scene{left:calc(var(--pw)/2 - 50vw);top:calc(var(--ph)*var(--pk) - var(--H)*var(--hz))}
+#agate.is-lens .ag-glass{filter:url(#ag-lens)}
+.ag-body{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 38%),linear-gradient(180deg,rgba(6,7,10,.22),rgba(6,7,10,.34));box-shadow:inset 0 10px 18px -12px rgba(255,255,255,.22),inset 0 -10px 16px -12px rgba(255,255,255,.12),0 18px 40px -12px rgba(0,0,0,.75),0 3px 10px rgba(0,0,0,.35);transition:box-shadow .3s ease}
+.ag-rim{position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1px;pointer-events:none;background:radial-gradient(26% 80% at var(--lx,16%) var(--ly,0%),rgba(255,255,255,.95),rgba(255,255,255,0) 72%),radial-gradient(26% 80% at calc(100% - var(--lx,16%)) calc(100% - var(--ly,0%)),rgba(255,255,255,.42),rgba(255,255,255,0) 72%),rgba(255,255,255,.06);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.ag-shine{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(45% 110% at var(--lx,26%) var(--ly,-10%),rgba(255,255,255,.16),transparent 70%);opacity:0;transition:opacity .35s ease}
+.ag-label{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;height:100%;font-size:16px;line-height:1;font-weight:500;letter-spacing:-.01em;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.ag-label svg{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+@media (hover:hover) and (pointer:fine){.ag-lens:hover{scale:1.045}.ag-lens:hover .ag-shine{opacity:1}.ag-lens:hover .ag-label svg{transform:translateX(3px)}}
+.ag-lens:active{scale:.965;transition-duration:.12s}
+.ag-lens:focus{outline:0}
+.ag-lens:focus-visible .ag-body{box-shadow:inset 0 1px .5px rgba(255,255,255,.5),inset 0 0 0 .5px rgba(255,255,255,.16),0 0 0 2px rgba(255,255,255,.7),0 0 28px 4px rgba(190,205,255,.35)}
+.ag-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ag-defs{position:absolute;width:0;height:0;overflow:hidden}
+/* arrival: the moon rises out of the dark, the name resolves, the lens forms on the horizon */
 @media (prefers-reduced-motion:no-preference){
-#agate .agate__sky{animation:ag-in 1.2s var(--e) both}
-#agate .agate__tw{animation:ag-tw 3.6s ease-in-out 1s infinite}
-#agate .agate__tw:nth-of-type(2){animation-delay:2.2s}#agate .agate__tw:nth-of-type(3){animation-delay:3.1s}
-#agate .agate__hz{animation:ag-rise 1.6s var(--e) .1s both}
-#agate .agate__c,#agate .agate__m{animation:ag-in .8s var(--e) .5s both}
-#agate .agate__radar{animation:ag-pop .9s var(--e) .15s both}
-#agate .agate__sweep{animation:ag-spin 2.8s linear infinite}
-#agate .agate__word{animation:ag-up 1s var(--e) .3s both}
-#agate .agate__tag{animation:ag-in .8s var(--e) .55s both}
-#agate .agate__line{animation:ag-in .8s var(--e) .65s both}
-#agate .agate__panel{animation:ag-up .8s var(--e) .55s both}
-#agate .agate__hint{animation:ag-in .8s var(--e) 1.3s both}
-#agate .agate__boot li{animation:ag-slide .5s var(--e) both}
-#agate .agate__boot i{animation:ag-fill .5s var(--e) both}
-#agate .agate__boot b{animation:ag-in .3s ease both}
-#agate .agate__boot li:nth-child(1),#agate .agate__boot li:nth-child(1) i{animation-delay:.7s}#agate .agate__boot li:nth-child(1) b{animation-delay:1s}
-#agate .agate__boot li:nth-child(2),#agate .agate__boot li:nth-child(2) i{animation-delay:.82s}#agate .agate__boot li:nth-child(2) b{animation-delay:1.12s}
-#agate .agate__boot li:nth-child(3),#agate .agate__boot li:nth-child(3) i{animation-delay:.94s}#agate .agate__boot li:nth-child(3) b{animation-delay:1.24s}
-#agate .agate__boot li:nth-child(4),#agate .agate__boot li:nth-child(4) i{animation-delay:1.06s}#agate .agate__boot li:nth-child(4) b{animation-delay:1.36s}
-#agate .agate__enter::after{animation:ag-glow 2.6s ease-in-out 1.6s infinite}
-#agate .agate__dot{animation:ag-tw 2.4s ease-in-out infinite}
+#agate .ag-moon{animation:ag-rise 1.9s var(--e) both}
+#agate .ag-air{animation:ag-in 2.2s ease .2s both}
+#agate .ag-word{animation:ag-smear 1.1s cubic-bezier(.83,0,.17,1) .3s both}
+#agate .ag-tag{animation:ag-up 1s var(--e) .75s both}
+#agate .ag-lens{animation:ag-form 1s cubic-bezier(.34,1.4,.64,1) 1s both}
 }
-@media (prefers-reduced-motion:reduce){#agate .agate__sky,#agate .agate__hz,#agate .agate__c,#agate .agate__m,#agate .agate__radar,#agate .agate__word,#agate .agate__tag,#agate .agate__line,#agate .agate__panel,#agate .agate__boot li,#agate .agate__boot b{opacity:1;transform:none}#agate .agate__boot i{transform:none}}
+@keyframes ag-rise{from{transform:translate3d(0,22vh,0)}to{transform:none}}
 @keyframes ag-in{from{opacity:0}to{opacity:1}}
-@keyframes ag-up{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
-@keyframes ag-pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
-@keyframes ag-rise{from{opacity:0;transform:translate3d(0,14%,0)}to{opacity:1;transform:none}}
-@keyframes ag-slide{from{opacity:0;transform:translate3d(-6px,0,0)}to{opacity:1;transform:none}}
-@keyframes ag-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes ag-spin{to{transform:rotate(360deg)}}
-@keyframes ag-tw{0%,100%{opacity:.3}50%{opacity:1}}
-@keyframes ag-glow{0%,100%{opacity:0}50%{opacity:1}}
-/* leaving: the plate and type lift away, then the dark opens onto the moon */
-html.gate-leaving #agate{pointer-events:none}
-html.gate-leaving #agate .agate__core{transition:opacity .3s var(--e),transform .45s var(--e);opacity:0;transform:translate3d(0,-14px,0) scale(.98)}
-html.gate-leaving #agate .agate__c,html.gate-leaving #agate .agate__m{transition:opacity .25s ease;opacity:0}
-html.gate-leaving #agate .agate__bg,html.gate-leaving #agate .agate__sky,html.gate-leaving #agate .agate__tw{transition:opacity .46s var(--e) .08s;opacity:0}
-html.gate-leaving #agate .agate__hz{transition:opacity .42s var(--e) .06s,transform .55s var(--e);opacity:0;transform:translate3d(0,22%,0)}
+@keyframes ag-up{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+@keyframes ag-smear{from{opacity:0;transform:translate3d(0,16px,0) scaleY(1.14);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
+@keyframes ag-form{from{opacity:0;transform:scale(.78)}to{opacity:1;transform:none}}
+/* leaving: the lens dissolves and the moon glides to where the page's own moon is */
+html.gate-leaving #agate{pointer-events:none;background:transparent}
+html.gate-leaving #agate .ag-lens{animation:ag-melt .34s cubic-bezier(.4,0,.2,1) forwards}
+html.gate-leaving #agate .ag-id{animation:ag-off .26s cubic-bezier(.4,0,1,1) forwards}
+html.gate-leaving #agate .ag-scene--out .ag-air{animation:ag-off .4s ease forwards}
+html.gate-leaving #agate .ag-scene--out .ag-sky{animation:ag-fade .42s ease .2s forwards}
+html.gate-leaving #agate .ag-scene--out .ag-moon{animation:ag-sink .6s cubic-bezier(.65,0,.35,1) forwards}
+html.gate-leaving #agate.is-handoff .ag-scene--out .ag-moon{animation:ag-hand .62s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes ag-melt{0%{transform:none;opacity:1}35%{transform:scale(1.06,.94);opacity:1}100%{transform:scale(.9);opacity:0;filter:blur(8px)}}
+@keyframes ag-off{to{opacity:0;transform:translate3d(0,-14px,0);filter:blur(8px)}}
+@keyframes ag-fade{to{opacity:0}}
+@keyframes ag-sink{to{transform:translate3d(0,14vh,0);opacity:0}}
+@keyframes ag-hand{0%{transform:none;opacity:1}74%{transform:translate3d(0,var(--my,0px),0) scale(var(--ms,1));opacity:1}100%{transform:translate3d(0,var(--my,0px),0) scale(var(--ms,1));opacity:0}}
+@media (prefers-reduced-motion:reduce){#agate .ag-lens{transition:none}}
 </style>
-<div class="agate__bg"></div>
-<div class="agate__sky" aria-hidden="true"><span class="agate__tw"></span><span class="agate__tw"></span><span class="agate__tw"></span></div>
-<div class="agate__hz" aria-hidden="true"></div>
-<div aria-hidden="true">
-<span class="agate__c agate__c--tl"></span><span class="agate__c agate__c--tr"></span><span class="agate__c agate__c--bl"></span><span class="agate__c agate__c--br"></span>
-<span class="agate__m agate__m--tl">ARKA // Sys-boot</span>
-<span class="agate__m agate__m--tr">43.65° N · 79.38° W</span>
-<span class="agate__m agate__m--bl">V1.0 // Toronto</span>
-<span class="agate__m agate__m--br"><span class="agate__dot"></span><span class="agate__ld">Calibrating</span><span class="agate__ok">Systems online</span></span>
+<svg class="ag-defs" aria-hidden="true" focusable="false"><filter id="ag-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="ag-field" x="0" y="0" width="260" height="72" preserveAspectRatio="none" result="f"/><feDisplacementMap in="SourceGraphic" in2="f" scale="38" xChannelSelector="R" yChannelSelector="G" result="dr"/><feDisplacementMap in="SourceGraphic" in2="f" scale="36" xChannelSelector="R" yChannelSelector="G" result="dg"/><feDisplacementMap in="SourceGraphic" in2="f" scale="34" xChannelSelector="R" yChannelSelector="G" result="db"/><feColorMatrix in="dr" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feColorMatrix in="dg" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feColorMatrix in="db" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen" result="rgb"/><feComposite in="rgb" in2="f" operator="in"/></filter></svg>
+<div class="ag-scene ag-scene--out" aria-hidden="true"><div class="ag-sky"></div><div class="ag-air"></div><div class="ag-moon"><i></i></div></div>
+<div class="ag-id">
+<svg class="ag-word" viewBox="10 20 507.8 80" role="img" aria-label="ARKA"><defs><linearGradient id="ag-ink" x1="0" y1="0" x2="0" y2="1"><stop offset=".25" stop-color="#fff"/><stop offset="1" stop-color="#aeb2bc"/></linearGradient></defs><path fill="url(#ag-ink)" d="M10 100H18.2L55 34.5L91.7 100H99.9L55 20ZM235.9 41.7C235.9 29.7 226.2 20 214.2 20H155.9V26.7H214.2C222.5 26.7 229.2 33.4 229.2 41.7C229.2 49.9 222.5 56.6 214.2 56.6H155.9V100H162.6V63.4H214.2C222.5 63.4 229.2 70.1 229.2 78.3V100H235.9V78.3C235.9 70.6 231.9 63.8 225.8 60C231.9 56.2 235.9 49.4 235.9 41.7ZM361.5 20 298.6 72.9V20H291.9V78.5V87.3V100H298.6V81.7L319.2 64.4L361.5 100H371.9L324.4 60L371.9 20ZM427.9 100H436.1L472.9 34.5L509.6 100H517.8L472.9 20Z"/></svg>
+<p class="ag-tag">AI consulting &amp; automation · Toronto</p>
 </div>
-<div class="agate__core">
-<div class="agate__radar" aria-hidden="true"><span class="agate__sweep"></span><svg class="agate__logo" viewBox="0 0 100 100" fill="none"><defs><clipPath id="agate-clip"><circle cx="50" cy="50" r="44"/></clipPath></defs><circle cx="50" cy="50" r="45.5" stroke="currentColor" stroke-width="3.2"/><g clip-path="url(#agate-clip)" fill="currentColor"><path stroke="currentColor" stroke-width=".32" stroke-opacity=".45" d="M41 4v72M42.5 4v72M44 4v72M45.5 4v72M47 4v72M48.5 4v72M50 4v72M51.5 4v72M53 4v72M54.5 4v72M56 4v72M57.5 4v72M59 4v72"/><path d="M43.2 73V42.5l2.6-3V72zM48.7 70V35L50 32.4 51.3 35V70zM54.2 72V39.5l2.6 3V73zM10 75.5h21c8 0 11-1.5 14-4.7 2.8-3 4-4.6 5-4.6s2.2 1.6 5 4.6c3 3.2 6 4.7 14 4.7h21a44 44 0 0 1-80 0z"/></g></svg></div>
-<svg class="agate__word" viewBox="10 20 507.8 80" role="img" aria-label="ARKA"><defs><linearGradient id="agate-ink" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#fff"/><stop offset="1" stop-color="#b9bcc4"/></linearGradient></defs><path fill="url(#agate-ink)" d="M10 100H18.2L55 34.5L91.7 100H99.9L55 20ZM235.9 41.7C235.9 29.7 226.2 20 214.2 20H155.9V26.7H214.2C222.5 26.7 229.2 33.4 229.2 41.7C229.2 49.9 222.5 56.6 214.2 56.6H155.9V100H162.6V63.4H214.2C222.5 63.4 229.2 70.1 229.2 78.3V100H235.9V78.3C235.9 70.6 231.9 63.8 225.8 60C231.9 56.2 235.9 49.4 235.9 41.7ZM361.5 20 298.6 72.9V20H291.9V78.5V87.3V100H298.6V81.7L319.2 64.4L361.5 100H371.9L324.4 60L371.9 20ZM427.9 100H436.1L472.9 34.5L509.6 100H517.8L472.9 20Z"/></svg>
-<p class="agate__tag">AI Consulting &amp; Automation · Toronto</p>
-<p class="agate__line">The sky is our limit.</p>
-<div class="agate__panel"><div class="agate__in">
-<ul class="agate__boot" aria-hidden="true"><li><span>AI receptionists</span><i></i><b>Ready</b></li><li><span>Automation</span><i></i><b>Ready</b></li><li><span>AI strategy</span><i></i><b>Ready</b></li><li><span>Websites &amp; growth</span><i></i><b>Ready</b></li></ul>
-<button type="button" class="agate__enter" data-enter autofocus>Enter ARKA<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5"/></svg></button>
-</div></div>
-<p class="agate__hint" aria-hidden="true">Press Enter ↵</p>
-</div>
+<button type="button" class="ag-lens"><span class="ag-glass" aria-hidden="true"><span class="ag-scene ag-scene--in"><span class="ag-sky"></span><span class="ag-air"></span><span class="ag-moon"><i></i></span></span></span><span class="ag-body" aria-hidden="true"></span><span class="ag-shine" aria-hidden="true"></span><span class="ag-rim" aria-hidden="true"></span><span class="ag-label">Enter<span class="ag-sr"> ARKA</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
 </dialog>
-<script>(function(d){var g=document.getElementById("agate");if(!g)return;if(!d.classList.contains("gate-open")){g.remove();return}try{g.showModal()}catch(e){g.setAttribute("open","")}var left=false;function enter(){if(left)return;left=true;try{sessionStorage.setItem("arka_portal_entered","true")}catch(e){}d.classList.add("gate-leaving");d.classList.remove("intro-pending");var bye=function(){try{g.close()}catch(e){}g.remove();d.classList.remove("gate-open","gate-leaving");d.classList.add("gate-done")};matchMedia("(prefers-reduced-motion: reduce)").matches?bye():setTimeout(bye,560)}g.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-enter]"))enter()});g.addEventListener("cancel",function(e){e.preventDefault();enter()});if(document.readyState==="complete")d.classList.add("is-loaded");else addEventListener("load",function(){d.classList.add("is-loaded")})})(document.documentElement)</script>
+<script>(function(d){var g=document.getElementById("agate");if(!g)return;if(!d.classList.contains("gate-open")){g.remove();return}try{g.showModal()}catch(e){g.setAttribute("open","")}try{g.focus({preventScroll:true})}catch(e){}var lens=g.querySelector(".ag-lens"),fe=document.getElementById("ag-field"),fw=0,fh=0,left=false;function field(){var w=lens.offsetWidth,h=lens.offsetHeight;if(!w||!h||(w===fw&&h===fh))return;fw=w;fh=h;var k=Math.min(2,window.devicePixelRatio||1),W=Math.round(w*k),V=Math.round(h*k),c=document.createElement("canvas");c.width=W;c.height=V;var x=c.getContext("2d");if(!x)return;var im=x.createImageData(W,V),p=im.data,r=h/2,bz=Math.min(r,20),hw=w/2,i,j,px,py,ax,L,s,nx,ny,o,dp,ed;for(j=0;j<V;j++){py=(j+.5)/k-r;for(i=0;i<W;i++){px=(i+.5)/k-hw;ax=Math.abs(px)-(hw-r);if(ax>0){L=Math.sqrt(ax*ax+py*py)||1;s=L-r;nx=(px<0?-ax:ax)/L;ny=py/L}else{s=Math.abs(py)-r;nx=0;ny=py<0?-1:1}dp=Math.min(1,Math.max(0,-s/bz));ed=1-Math.sqrt((2-dp)*dp);o=(j*W+i)*4;p[o]=Math.round(255*(.5-nx*ed*.5));p[o+1]=Math.round(255*(.5-ny*ed*.5));p[o+2]=128;p[o+3]=Math.round(255*Math.min(1,Math.max(0,.5-s)))}}x.putImageData(im,0,0);var u=c.toDataURL("image/png");fe.setAttribute("width",w);fe.setAttribute("height",h);fe.setAttribute("href",u);fe.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href",u);g.classList.add("is-lens")}function enter(){if(left)return;left=true;try{sessionStorage.setItem("arka_portal_entered","true")}catch(e){}var rm=matchMedia("(prefers-reduced-motion: reduce)").matches,m=g.querySelector(".ag-scene--out .ag-moon"),t=document.querySelector(".hh .moon");if(m&&t&&!rm){var b=t.getBoundingClientRect();if(b.width>0&&b.top>-b.height&&b.top<innerHeight){g.style.setProperty("--my",(b.top-m.offsetTop)+"px");g.style.setProperty("--ms",(b.width/m.offsetWidth).toFixed(4));g.classList.add("is-handoff");d.classList.add("gate-handoff","gate-quiet");setTimeout(function(){d.classList.remove("gate-handoff")},450)}}d.classList.add("gate-leaving");d.classList.remove("intro-pending");var bye=function(){try{g.close()}catch(e){}g.remove();d.classList.remove("gate-open","gate-leaving","gate-handoff");if(d.classList.contains("gate-quiet")){d.classList.remove("gate-quiet");d.classList.add("gate-reveal");setTimeout(function(){d.classList.remove("gate-reveal")},1400)}d.classList.add("gate-done")};rm?bye():setTimeout(bye,680)}g.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".ag-lens"))enter()});g.addEventListener("keydown",function(e){if(e.target===g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();enter()}});g.addEventListener("cancel",function(e){e.preventDefault();enter()});if(matchMedia("(hover: hover) and (pointer: fine)").matches){var raf=0,mx=0,my=0;g.addEventListener("pointermove",function(e){mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(function(){raf=0;var b=lens.getBoundingClientRect();lens.style.setProperty("--lx",Math.max(-30,Math.min(130,(mx-b.left)/b.width*100)).toFixed(1)+"%");lens.style.setProperty("--ly",Math.max(-80,Math.min(180,(my-b.top)/b.height*100)).toFixed(1)+"%")})})}requestAnimationFrame(function(){setTimeout(field,0)});addEventListener("resize",function(){if(!left)field()})})(document.documentElement)</script>
