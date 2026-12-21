@@ -34,8 +34,32 @@ function vercelLikePreview(): Plugin {
   };
 }
 
+/* The entry gate (src/gate/gate.html) is plain HTML, CSS and a few lines of
+   script, written straight after <body> on every page. The site stylesheet
+   link moves to just below it: a stylesheet in the body only holds back what
+   comes after it, so the gate paints from its own inline styles as soon as the
+   HTML lands, while the page underneath waits for its styles as before.
+   (Its inline script must be allowed in vercel.json's CSP; the prerender
+   checks every inline script's hash, see scripts/prerender.mjs.) */
+function arkaGate(): Plugin {
+  const file = path.resolve(__dirname, "src/gate/gate.html");
+  return {
+    name: "arka-gate",
+    transformIndexHtml: {
+      order: "post",
+      handler(html) {
+        const gate = fs.readFileSync(file, "utf8").trim();
+        const css = html.match(/<link rel="stylesheet"[^>]*>/);
+        let out = html.replace("<body>", () => `<body>\n    ${gate}`);
+        if (css) out = out.replace(css[0], () => "").replace(gate, () => `${gate}\n    ${css[0]}`);
+        return out;
+      },
+    },
+  };
+}
+
 export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [react(), tailwindcss(), vercelLikePreview()],
+  plugins: [react(), tailwindcss(), vercelLikePreview(), arkaGate()],
   resolve: { alias: { "@": path.resolve(__dirname, "src") } },
   build: {
     target: "es2020",

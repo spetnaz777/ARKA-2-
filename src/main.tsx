@@ -8,6 +8,17 @@ import "./mobile.css";
 import "./redesign.css";
 import "./clarity.css";
 
+// The entry gate (src/gate/gate.html) opens itself from its own inline script,
+// which runs long before this module. If that script never ran (blocked by a
+// stale CSP hash, say), the gate would sit there with a dead button: take it
+// away so nobody is ever locked out of the site.
+const gate = document.getElementById("agate") as HTMLDialogElement | null;
+if (gate && !gate.open) {
+  gate.remove();
+  document.documentElement.classList.remove("gate-open", "intro-pending");
+  document.documentElement.classList.add("gate-done");
+}
+
 const root = document.getElementById("root")!;
 const app = (
   <StrictMode>

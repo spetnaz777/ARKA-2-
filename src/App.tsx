@@ -1,6 +1,5 @@
 import React, { useEffect, useReducer, useRef } from "react";
 import { RouterProvider, useRouter } from "./lib/router";
-import { Gate } from "./components/Gate";
 import { useGlass } from "./components/fx";
 
 // The route chunks' stylesheets, imported here so they keep the place they
@@ -95,10 +94,10 @@ function Shell() {
   }, [page, path]);
   useHeadSync(path, page?.found ?? true);
   useGlass();
-  // every page carries its own header, main and footer (src/hx)
+  // every page carries its own header, main and footer (src/hx); the entry
+  // gate is plain HTML outside React (src/gate/gate.html)
   return (
     <>
-      <Gate />
       <div className="site site--hx">
         <a href="#main" className="skip-link">Skip to content</a>
         {page?.el}

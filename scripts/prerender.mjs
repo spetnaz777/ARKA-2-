@@ -112,6 +112,24 @@ for (const [file, html] of out) {
 }
 console.log(`stylesheet: ${(fullCss.length / 1024).toFixed(0)} KB -> ${(css.length / 1024).toFixed(0)} KB (${href})`);
 
+// Every inline script (the theme/gate script in index.html and the entry gate,
+// src/gate/gate.html) must be allowed by the Content-Security-Policy in
+// vercel.json, which lists each one's sha256. A changed script that isn't
+// listed would be blocked on the live site (no gate, no theme), so stop here.
+const cspValues = JSON.parse(fs.readFileSync(path.join(root, "vercel.json"), "utf8"))
+  .headers.flatMap((h) => h.headers)
+  .filter((h) => h.key === "Content-Security-Policy")
+  .map((h) => h.value);
+const inlineScripts = new Set();
+for (const [, html] of out) {
+  for (const m of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)) inlineScripts.add(m[1]);
+}
+for (const s of inlineScripts) {
+  const h = `'sha256-${crypto.createHash("sha256").update(s, "utf8").digest("base64")}'`;
+  if (cspValues.some((v) => !v.includes(h))) throw new Error(`an inline script is not allowed by the CSP in vercel.json: add ${h} to every script-src`);
+}
+console.log(`CSP: ${inlineScripts.size} inline scripts, all allowed`);
+
 // sitemap: prerendered routes + static blog articles (dist/blog/<slug>.html)
 const blogDir = path.join(dist, "blog");
 const blog = fs.existsSync(blogDir) ? fs.readdirSync(blogDir).filter((f) => f.endsWith(".html") && f !== "index.html").sort() : [];

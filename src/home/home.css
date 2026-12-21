@@ -472,7 +472,9 @@ html[data-t="light"] .hx .hcta__horizon { background: radial-gradient(closest-si
 .hx .robot__c--tr { right: 18px; top: 18px; border-right-width: 1px; border-top-width: 1px; }
 .hx .robot__c--bl { left: 18px; bottom: 18px; border-left-width: 1px; border-bottom-width: 1px; }
 .hx .robot__c--br { right: 28px; bottom: 18px; border-right-width: 1px; border-bottom-width: 1px; }
-.hx .robot__scan { position: absolute; left: 18px; right: 28px; top: 0; height: 1px; z-index: 3; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent); opacity: 0; }
+/* the scan line is the top hairline of a box the height of the bay; the box
+   slides down (transform only, so it never re-lays out the page per frame) */
+.hx .robot__scan { position: absolute; left: 18px; right: 28px; top: 0; bottom: 0; z-index: 3; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent) top / 100% 1px no-repeat; opacity: 0; }
 .hx .robot__tag { position: absolute; z-index: 3; bottom: 24px; pointer-events: none; }
 .hx .robot__tag--l { left: 44px; }
 .hx .robot__tag--r { right: 54px; }
@@ -485,7 +487,12 @@ html[data-t="light"] .hx .hcta__horizon { background: radial-gradient(closest-si
   .hx .robot__scan { animation: robot-scan 5.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
   .hx .loader { animation: hx-spin 0.9s linear infinite; }
 }
-@keyframes robot-scan { 0% { top: 6%; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: 94%; opacity: 0; } }
+@keyframes robot-scan { 0% { transform: translate3d(0, 6%, 0); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translate3d(0, 94%, 0); opacity: 0; } }
+/* the still unit breathes a little, so the bay never reads as a frozen frame */
+@media (prefers-reduced-motion: no-preference) {
+  .hx .robot__stage:not(.is-live) .robot__poster { transform-origin: 50% 70%; animation: robot-breathe 5.5s ease-in-out infinite alternate; }
+}
+@keyframes robot-breathe { from { transform: scale(1); } to { transform: scale(1.025) translate3d(0, -4px, 0); } }
 
 /* ---- finale · ARKA in halftone dots ------------------------------------ */
 .hx .sig { position: relative; z-index: 1; margin-top: 8px; border-top: 1px solid var(--ln); }

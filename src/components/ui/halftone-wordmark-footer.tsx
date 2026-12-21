@@ -149,6 +149,27 @@ export function hwfFitSize(measured: number, width: number) {
 }
 // #endregion
 
+// A fixed 256px tile of print grain laid over every frame. It never changes, so it is made
+// once per page, not again on every re-layout (resize, theme switch, late font).
+let hwfGrainTile: HTMLCanvasElement | null = null
+function hwfGrain() {
+  if (hwfGrainTile) return hwfGrainTile
+  const t = document.createElement("canvas")
+  t.width = 256
+  t.height = 256
+  const g = t.getContext("2d")
+  if (g) {
+    const id = g.createImageData(256, 256)
+    for (let i = 0; i < id.data.length; i += 4) {
+      const v = Math.random() * 255
+      id.data[i] = id.data[i + 1] = id.data[i + 2] = v
+      id.data[i + 3] = Math.random() < 0.5 ? 0 : 255
+    }
+    g.putImageData(id, 0, 0)
+  }
+  return (hwfGrainTile = t)
+}
+
 const HWF_CSS = `
 .hwf-root {
   position: relative; width: 100%; overflow: hidden; isolation: isolate;
@@ -329,21 +350,9 @@ export default function HalftoneWordmarkFooter({
       }
       dots = new Float32Array(tmp)
       count = tmp.length / 7
+      inFace = !document.fonts || document.fonts.check(font, word)
 
-      // A fixed tile of print grain, drawn once and laid over every frame.
-      grainTile = document.createElement("canvas")
-      grainTile.width = 256
-      grainTile.height = 256
-      const g = grainTile.getContext("2d")
-      if (g) {
-        const id = g.createImageData(256, 256)
-        for (let i = 0; i < id.data.length; i += 4) {
-          const v = Math.random() * 255
-          id.data[i] = id.data[i + 1] = id.data[i + 2] = v
-          id.data[i + 3] = Math.random() < 0.5 ? 0 : 255
-        }
-        g.putImageData(id, 0, 0)
-      }
+      grainTile = hwfGrain()
       awake = true
     }
 
@@ -476,13 +485,30 @@ export default function HalftoneWordmarkFooter({
 
     // Nothing is measured or drawn until the band is about a screen away: setting the word and
     // sampling it into dots is real work, and it shouldn't compete with the page's first load.
+    // It also waits for the word's own face (sampling a fallback face first meant doing it all
+    // twice) and for a quiet moment on the main thread, so it never lands mid-hydration.
     let laid = false
+    let inFace = false
+    let alive = true
+    let asked = false
     const first = () => {
-      if (laid) return
-      laid = true
-      layout()
-      draw(performance.now())
-      wake()
+      if (laid || asked) return
+      asked = true
+      const o = opts.current
+      const face: Promise<unknown> = document.fonts?.load
+        ? Promise.race([document.fonts.load(o.fontWeight + " 100px " + o.fontFamily, o.wordmark).catch(() => undefined), new Promise((r) => setTimeout(r, 1500))])
+        : Promise.resolve()
+      face.then(() => {
+        const go = () => {
+          if (!alive || laid) return
+          laid = true
+          layout()
+          draw(performance.now())
+          wake()
+        }
+        if ("requestIdleCallback" in window) window.requestIdleCallback(go, { timeout: 700 })
+        else setTimeout(go, 60)
+      })
     }
     const near = new IntersectionObserver(
       (entries) => {
@@ -512,12 +538,10 @@ export default function HalftoneWordmarkFooter({
       if (visible) wake()
     })
     io.observe(root)
-    // A web font that lands after the word was set re-sets it in its real face.
-    let alive = true
+    // A web font that lands after the word was set (a slow connection) re-sets it in its real face.
     if (document.fonts && document.fonts.ready) {
-      const status = document.fonts.status
       document.fonts.ready.then(() => {
-        if (!alive || !laid || status === "loaded") return
+        if (!alive || !laid || inFace) return
         layout()
         wake()
       })

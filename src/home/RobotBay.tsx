@@ -32,47 +32,49 @@ export function RobotBay({ marker }: { marker: React.ReactNode }) {
   useEffect(() => {
     const el = stage.current;
     if (!el) return;
+    // A still of the unit (.robot__poster) stands in from the start. The live
+    // scene is ~2 MB, then a main-thread compile (shaders, wasm) that froze a
+    // mid-range phone for over 30 s and a desktop for ~1-2 s (measured Dec 2026).
+    // So phones, tablets, slow or low-memory devices and reduced motion keep
+    // the still for good, and a desktop wakes the unit only when the visitor
+    // points at it (a real mouse move over the bay, not the page scrolling
+    // under a resting pointer), never mid-scroll or in the background.
     const nav = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string }; deviceMemory?: number };
-    if (nav.connection?.saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches && window.innerWidth > 900;
+    const slow = !!nav.connection?.saveData || /(^|-)(2g|3g)$/.test(nav.connection?.effectiveType ?? "") || (nav.deviceMemory ?? 8) < 4 || (navigator.hardwareConcurrency || 8) < 4;
+    if (!mouse || slow || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setStill(true);
       return;
     }
-    // A still of the unit (.robot__poster) stands in from the start. The live
-    // scene is ~2.5 MB plus a long main-thread compile (shaders, wasm), which
-    // froze the page when it loaded in the background. So on every device it
-    // loads only once the visitor stops on the bay (half of it on screen, no
-    // scrolling for a moment), never mid-scroll or while reading the hero,
-    // and not at all on slow connections or low-memory devices.
-    const slow = /(^|-)(2g|3g)$/.test(nav.connection?.effectiveType ?? "") || (nav.deviceMemory ?? 8) < 4;
-    if (slow) return;
-    const desktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const pause = desktop ? 500 : 1200;
     let t = 0;
-    let seen = false;
-    const arm = () => {
-      window.clearTimeout(t);
-      if (seen) t = window.setTimeout(wake, pause);
+    let scrolled = 0;
+    const onScroll = () => {
+      scrolled = performance.now();
     };
-    const io = new IntersectionObserver(
-      ([e]) => {
-        seen = !!e && e.isIntersecting && e.intersectionRatio >= 0.5;
-        arm();
-      },
-      { threshold: [0, 0.5] },
-    );
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || (!e.movementX && !e.movementY) || performance.now() - scrolled < 300) return;
+      if (!t) t = window.setTimeout(wake, 220);
+    };
+    const onLeave = () => {
+      window.clearTimeout(t);
+      t = 0;
+    };
     const stop = () => {
-      io.disconnect();
-      window.removeEventListener("scroll", arm);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("scroll", onScroll);
       window.clearTimeout(t);
     };
     const wake = () => {
       stop();
       setOn(true);
     };
-    io.observe(el);
-    window.addEventListener("scroll", arm, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
     return stop;
   }, []);
+  const status = live ? "Tracking pointer" : on ? "Waking unit" : still ? "Standing by" : "Point to wake";
 
   return (
     <section className="hs" aria-labelledby="unit-h">
@@ -94,7 +96,7 @@ export function RobotBay({ marker }: { marker: React.ReactNode }) {
               <a className="robot__more" href="#services" onClick={scrollToHash}>{UNIT.more}</a>
             </div>
           </div>
-          <div ref={stage} className={`robot__stage${live ? " is-live" : ""}`} role="img" aria-label="ARKA Unit-01, a 3D robot that turns to follow your pointer">
+          <div ref={stage} className={`robot__stage${live ? " is-live" : ""}`} role="img" aria-label={live ? "ARKA Unit-01, a 3D robot that turns to follow your pointer" : "ARKA Unit-01, the AI unit"}>
             <span className="robot__glow" aria-hidden="true" />
             <span className="robot__grid" aria-hidden="true" />
             <span className="robot__poster" aria-hidden="true" />
@@ -111,7 +113,7 @@ export function RobotBay({ marker }: { marker: React.ReactNode }) {
               <span className="robot__c robot__c--bl" /><span className="robot__c robot__c--br" />
               <span className="robot__scan" />
               <span className="mono robot__tag robot__tag--l">UNIT-01 // ARKA</span>
-              <span className="mono robot__tag robot__tag--r">Tracking pointer</span>
+              <span className="mono robot__tag robot__tag--r">{status}</span>
             </span>
           </div>
         </Card>

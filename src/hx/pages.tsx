@@ -7,6 +7,8 @@ import { ContactForm } from "../components/ContactForm";
 import { CASE_GUIDES, aboutFaq, caseFaq, contactFaq, stepFaq, workFaq } from "./faqsets";
 import { PrivacyContent, TermsContent } from "./legal";
 import { Bullets, Chapter, Closing, FaqList, Forest, HxPage, InnerHero, Plates, Prose, Rows, Steps, Wrap } from "./blocks";
+import { CaseScreen, Showcase } from "../home/Showcase";
+import { SITE_SHOTS } from "../content/siteShots";
 
 const pad = (i: number) => String(i + 1).padStart(2, "0");
 const svcCode = ["AI-OPS", "WEB-DEV", "GROWTH", "CONSULT"];
@@ -108,14 +110,7 @@ export function WorkIndex() {
       <InnerHero eyebrow="Work // Proof" title={["Recent work,", "built and live."]} intro="Real ARKA client builds. Each one is a live site you can visit." crumbs={[["Home", "/"], ["Work", "/work"]]} />
       <Wrap>
         <Chapter n="01" label="Projects" title="Selected projects." tags={[`${PROJECTS.length} live builds`]}>
-          <div className="work">
-            <Rows items={PROJECTS.map((p) => ({ name: p.name, sub: p.summary, tag: p.category, href: `/work/${p.slug}` }))} />
-            <div className="pl sB work__moon hm" aria-hidden="true">
-              <span className="work__moonimg" />
-              <span className="work__moonshade" />
-              <span className="mono work__moonl">LRO // Lunar terminator</span>
-            </div>
-          </div>
+          <Showcase />
         </Chapter>
       </Wrap>
       <Forest id="work" word="PROOF">
@@ -145,7 +140,8 @@ export function CaseStudyPage({ slug }: { slug: string }) {
       <InnerHero eyebrow={`PRJ-${pad(i)} // ${p.category}`} title={[p.name, p.sector]} intro={p.summary} crumbs={[["Home", "/"], ["Work", "/work"], [p.name, `/work/${p.slug}`]]} cta={false} />
       <Wrap>
         <Chapter n="01" label="Overview" title="The project.">
-          {p.image && (
+          <CaseScreen p={p} />
+          {p.image && !SITE_SHOTS[p.slug] && (
             <div className="pl sD shot">
               <img src={p.image} alt={`${p.name} website, desktop view`} width={1600} height={1000} loading="lazy" decoding="async" />
             </div>

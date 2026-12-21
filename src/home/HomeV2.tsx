@@ -10,7 +10,8 @@ import { RobotBay } from "./RobotBay";
 import { Signature } from "./Signature";
 import { Forest, HeroLogo, HxFooter, useNear } from "../hx/blocks";
 import { GlassFilterDefs, LiquidLink } from "@/components/ui/liquid-glass-link";
-import { CLOSING, CONTACT_URL, FAQ, HERO, PROCESS, SECTORS, SERVICES, WORK } from "./content";
+import { CLOSING, CONTACT_URL, FAQ, HERO, PROCESS, SECTORS, SERVICES } from "./content";
+import { Showcase } from "./Showcase";
 import type { ServiceVisual } from "./content";
 import { Arrow, Barcode, BarsVisual, ChatVisual, Moon, PageFrame, RadarVisual, RecessedA, Slashes, StackVisual } from "./visuals";
 
@@ -175,29 +176,7 @@ function Work() {
           <h2 id="work-h">Recent work.</h2>
           <ShowreelButton className="filmlink" />
         </div>
-        <div className="work">
-          <div className="pl sO spec work__table" style={{ "--c": "16px" } as React.CSSProperties}>
-            <ol>
-              {WORK.map((w) => (
-                <li key={w.n}>
-                  <a className="work__row" href={w.href}>
-                    <span className="mono work__n">{w.n}</span>
-                    <span className="work__sl" aria-hidden="true">//</span>
-                    <span className="work__name">{w.name}</span>
-                    <span className="work__sum">{w.summary}</span>
-                    <span className="mono work__cat">{w.category}</span>
-                    <Arrow />
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div className="pl sB work__moon hm" aria-hidden="true">
-            <span className="work__moonimg" />
-            <span className="work__moonshade" />
-            <span className="mono work__moonl">LRO // Lunar terminator</span>
-          </div>
-        </div>
+        <Showcase more />
       </div>
     </section>
   );
