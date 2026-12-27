@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { SERVICES, SITE } from "../content/site";
 import { Link } from "../lib/router";
 
@@ -52,6 +52,14 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const summary = useRef<HTMLDivElement>(null);
   const started = useRef(Date.now());
+  const thanks = useRef<HTMLDivElement>(null);
+
+  // the form is much taller than the thank-you note, so bring the note into view
+  useEffect(() => {
+    if (status.kind !== "sent") return;
+    thanks.current?.focus({ preventScroll: true });
+    thanks.current?.scrollIntoView({ block: "center" });
+  }, [status.kind]);
 
   const set = <K extends keyof Fields>(k: K, v: Fields[K]) => {
     setF((p) => ({ ...p, [k]: v }));
@@ -93,7 +101,7 @@ export function ContactForm() {
 
   if (status.kind === "sent") {
     return (
-      <div className="form-success" role="status" tabIndex={-1}>
+      <div ref={thanks} className="form-success" role="status" tabIndex={-1}>
         <p className="form-success__label">Received</p>
         <h3 className="form-success__h">Thank you, your message has been delivered.</h3>
         {status.ticket && <p>Your reference is <strong>{status.ticket}</strong>. A confirmation is on its way to your inbox.</p>}

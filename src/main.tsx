@@ -2,11 +2,6 @@ import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App, { loadRoute } from "./App";
 import { normalize } from "./lib/router";
-import "./index.css";
-import "./polish.css";
-import "./mobile.css";
-import "./redesign.css";
-import "./clarity.css";
 
 // The entry gate (src/gate/gate.html) opens itself from its own inline script,
 // which runs long before this module. If that script never ran (blocked by a

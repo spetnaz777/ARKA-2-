@@ -1,15 +1,9 @@
 import React, { useEffect, useReducer, useRef } from "react";
 import { RouterProvider, useRouter } from "./lib/router";
-import { useGlass } from "./components/fx";
 
-// The route chunks' stylesheets, imported here so they keep the place they
-// had in the single CSS bundle when the routes were static imports: before
-// index.css and the other global sheets (main.tsx). Order decides the cascade
-// (and which "Anurati" @font-face wins).
-import "./home/tokens.css";
-import "./home/materials.css";
-import "./home/home.css";
-import "./hx/hx.css";
+// One sheet for the whole site: foundation, then the design (order matters).
+import "./night/base.css";
+import "./night/night.css";
 
 /* Route chunks. The homepage and the inner pages are separate bundles, so a
    phone opening the homepage doesn't download (or parse) every inner page and
@@ -17,7 +11,7 @@ import "./hx/hx.css";
    homepage. The chunk for the current URL is loaded before hydration
    (main.tsx; the prerendered HTML modulepreloads it, so there is no waterfall)
    and before any client-side navigation, so rendering stays synchronous. */
-type HomeMod = typeof import("./home/HomeV2");
+type HomeMod = typeof import("./night/Home");
 type PagesMod = typeof import("./hx/routes");
 const chunks: { home?: HomeMod; pages?: PagesMod } = {};
 const inflight: { home?: Promise<void>; pages?: Promise<void> } = {};
@@ -25,7 +19,7 @@ const inflight: { home?: Promise<void>; pages?: Promise<void> } = {};
 export function loadRoute(path: string): Promise<void> {
   if (path === "/") {
     if (chunks.home) return Promise.resolve();
-    return (inflight.home ??= import("./home/HomeV2").then((m) => {
+    return (inflight.home ??= import("./night/Home").then((m) => {
       chunks.home = m;
     }));
   }
@@ -93,7 +87,6 @@ function Shell() {
     if (!page) loadRoute(path).then(rerender, rerender);
   }, [page, path]);
   useHeadSync(path, page?.found ?? true);
-  useGlass();
   // every page carries its own header, main and footer (src/hx); the entry
   // gate is plain HTML outside React (src/gate/gate.html)
   return (

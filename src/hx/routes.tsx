@@ -1,7 +1,7 @@
 /* Every route except the homepage. This module (with the page copy in
    src/content) is its own chunk, so the homepage never downloads it. */
 import React from "react";
-import { AboutPage, CaseStudyPage, ContactPage, FaqIndex, JournalIndex, LegalPage, LocalPageHx, NotFoundHx, ProcessIndex, ProcessStep, STEP_PAGES, ServiceDetail, ServicesIndex, WorkIndex } from "./pages";
+import { AboutPage, CaseStudyPage, ContactPage, FaqIndex, JournalIndex, LegalPage, LocalPageHx, NotFoundHx, ProcessIndex, ProcessStep, STEP_PAGES, ServiceDetail, ServicesIndex, WorkIndex } from "../night/pages";
 import { LOCAL_PAGES } from "../content/growth";
 import { PROJECTS, SERVICES } from "../content/site";
 import { addLocalForests } from "./forest";

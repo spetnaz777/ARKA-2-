@@ -30,7 +30,7 @@ function chunkFiles(key, seen = new Set()) {
   seen.add(key);
   return [m.file, ...(m.imports ?? []).flatMap((k) => chunkFiles(k, seen))];
 }
-const ROUTE_CHUNKS = { home: chunkFiles("src/home/HomeV2.tsx"), pages: chunkFiles("src/hx/routes.tsx") };
+const ROUTE_CHUNKS = { home: chunkFiles("src/night/Home.tsx"), pages: chunkFiles("src/hx/routes.tsx") };
 if (!ROUTE_CHUNKS.home.length || !ROUTE_CHUNKS.pages.length) throw new Error("route chunks missing from the Vite manifest");
 function chunkLinks(urlPath) {
   const own = urlPath === "/" ? ROUTE_CHUNKS.home : ROUTE_CHUNKS.pages;
@@ -81,7 +81,15 @@ function head(meta, urlPath) {
 
 function page(meta, urlPath, renderPath = urlPath) {
   const html = ssr.render(renderPath);
-  return template.replace("<!--head-->", head(meta, urlPath)).replace("<!--app-->", html);
+  // a page that opens on a forest photo preloads that photo (its size depends on the screen)
+  const photo = html.match(/class="n-photo" aria-hidden="true" style="--tall:url\(&quot;(.+?)-tall\.avif/)?.[1];
+  const load = (size, media) => `<link rel="preload" as="image" type="image/avif" href="${photo}-${size}.avif" media="${media}" fetchpriority="high" />`;
+  const pre = photo ? "\n    " + [
+    load("tall", "(max-aspect-ratio: 999/1000) and (max-width: 999px)"),
+    load("1440", "(min-aspect-ratio: 1/1) and (max-width: 999px), (min-width: 1000px) and (max-width: 1499px) and (max-resolution: 1.49dppx)"),
+    load("2560", "(min-width: 1500px), (min-width: 1000px) and (min-resolution: 1.5dppx)"),
+  ].join("\n    ") : "";
+  return template.replace("<!--head-->", head(meta, urlPath) + pre).replace("<!--app-->", html);
 }
 
 const today = new Date().toISOString().slice(0, 10);
