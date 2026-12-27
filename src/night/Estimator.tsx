@@ -2,6 +2,7 @@
    wires itself up beside it. The last step sends it to ARKA through
    /api/contact, the same mail route as the contact form. There are no prices
    here on purpose: the answer is a written scope and price by email. */
+import { enterNext } from "../lib/enterNext";
 import { useEffect, useRef, useState } from "react";
 import { SITE } from "../content/site";
 import { SECTORS } from "../home/content";
@@ -112,7 +113,7 @@ export function Estimator({ photo, mirror }: { photo: string; mirror?: boolean }
   const input = (k: "name" | "email" | "phone" | "company", label: string, extra: React.InputHTMLAttributes<HTMLInputElement>) => (
     <div className={`field${errs[k] ? " has-err" : ""}`}>
       <label htmlFor={`es-${k}`}>{label}</label>
-      <input id={`es-${k}`} value={me[k]} onChange={(e) => field(k, e.target.value)} aria-invalid={!!errs[k]} aria-describedby={errs[k] ? `es-${k}-err` : undefined} {...extra} />
+      <input id={`es-${k}`} value={me[k]} onChange={(e) => field(k, e.target.value)} aria-invalid={!!errs[k]} aria-describedby={errs[k] ? `es-${k}-err` : undefined} enterKeyHint="next" {...extra} />
       {errs[k] && <p className="field__err" id={`es-${k}-err`}>{errs[k]}</p>}
     </div>
   );
@@ -160,9 +161,9 @@ export function Estimator({ photo, mirror }: { photo: string; mirror?: boolean }
                 </>}
                 {step === 3 && <Choice name="When do you need it?" big items={TIMELINES.map((t) => ({ t }))} value={[when]} onPick={(t) => { setHint(""); setWhen(t); }} />}
                 {step === 4 && (
-                  <form className="cform" noValidate onSubmit={send} id="es-form">
+                  <form className="cform" noValidate onSubmit={send} onKeyDown={enterNext} id="es-form">
                     {state === "error" && <div className="form-alert" role="alert"><p><strong>Not sent.</strong> {msg}</p><div className="form-alert__actions"><a className="gx-flat" href={mail}>Email it instead</a><a className="gx-flat" href={SITE.phoneHref}>Call {SITE.phone}</a></div></div>}
-                    <div className="cform__row">{input("name", "Name *", { autoComplete: "name", maxLength: 120, required: true })}{input("email", "Email *", { type: "email", autoComplete: "email", maxLength: 200, required: true })}</div>
+                    <div className="cform__row">{input("name", "Name *", { autoComplete: "name", autoCapitalize: "words", maxLength: 120, required: true })}{input("email", "Email *", { type: "email", autoComplete: "email", maxLength: 200, required: true })}</div>
                     <div className="cform__row">{input("phone", "Phone", { type: "tel", autoComplete: "tel", maxLength: 40 })}{input("company", "Company", { autoComplete: "organization", maxLength: 160 })}</div>
                     <div className="field"><label htmlFor="es-notes">Anything else?</label><textarea id="es-notes" rows={3} maxLength={3000} value={me.notes} onChange={(e) => field("notes", e.target.value)} /></div>
                     <div className="hp" aria-hidden="true"><label htmlFor="es-website">Website</label><input id="es-website" tabIndex={-1} autoComplete="off" value={me.website} onChange={(e) => field("website", e.target.value)} /></div>

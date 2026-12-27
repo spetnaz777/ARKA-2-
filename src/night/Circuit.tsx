@@ -2,6 +2,7 @@
    workflows sit on one board and a signal walks through them; on phones they
    are a list on a single wire. Pick one to read its job. */
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { FLOWS } from "../content/builds";
 import { Glass } from "./glass";
 import { Head } from "./kit";
@@ -24,6 +25,14 @@ export function Circuit({ title = "An n8n system we built.", lede = "Seven workf
     io.observe(board.current!);
     return () => { io.disconnect(); window.clearInterval(t); };
   }, []);
+  // opening one closes another above it on phones: keep the tapped one under the finger
+  const pick = (i: number, el: HTMLElement) => {
+    held.current = true;
+    const y = el.getBoundingClientRect().top;
+    flushSync(() => setOn(i));
+    const d = el.getBoundingClientRect().top - y;
+    if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: "instant" });
+  };
   return (
     <section className="n-band n-dark c" data-sec="" id="n8n" aria-labelledby="n8n-h">
       <div className="n-bg" data-scene=""><span className="n-grid" /><Wire jog={[26, 70]} /></div>
@@ -39,7 +48,7 @@ export function Circuit({ title = "An n8n system we built.", lede = "Seven workf
           <ol>
             {FLOWS.map((f, i) => (
               <li key={f.t} className={i === on ? "is-on" : ""} style={{ ["--x" as string]: f.x / 12, ["--y" as string]: f.y / 3.8 }}>
-                <Glass as="button" type="button" className="c-node" aria-expanded={i === on} aria-controls={`flow-${i}`} onClick={() => { held.current = true; setOn(i); }}><i aria-hidden="true" /><b>{f.t}</b></Glass>
+                <Glass as="button" type="button" className="c-node" aria-expanded={i === on} aria-controls={`flow-${i}`} onClick={(e: React.MouseEvent<HTMLElement>) => pick(i, e.currentTarget)}><i aria-hidden="true" /><b>{f.t}</b></Glass>
                 <p id={`flow-${i}`}>{f.d}</p>
               </li>
             ))}

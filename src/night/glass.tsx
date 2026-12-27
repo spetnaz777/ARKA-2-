@@ -10,6 +10,12 @@ import React, { useEffect } from "react";
 const NS = "http://www.w3.org/2000/svg";
 let defs: SVGSVGElement | null = null;
 const made = new Map<string, string>();
+/* Safari (every browser on an iPhone) draws nothing for an feImage on page content, so
+   there the map travels inside the glass, GAP px under the part you see, and the filter
+   slides it up into place. */
+const GAP = 12;
+let apple: boolean | undefined;
+const webkit = () => (apple ??= /AppleWebKit\//.test(navigator.userAgent) && !/Chrom(e|ium)\//.test(navigator.userAgent));
 
 /** Red and green carry how far to look sideways: nothing in the middle, a lot at the rim. */
 function field(w: number, h: number, r: number, bz: number) {
@@ -38,7 +44,7 @@ function field(w: number, h: number, r: number, bz: number) {
 }
 
 function lens(w: number, h: number, r: number, bz: number, pull: number, frost: number) {
-  const key = `gx${w}x${h}r${r}f${frost}`;
+  const key = `gx${w}x${h}r${r}f${frost}`.replace(/\./g, "_");
   if (made.has(key)) return key;
   const url = field(w, h, r, bz);
   if (!url) return "";
@@ -55,9 +61,10 @@ function lens(w: number, h: number, r: number, bz: number, pull: number, frost: 
   f.id = key;
   for (const [a, v] of [["x", "0"], ["y", "0"], ["width", "100%"], ["height", "100%"], ["color-interpolation-filters", "sRGB"]]) f.setAttribute(a, v);
   // the three colours bend by slightly different amounts, as in real glass
-  f.innerHTML = `${frost ? `<feGaussianBlur in="SourceGraphic" stdDeviation="${frost}" edgeMode="duplicate" result="s"/>` : ""}<feImage href="${url}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="f"/>${shift("r", 1.07)}${shift("g", 1)}${shift("b", 0.93)}<feColorMatrix in="dr" values="${only(0)}" result="r"/><feColorMatrix in="dg" values="${only(1)}" result="g"/><feColorMatrix in="db" values="${only(2)}" result="b"/><feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/>`;
+  const map = webkit() ? `<feOffset in="SourceGraphic" dx="0" dy="${-(h + (pull === 64 ? GAP / 2 : GAP))}" result="f"/>` : `<feImage href="${url}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="f"/>`;
+  f.innerHTML = `${frost ? `<feGaussianBlur in="SourceGraphic" stdDeviation="${frost}" edgeMode="duplicate" result="s"/>` : ""}${map}${shift("r", 1.07)}${shift("g", 1)}${shift("b", 0.93)}<feColorMatrix in="dr" values="${only(0)}" result="r"/><feColorMatrix in="dg" values="${only(1)}" result="g"/><feColorMatrix in="db" values="${only(2)}" result="b"/><feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/>`;
   defs.appendChild(f);
-  made.set(key, key);
+  made.set(key, url);
   return key;
 }
 
@@ -80,6 +87,9 @@ function place(el: HTMLElement) {
   if (!w || !h) return;
   let x = 0, y = 0;
   for (let n: HTMLElement | null = host; n && n !== sec; n = n.offsetParent as HTMLElement | null) { x += n.offsetLeft + (n === host ? 0 : n.clientLeft); y += n.offsetTop + (n === host ? 0 : n.clientTop); }
+  // cards in a swipe row all bend the piece of forest you see them over
+  const row = host.closest<HTMLElement>("[data-deck]");
+  if (row && row.scrollWidth > row.clientWidth + 4) x = parseFloat(getComputedStyle(row).paddingLeft) || 0;
   let inner = el.querySelector<HTMLElement>(".gx__in");
   if (!inner) {
     const f = document.createElement("span");
@@ -94,11 +104,25 @@ function place(el: HTMLElement) {
     f.appendChild(inner);
     el.replaceChildren(f);
   }
-  inner.style.cssText = `left:${-x}px;top:${-y}px;width:${sec.offsetWidth}px;height:${sec.offsetHeight}px`;
   const r = Math.min(parseFloat(getComputedStyle(host).borderTopLeftRadius) || 0, h / 2, w / 2);
   const small = h < 90;
-  const id = small ? lens(w, h, r, Math.min(r, 22), 46, 0) : lens(w, h, r, 46, 128, 0.9);
-  (el.firstElementChild as HTMLElement).style.filter = id ? `url(#${id})` : "";
+  const f = el.firstElementChild as HTMLElement;
+  if (webkit()) {
+    // Safari paints only what is near the screen, map included, so each lens is a layer of its
+    // own; panels are drawn at half size and scaled up, which costs a phone a quarter of the memory
+    const k = small ? 1 : 0.5, W = Math.round(w * k), H = Math.round(h * k), g = GAP * k;
+    const id = small ? lens(W, H, r, Math.min(r, 22), 46, 0) : lens(W, H, r * k, 46 * k, 128 * k, 0.9 * k);
+    let m = f.querySelector<HTMLElement>(":scope > .gx__map");
+    if (!m) { m = document.createElement("span"); m.className = "gx__map"; f.appendChild(m); }
+    m.style.cssText = `top:${H + g}px;width:${W}px;height:${H}px;background-image:url(${made.get(id)})`;
+    f.style.cssText = `inset:0 auto auto 0;width:${W}px;height:${H * 2 + g}px;transform-origin:0 0;transform:scale(${w / W},${h / H});will-change:transform`;
+    inner.style.cssText = `left:0;top:0;width:${sec.offsetWidth}px;height:${sec.offsetHeight}px;transform-origin:0 0;transform:scale(${k}) translate(${-x}px,${-y}px);clip-path:inset(${y}px 0 ${Math.max(0, sec.offsetHeight - y - h)}px)`;
+    f.style.filter = id ? `url(#${id})` : "";
+  } else {
+    inner.style.cssText = `left:${-x}px;top:${-y}px;width:${sec.offsetWidth}px;height:${sec.offsetHeight}px`;
+    const id = small ? lens(w, h, r, Math.min(r, 22), 46, 0) : lens(w, h, r, 46, 128, 0.9);
+    f.style.filter = id ? `url(#${id})` : "";
+  }
   host.classList.add("is-lens");
 }
 
@@ -124,14 +148,21 @@ export function useLenses(key: string) {
     });
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
-      const l = e.target.querySelector<HTMLElement>(":scope > [data-lens]");
+      // the rest of a swipe row is ready before you get to it
+      e.target.closest("[data-deck]")?.querySelectorAll<HTMLElement>(".gx").forEach((g) => { if (g !== e.target && !g.dataset.near) { g.dataset.near = "1"; io.unobserve(g); ready(g); } });
+      if ((e.target as HTMLElement).dataset.near) return;
+      (e.target as HTMLElement).dataset.near = "1";
       io.unobserve(e.target);
+      ready(e.target as HTMLElement);
+    }), { rootMargin: "700px 0px" });
+    const ready = (g: HTMLElement) => {
+      const l = g.querySelector<HTMLElement>(":scope > [data-lens]");
       if (!l) return;
       live.add(l);
-      ro.observe(e.target);
-      const sec = e.target.closest("[data-sec]");
+      ro.observe(g);
+      const sec = g.closest("[data-sec]");
       if (sec) ro.observe(sec);
-    }), { rootMargin: "700px 0px" });
+    };
     const watch = (root: ParentNode) => root.querySelectorAll<HTMLElement>(".gx").forEach((g) => { if (!g.dataset.seen) { g.dataset.seen = "1"; io.observe(g); } });
     watch(document);
     // panels that appear later (estimator steps)

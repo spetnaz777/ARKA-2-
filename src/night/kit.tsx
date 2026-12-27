@@ -46,7 +46,21 @@ function useSeen(key: string) {
 /** With a mouse, light follows the pointer across the glass it is on. */
 function usePointerLight() {
   useEffect(() => {
-    if (!mouse() || calm()) return;
+    // a finger has no hover: the light lands where you press, and iPhone Safari only shows
+    // pressed states on pages that listen for touches
+    const press = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") return;
+      const g = (e.target as Element).closest?.<HTMLElement>("a.gx, button.gx, .lq, .gx-flat");
+      if (!g) return;
+      const r = g.getBoundingClientRect();
+      g.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      g.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    const touch = () => {};
+    document.addEventListener("touchstart", touch, { passive: true });
+    document.addEventListener("pointerdown", press, { passive: true });
+    const off = () => { document.removeEventListener("touchstart", touch); document.removeEventListener("pointerdown", press); };
+    if (!mouse() || calm()) return off;
     let raf = 0;
     let ev: PointerEvent | null = null;
     const move = (e: PointerEvent) => {
@@ -62,7 +76,7 @@ function usePointerLight() {
       });
     };
     document.addEventListener("pointermove", move, { passive: true });
-    return () => { document.removeEventListener("pointermove", move); cancelAnimationFrame(raf); };
+    return () => { off(); document.removeEventListener("pointermove", move); cancelAnimationFrame(raf); };
   }, []);
 }
 
@@ -199,14 +213,34 @@ export function Band({ title, lede, id, fog, mirror, split, cross, children, cla
 
 export type Item = { t: string; d?: string; href?: string; gets?: string[]; scene?: SceneName };
 
+/** Cards. On phones, three or more become a row you swipe, with a wire below that keeps your place. */
 export function Cards({ items, label }: { items: Item[]; label: string }) {
+  const row = useRef<HTMLUListElement>(null);
+  const dot = useRef<HTMLElement>(null);
+  const deck = items.length > 2;
+  useEffect(() => {
+    const el = row.current;
+    if (!deck || !el) return;
+    let raf = 0;
+    const draw = () => {
+      raf = 0;
+      const d = dot.current, room = el.scrollWidth - el.clientWidth;
+      if (d && room > 4) d.style.transform = `translate3d(${(Math.min(1, Math.max(0, el.scrollLeft / room)) * (d.parentElement!.offsetWidth - 9)).toFixed(1)}px,0,0)`;
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    el.addEventListener("scroll", on, { passive: true });
+    return () => { el.removeEventListener("scroll", on); cancelAnimationFrame(raf); };
+  }, [deck]);
   return (
-    <ul className="n-cards n-stag" aria-label={label}>
+    <>
+    <ul ref={row} className={`n-cards n-stag${deck ? " n-deck" : ""}`} data-deck={deck ? "" : undefined} aria-label={label}>
       {items.map((it, i) => {
         const inner = <>{it.scene ? <Drawing scene={it.scene} /> : <Tick />}<h3>{it.t}</h3>{it.d && <p>{it.d}</p>}{it.href && <span className="n-more">Read more<Go /></span>}</>;
         return <li key={it.t + i} style={{ ["--n" as string]: i % 2 }}>{it.href ? <Glass as="a" className="n-card" href={it.href}>{inner}</Glass> : <Glass className="n-card">{inner}</Glass>}</li>;
       })}
     </ul>
+    {deck && <div className="n-dl" aria-hidden="true">{items.map((it, i) => <i key={it.t + i} />)}<b ref={dot} /></div>}
+    </>
   );
 }
 
@@ -297,19 +331,54 @@ function Header() {
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow = document.documentElement.style.overflow = "hidden";
     const main = document.querySelector<HTMLElement>("main");
     if (main) main.inert = true;
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); btn.current?.focus(); } };
     document.addEventListener("keydown", key);
-    return () => { document.body.style.overflow = prev; if (main) main.inert = false; document.removeEventListener("keydown", key); };
+    return () => { document.body.style.overflow = prev; document.documentElement.style.overflow = ""; if (main) main.inert = false; document.removeEventListener("keydown", key); };
   }, [open]);
+
+  // on phones the header leaves while you read down and returns the moment you scroll up
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    if (!window.matchMedia("(max-width: 1023px)").matches) return;
+    let last = window.scrollY, turn = last, down = false;
+    const on = () => {
+      const y = Math.max(0, window.scrollY);
+      if (y === last) return;
+      if (y > last !== down) { down = y > last; turn = last; }
+      if (y < 160) setAway(false);
+      else if (down && y - turn > 48) setAway(true);
+      else if (!down && turn - y > 14) setAway(false);
+      last = y;
+    };
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, [path]);
+  // coming back with the back swipe should never land on an open menu
+  useEffect(() => {
+    const shut = () => setOpen(false);
+    shut();
+    window.addEventListener("pagehide", shut);
+    return () => window.removeEventListener("pagehide", shut);
+  }, [path]);
+  // the bottom bar steps aside while you are filling in the estimator it links to
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    setBusy(false);
+    const est = document.getElementById("estimate");
+    if (!est || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([e]) => setBusy(e.isIntersecting), { rootMargin: "-45% 0px -45% 0px" });
+    io.observe(est);
+    return () => io.disconnect();
+  }, [path]);
 
   const contact = path === "/contact";
   return (
     <>
       <span ref={sentinel} className="n-sentinel" aria-hidden="true" />
-      <header className="lq n-top" data-refract="" data-past={past || undefined} data-open={open || undefined}>
+      <header className="lq n-top" data-refract="" data-past={past || undefined} data-away={(away && !open) || undefined} data-open={open || undefined}>
         <a className="n-mark" href="/" aria-label="ARKA home">ARKA</a>
         <nav className="n-nav" aria-label="Primary">
           {LINKS.map(([l, h]) => <a key={h} href={h} aria-current={cur(h)}>{l}</a>)}
@@ -320,12 +389,12 @@ function Header() {
           <button ref={btn} type="button" className="n-burger" aria-expanded={open} aria-controls="n-menu" onClick={() => setOpen((o) => !o)}><i aria-hidden="true" />{open ? "Close" : "Menu"}</button>
         </div>
       </header>
-      <nav id="n-menu" ref={panel} className="n-menu n-dark" data-open={open || undefined} aria-label="Menu" inert={!open}>
+      <nav id="n-menu" ref={panel} className="n-menu n-dark" data-open={open || undefined} aria-label="Menu" inert={!open} onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
         <ul>{[["Home", "/"], ...LINKS, ["Journal", "/blog"]].map(([l, h], i) => <li key={h} style={{ ["--i" as string]: i }}><a href={h} aria-current={h === "/" ? (path === "/" ? "page" : undefined) : cur(h)}>{l}</a></li>)}</ul>
         <Actions />
       </nav>
       {!contact && (
-        <div className="lq n-bar" data-refract="" data-show={(past && !open) || undefined}>
+        <div className="lq n-bar" data-refract="" data-show={(past && !open && !busy) || undefined}>
           <a className="n-bar__call" href={PHONE_HREF}><PhoneIcon />Call</a>
           <a className="n-solid n-bar__go" href={ESTIMATE_URL}>Get an estimate</a>
         </div>

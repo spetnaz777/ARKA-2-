@@ -1,3 +1,4 @@
+import { enterNext } from "../lib/enterNext";
 import React, { useEffect, useRef, useState } from "react";
 import { SERVICES, SITE } from "../content/site";
 import { Link } from "../lib/router";
@@ -120,7 +121,7 @@ export function ContactForm() {
   const desc = (k: keyof Fields) => (errors[k] ? `cf-${k}-err` : undefined);
 
   return (
-    <form className="cform" noValidate onSubmit={submit} aria-describedby="cf-required-note">
+    <form className="cform" noValidate onKeyDown={enterNext} onSubmit={submit} aria-describedby="cf-required-note">
       <p id="cf-required-note" className="cform__note">Fields marked * are required.</p>
 
       {status.kind === "error" && (
@@ -141,19 +142,19 @@ export function ContactForm() {
       <div className="cform__row">
         <div className={`field ${errors.name ? "has-err" : ""}`}>
           <label htmlFor="cf-name">Name *</label>
-          <input id="cf-name" name="name" autoComplete="name" value={f.name} onChange={(e) => set("name", e.target.value)} aria-invalid={!!errors.name} aria-describedby={desc("name")} required maxLength={120} />
+          <input id="cf-name" enterKeyHint="next" name="name" autoComplete="name" value={f.name} onChange={(e) => set("name", e.target.value)} aria-invalid={!!errors.name} aria-describedby={desc("name")} required maxLength={120} />
           {err("name")}
         </div>
         <div className={`field ${errors.email ? "has-err" : ""}`}>
           <label htmlFor="cf-email">Business email *</label>
-          <input id="cf-email" name="email" type="email" autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} aria-invalid={!!errors.email} aria-describedby={desc("email")} required maxLength={200} />
+          <input id="cf-email" enterKeyHint="next" name="email" type="email" autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} aria-invalid={!!errors.email} aria-describedby={desc("email")} required maxLength={200} />
           {err("email")}
         </div>
       </div>
 
       <div className="field">
         <label htmlFor="cf-company">Company</label>
-        <input id="cf-company" name="company" autoComplete="organization" value={f.company} onChange={(e) => set("company", e.target.value)} maxLength={160} />
+        <input id="cf-company" enterKeyHint="next" name="company" autoComplete="organization" value={f.company} onChange={(e) => set("company", e.target.value)} maxLength={160} />
       </div>
 
       <fieldset className={`field field--group ${errors.services ? "has-err" : ""}`} aria-describedby={desc("services")}>
