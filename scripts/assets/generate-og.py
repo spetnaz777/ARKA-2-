@@ -2,7 +2,7 @@
 site photography (public/media/v8) + the ARKA mark. Run from repo root:
     python3 scripts/assets/generate-og.py
 Needs Pillow and ImageMagick (for the SVG logo)."""
-import os, re, subprocess, tempfile, textwrap
+import os, re, subprocess, sys, tempfile, textwrap
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageOps, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -78,8 +78,30 @@ PAGES = [
     ("local-ai-consulting-small-business", "web-team", "AI · Small Business", "AI consulting sized for small businesses."),
     ("local-ai-consulting-for-clinics", "case-rehab", "AI · Clinics", "AI for clinics, with privacy designed in."),
     ("local-ai-consulting-professional-services", "web-desk", "AI · Professional Services", "AI for firms that sell expertise."),
+    ("local-n8n-workflow-automation-toronto", "con-network", "n8n Automation · Toronto & GTA", "n8n workflow automation for Toronto businesses."),
+    ("local-make-automation-toronto", "con-network", "Make Automation · Toronto & GTA", "Make.com automation built and managed for you."),
+    ("local-ai-agents-toronto", "ai-3d", "AI Agents · Toronto & GTA", "Custom AI agents for your business."),
+    ("local-restaurant-website-design-toronto", "web-desk", "Restaurant Websites · Toronto & GTA", "Restaurant websites that bring people in."),
+    ("local-law-firm-website-toronto", "web-desk", "Law Firm Websites · Toronto & GTA", "Law firm websites that build trust and get calls."),
+    ("local-e-commerce-website-toronto", "web-laptop", "E-Commerce · Toronto & GTA", "E-commerce websites built to convert."),
+    ("local-dental-clinic-website-toronto", "case-rehab", "Dental Clinic Websites · Toronto & GTA", "Dental clinic websites patients trust."),
+    ("local-contractor-website-toronto", "case-luxury-interior", "Contractor Websites · Toronto & GTA", "Contractor websites that generate leads."),
+    ("local-api-integration-toronto", "con-circuit", "API Integration · Toronto & GTA", "API integrations that connect your tools."),
+    ("local-social-media-automation-toronto", "mkt-analytics", "Social Automation · Toronto & GTA", "Social media automation without losing your voice."),
+    ("local-ai-customer-service-toronto", "ai-robot", "AI Customer Service · Toronto & GTA", "AI-powered customer service that handles the first line."),
+    ("local-web-design-mississauga", "web-code", "Web Design · Mississauga", "Web design and development in Mississauga."),
+    ("local-web-design-brampton", "web-laptop", "Web Design · Brampton", "Web design and development in Brampton."),
+    ("local-web-design-markham", "web-desk", "Web Design · Markham", "Web design and development in Markham."),
+    ("local-web-design-vaughan", "web-team", "Web Design · Vaughan", "Web design and development in Vaughan."),
+    ("local-small-business-website-toronto", "web-team", "Small Business Websites · Toronto & GTA", "Websites for small businesses that do real work."),
+    ("local-crm-automation-toronto", "mkt-dashboard", "CRM Automation · Toronto & GTA", "CRM automation so your pipeline runs itself."),
+    ("local-saas-web-app-toronto", "web-code", "SaaS Development · Toronto & GTA", "SaaS and web app development in Toronto."),
 ]
-for a in PAGES: card(*a)
+# python3 scripts/assets/generate-og.py --missing   draws only cards that do not exist yet
+ONLY_MISSING = "--missing" in sys.argv
+skip = lambda n: ONLY_MISSING and os.path.exists(os.path.join(OUT, f"{n}.jpg"))
+for a in PAGES:
+    if not skip(a[0]): card(*a)
 
 # one card per Journal article, titled from its <h1>
 BLOG_PHOTO = {"ai": "ai-network", "web": "web-desk", "market": "mkt-growth", "lead": "mkt-dashboard", "software": "con-blueprint", "aoda": "laptop-glow", "n8n": "con-network", "seo": "mkt-growth"}
@@ -91,5 +113,6 @@ for f in sorted(os.listdir(bdir)):
     h1 = re.split(r":\s", h1)[0] if len(h1) > 70 else h1
     slug = f[:-5]
     key = next((v for k, v in BLOG_PHOTO.items() if k in slug), "ai-3d")
+    if skip(f"blog-{slug}"): continue
     card(f"blog-{slug}", key, "ARKA Journal", h1)
 print("og cards:", len(os.listdir(OUT)))

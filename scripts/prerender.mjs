@@ -138,6 +138,16 @@ for (const s of inlineScripts) {
 }
 console.log(`CSP: ${inlineScripts.size} inline scripts, all allowed`);
 
+// Every page's share image must exist: 18 pages once pointed at missing files.
+{
+  const files = [...out.map(([f, html]) => [f, html])];
+  const blogOut = path.join(dist, "blog");
+  for (const f of fs.readdirSync(blogOut)) if (f.endsWith(".html") && f !== "index.html") files.push([f, fs.readFileSync(path.join(blogOut, f), "utf8")]);
+  const missing = new Set();
+  for (const [, html] of files) for (const m of html.matchAll(/https:\/\/www\.arkalegion\.com(\/og\/[^"\s]+)/g)) if (!fs.existsSync(path.join(dist, m[1]))) missing.add(m[1]);
+  if (missing.size) throw new Error(`missing share images (add them in scripts/assets/generate-og.py): ${[...missing].join(", ")}`);
+}
+
 // sitemap: prerendered routes + static blog articles (dist/blog/<slug>.html)
 const blogDir = path.join(dist, "blog");
 const blog = fs.existsSync(blogDir) ? fs.readdirSync(blogDir).filter((f) => f.endsWith(".html") && f !== "index.html").sort() : [];

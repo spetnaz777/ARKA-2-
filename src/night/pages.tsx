@@ -126,7 +126,7 @@ export function BuildPage({ slug }: { slug: string }) {
   const b = buildBySlug(slug)!;
   const n8n = slug === "n8n-outreach-system";
   const service = serviceBySlug(n8n ? "ai-solutions" : "web-development")!;
-  const read = LOCAL_PAGES.filter((l) => (n8n ? ["n8n-make-automation-agency", "n8n-workflow-automation-toronto", "crm-automation-toronto"] : ["custom-software-development-toronto", "web-app-development-toronto", "saas-web-app-development-toronto"]).includes(l.slug));
+  const read = LOCAL_PAGES.filter((l) => (n8n ? ["n8n-make-automation-agency", "n8n-workflow-automation-toronto", "crm-automation-toronto"] : ["custom-software-development-toronto", "web-app-development-toronto", "saas-web-app-toronto"]).includes(l.slug));
   return (
     <Page>
       <Hero title={[b.name]} intro={b.intro} crumbs={[["Home", "/"], ["Work", "/work"], [b.short, `/work/${slug}`]]} />
@@ -272,7 +272,11 @@ export function LocalPageHx({ slug }: { slug: string }) {
   const svc = serviceBySlug(l.service);
   const projects = l.projects.map((x) => projectBySlug(x)).filter(Boolean) as typeof PROJECTS;
   const reading = l.reading.map((r) => POSTS.find((p) => p.slug === r)).filter(Boolean) as typeof POSTS;
-  const siblings = LOCAL_PAGES.filter((x) => x.service === l.service && x.slug !== slug).slice(0, 6);
+  // The next eight guides after this one, wrapping round, so every guide gets
+  // the same number of links (taking the first few each time starved the rest).
+  const group = LOCAL_PAGES.filter((x) => x.service === l.service);
+  const at = group.indexOf(l);
+  const siblings = [...group.slice(at + 1), ...group.slice(0, at)].slice(0, 8);
   return (
     <Page>
       <Hero photo={`local:${slug}`} title={l.title} intro={l.intro} note={l.eyebrow} crumbs={[["Home", "/"], ["Services", "/services"], [l.short, `/${l.slug}`]]} />

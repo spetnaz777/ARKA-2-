@@ -3,7 +3,8 @@
 > ARKA is a founder-led AI consulting company based in the Greater Toronto Area (GTA), Ontario, Canada, working with clients worldwide. It helps small and growing businesses find where AI pays off, then designs, builds and integrates it: AI strategy and readiness, AI automation, chatbots and agents, LLM integration, plus the websites, software and marketing systems those run on.
 
 Key facts:
-- Name: ARKA. Website: https://www.arkalegion.com. Phone: (437) 242-7471. Email: arka.secops@gmail.com
+- Name: ARKA (also written ARKA Legion or Arkalegion, after the domain). Not affiliated with Arka Softwares or other companies named Arka.
+- Website: https://www.arkalegion.com. Phone: (437) 242-7471. Email: arka.secops@gmail.com
 - Based in the Greater Toronto Area, Canada; works remotely with clients in Toronto, Mississauga, Brampton, Vaughan, Markham, Richmond Hill, Oakville and worldwide.
 - Founder-led: clients work directly with the person designing and building their system.
 - Every build is scoped and quoted per project after a free strategy call; there is no public price list.
@@ -51,6 +52,34 @@ Key facts:
 - [Web design in Toronto](https://www.arkalegion.com/web-design-toronto)
 - [Custom software development in Toronto](https://www.arkalegion.com/custom-software-development-toronto)
 - [Digital marketing across the GTA](https://www.arkalegion.com/digital-marketing-gta)
+- [AI Receptionist](https://www.arkalegion.com/ai-receptionist-toronto)
+- [AI Chatbot Development](https://www.arkalegion.com/ai-chatbot-development-toronto)
+- [n8n & Make Automation](https://www.arkalegion.com/n8n-make-automation-agency)
+- [Website Redesign](https://www.arkalegion.com/website-redesign-toronto)
+- [Real Estate Agent Websites](https://www.arkalegion.com/real-estate-agent-websites)
+- [Clinic Website Design](https://www.arkalegion.com/clinic-website-design)
+- [Home Service Websites](https://www.arkalegion.com/home-service-business-websites)
+- [AI for Real Estate](https://www.arkalegion.com/ai-automation-for-real-estate)
+- [Local SEO Toronto](https://www.arkalegion.com/local-seo-toronto)
+- [Web App Development](https://www.arkalegion.com/web-app-development-toronto)
+- [n8n Automation Toronto](https://www.arkalegion.com/n8n-workflow-automation-toronto)
+- [Make Automation Toronto](https://www.arkalegion.com/make-automation-toronto)
+- [AI Agents Toronto](https://www.arkalegion.com/ai-agents-toronto)
+- [Restaurant Website Design](https://www.arkalegion.com/restaurant-website-design-toronto)
+- [Law Firm Website Toronto](https://www.arkalegion.com/law-firm-website-toronto)
+- [E-Commerce Website Toronto](https://www.arkalegion.com/e-commerce-website-toronto)
+- [Dental Website Toronto](https://www.arkalegion.com/dental-clinic-website-toronto)
+- [Contractor Website Toronto](https://www.arkalegion.com/contractor-website-toronto)
+- [API Integration Toronto](https://www.arkalegion.com/api-integration-toronto)
+- [Social Media Automation](https://www.arkalegion.com/social-media-automation-toronto)
+- [AI Customer Service](https://www.arkalegion.com/ai-customer-service-toronto)
+- [Web Design Mississauga](https://www.arkalegion.com/web-design-mississauga)
+- [Web Design Brampton](https://www.arkalegion.com/web-design-brampton)
+- [Web Design Markham](https://www.arkalegion.com/web-design-markham)
+- [Web Design Vaughan](https://www.arkalegion.com/web-design-vaughan)
+- [Small Business Websites](https://www.arkalegion.com/small-business-website-toronto)
+- [CRM Automation Toronto](https://www.arkalegion.com/crm-automation-toronto)
+- [SaaS Web App Toronto](https://www.arkalegion.com/saas-web-app-toronto)
 
 ## Client work (websites designed and built by ARKA)
 - [Royal Caspian](https://www.arkalegion.com/work/royal-caspian): luxury residential and commercial cleaning, Toronto and GTA.
@@ -71,6 +100,8 @@ Key facts:
 - [AI automation for business](https://www.arkalegion.com/blog/ai-automation-for-business-guide)
 - [AI automation cost](https://www.arkalegion.com/blog/ai-automation-cost)
 - [AI chatbots for business](https://www.arkalegion.com/blog/ai-chatbots-for-business-guide)
+- [AI chatbot vs live chat](https://www.arkalegion.com/blog/ai-chatbot-vs-live-chat)
+- [How to measure AI chatbot ROI](https://www.arkalegion.com/blog/ai-chatbot-roi)
 - [Lead follow-up automation](https://www.arkalegion.com/blog/lead-follow-up-automation)
 - [Website conversion rate optimization](https://www.arkalegion.com/blog/website-conversion-rate-optimization)
 

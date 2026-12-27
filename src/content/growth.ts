@@ -93,7 +93,7 @@ export const POSTS: Post[] = [
     title: "AI Automation for Business: The Complete Guide",
     description: "What AI automation is, how to adopt it, which workflows to start with, common mistakes, tools and costs.",
     published: "2026-07-07",
-    updated: "2026-11-24",
+    updated: "2026-12-27",
     topic: "AI Automation",
   },
   {
@@ -109,7 +109,23 @@ export const POSTS: Post[] = [
     title: "AI Chatbots for Business: A Practical Guide",
     description: "What an AI chatbot can and can't do for a business, how it's deployed, and mistakes to avoid.",
     published: "2026-07-07",
-    updated: "2026-11-24",
+    updated: "2026-12-27",
+    topic: "AI Automation",
+  },
+  {
+    slug: "ai-chatbot-vs-live-chat",
+    title: "AI Chatbot vs Live Chat: Which Does Your Business Need?",
+    description: "A side-by-side comparison of cost, coverage and quality, and how to combine the two with a clean hand-off.",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+    topic: "AI Automation",
+  },
+  {
+    slug: "ai-chatbot-roi",
+    title: "How to Measure AI Chatbot ROI: Formula and Example",
+    description: "The formula, a worked example, six numbers to track from week one, and mistakes that inflate the result.",
+    published: "2026-12-27",
+    updated: "2026-12-27",
     topic: "AI Automation",
   },
   {
@@ -133,7 +149,7 @@ export const POSTS: Post[] = [
     title: "Lead Follow-Up Automation: Fix Speed to Lead",
     description: "Why slow follow-up loses deals, and how an automated first response fixes it.",
     published: "2026-07-07",
-    updated: "2026-11-24",
+    updated: "2026-12-27",
     topic: "AI Automation",
   },
   {
@@ -141,7 +157,7 @@ export const POSTS: Post[] = [
     title: "AI Lead Generation: The Complete Guide",
     description: "How AI prospecting, outreach and qualification work together as one system.",
     published: "2026-07-07",
-    updated: "2026-11-24",
+    updated: "2026-12-27",
     topic: "Digital Marketing",
   },
   {
@@ -149,7 +165,7 @@ export const POSTS: Post[] = [
     title: "Marketing Automation with AI: The Complete Guide",
     description: "How AI-driven marketing automation works and how to set it up step by step.",
     published: "2026-07-07",
-    updated: "2026-11-24",
+    updated: "2026-12-27",
     topic: "Digital Marketing",
   },
   {
@@ -157,7 +173,7 @@ export const POSTS: Post[] = [
     title: "AI-Enhanced Web Design: The Complete Guide",
     description: "What AI-enhanced web design means, how it differs from AI site builders, and how a fast build runs.",
     published: "2026-07-07",
-    updated: "2026-11-24",
+    updated: "2026-12-27",
     topic: "Web Development",
   },
   {
@@ -165,7 +181,7 @@ export const POSTS: Post[] = [
     title: "Website Conversion Rate Optimization Checklist",
     description: "Speed, mobile layout, forms and trust signals: the conversion fixes in priority order.",
     published: "2026-07-07",
-    updated: "2026-11-24",
+    updated: "2026-12-27",
     topic: "Web Development",
   },
   {
@@ -221,7 +237,7 @@ export const POSTS: Post[] = [
     title: "n8n Workflow Automation: A Practical Guide",
     description: "What n8n is, how workflow automation with n8n works, when it makes sense over Zapier or Make, and how to get started without a developer.",
     published: "2026-11-29",
-    updated: "2026-11-29",
+    updated: "2026-12-27",
     topic: "AI Automation",
   },
   {
@@ -229,7 +245,7 @@ export const POSTS: Post[] = [
     title: "Make.com Automation: What It Is and How Small Businesses Use It",
     description: "A plain-English guide to Make.com (formerly Integromat): what it automates, how it differs from Zapier, and when to use it for your business.",
     published: "2026-11-29",
-    updated: "2026-11-29",
+    updated: "2026-12-27",
     topic: "AI Automation",
   },
   {
@@ -237,7 +253,7 @@ export const POSTS: Post[] = [
     title: "AI Agents for Business: What They Are and When to Use One",
     description: "What AI agents actually are, how they differ from chatbots and automation, and the business cases where they create real, measurable value.",
     published: "2026-11-29",
-    updated: "2026-11-29",
+    updated: "2026-12-27",
     topic: "AI Automation",
   },
   {
@@ -245,7 +261,7 @@ export const POSTS: Post[] = [
     title: "CRM Automation: How to Stop Losing Leads to Manual Work",
     description: "How CRM automation works, which parts of the sales process to automate first, and what to look for in a CRM integration for a growing business.",
     published: "2026-11-29",
-    updated: "2026-11-29",
+    updated: "2026-12-27",
     topic: "AI Automation",
   },
   {
@@ -253,7 +269,7 @@ export const POSTS: Post[] = [
     title: "API Integration: A Plain-English Guide for Business Owners",
     description: "What APIs are, why API integration matters for your operations, how to scope an integration project, and what to ask a developer before you start.",
     published: "2026-11-29",
-    updated: "2026-11-29",
+    updated: "2026-12-27",
     topic: "Software",
   },
   {
@@ -261,7 +277,7 @@ export const POSTS: Post[] = [
     title: "Social Media Automation: What to Automate and What Not To",
     description: "Which parts of social media genuinely benefit from automation, which hurt engagement when automated, and the tools worth considering in 2026.",
     published: "2026-11-29",
-    updated: "2026-11-29",
+    updated: "2026-12-27",
     topic: "Digital Marketing",
   },
   {
@@ -269,7 +285,7 @@ export const POSTS: Post[] = [
     title: "Restaurant Website Design: What You Actually Need",
     description: "What a restaurant website needs to convert visitors into reservations and orders: menu, booking, mobile speed, local SEO and what to skip.",
     published: "2026-11-29",
-    updated: "2026-11-29",
+    updated: "2026-12-27",
     topic: "Web Development",
   },
   {
@@ -277,7 +293,7 @@ export const POSTS: Post[] = [
     title: "Law Firm Website Design: Trust, Leads and Compliance in Ontario",
     description: "What Ontario law firm websites need to build trust, generate qualified leads and meet Law Society of Ontario advertising requirements.",
     published: "2026-11-29",
-    updated: "2026-11-29",
+    updated: "2026-12-27",
     topic: "Web Development",
   },
   {
@@ -285,7 +301,7 @@ export const POSTS: Post[] = [
     title: "E-Commerce Website Development in Toronto: A Plain-English Guide",
     description: "Platform choices, local shipping, payment processing and SEO for building or rebuilding an e-commerce website for a Toronto-area business.",
     published: "2026-11-29",
-    updated: "2026-11-29",
+    updated: "2026-12-27",
     topic: "Web Development",
   },
   {
@@ -293,7 +309,7 @@ export const POSTS: Post[] = [
     title: "Dental Clinic Website Design: Patients, SEO and Ontario Compliance",
     description: "What a dental clinic website needs in Ontario: patient booking, service pages, RCDSO advertising rules, accessibility and local search.",
     published: "2026-11-29",
-    updated: "2026-11-29",
+    updated: "2026-12-27",
     topic: "Web Development",
   },
   {
@@ -301,7 +317,7 @@ export const POSTS: Post[] = [
     title: "Contractor Website Design: Get More Leads From Your Website",
     description: "What home service and contractor websites need to rank locally, build trust and turn visitors into qualified leads in a competitive GTA market.",
     published: "2026-11-29",
-    updated: "2026-11-29",
+    updated: "2026-12-27",
     topic: "Web Development",
   },
   {
@@ -309,7 +325,7 @@ export const POSTS: Post[] = [
     title: "Small Business Website Checklist: 20 Things Before You Launch",
     description: "A practical pre-launch checklist for small business websites: speed, SEO, accessibility, contact forms, privacy policy and analytics.",
     published: "2026-11-29",
-    updated: "2026-11-29",
+    updated: "2026-12-27",
     topic: "Web Development",
   },
   {
@@ -317,7 +333,7 @@ export const POSTS: Post[] = [
     title: "SaaS MVP Development: How to Build and Launch Faster",
     description: "How to scope, build and launch a SaaS MVP without overbuilding: validation, tech choices, what to defer and what must be right from day one.",
     published: "2026-11-29",
-    updated: "2026-11-29",
+    updated: "2026-12-27",
     topic: "Software",
   },
 ];
@@ -591,7 +607,7 @@ export const LOCAL_PAGES: LocalPage[] = [
       { q: "Can it connect to our CRM?", a: "Yes. Most CRMs and calendars can be connected through their APIs, so conversations become records and bookings automatically." },
       { q: "How is pricing set?", a: "Every chatbot is scoped and quoted per project after a free strategy call. There is no public price list." },
     ],
-    reading: ["ai-chatbots-for-business-guide", "ai-receptionist-small-business-guide", "ai-automation-for-business-guide", "ai-automation-cost"],
+    reading: ["ai-chatbots-for-business-guide", "ai-chatbot-vs-live-chat", "ai-chatbot-roi", "ai-receptionist-small-business-guide"],
   },
   {
     slug: "n8n-make-automation-agency",

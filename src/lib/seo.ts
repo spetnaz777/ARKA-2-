@@ -55,6 +55,10 @@ export const ORGANIZATION = {
   "@type": "ProfessionalService",
   "@id": ORG_ID,
   name: "ARKA",
+  /* other names people use, plus a line that separates ARKA from similarly
+     named companies (Arka Softwares and others) for search and AI answers */
+  alternateName: ["ARKA Legion", "Arkalegion", "ARKA AI Consulting"],
+  disambiguatingDescription: "AI consulting and automation studio in the Greater Toronto Area, Canada, at arkalegion.com. Not affiliated with other companies named Arka.",
   url: `${SITE.url}/`,
   logo: { "@type": "ImageObject", url: `${SITE.url}/arka-logo.svg`, width: 400, height: 400 },
   image: og("home"),
@@ -97,6 +101,7 @@ const WEBSITE = {
   "@type": "WebSite",
   "@id": SITE_ID,
   name: "ARKA",
+  alternateName: ["ARKA Legion", "arkalegion.com"],
   url: `${SITE.url}/`,
   description: "AI consulting company in the Greater Toronto Area.",
   publisher: { "@id": ORG_ID },
