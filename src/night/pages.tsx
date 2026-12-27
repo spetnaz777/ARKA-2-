@@ -297,7 +297,7 @@ export function LocalPageHx({ slug }: { slug: string }) {
 export function NotFoundHx() {
   return (
     <Page>
-      <Hero title={["This page drifted", "out of orbit."]} intro="The link may be old, or the page has moved." crumbs={[["Home", "/"], ["Not found", "/404"]]} />
+      <Hero title={["This page drifted", "out of orbit."]} intro="The link may be old." crumbs={[["Home", "/"], ["Not found", "/404"]]} />
       <Band title="Try one of these.">
         <Rows items={[
           { name: "Home", sub: "Start from the top", href: "/" },

@@ -251,7 +251,7 @@ export const ROUTES: Meta[] = [
       extra: [
         b.slug === "nordy"
           ? { "@context": "https://schema.org", "@type": "MobileApplication", name: "Nordy", operatingSystem: "iOS", applicationCategory: "ProductivityApplication", description: b.metaDesc, url: NORDY_URL, creator: { "@id": ORG_ID } }
-          : { "@context": "https://schema.org", "@type": "CreativeWork", name: b.short, headline: b.name, description: b.intro, creator: { "@id": ORG_ID }, keywords: "n8n, AI automation, lead generation, email automation", url: `${SITE.url}/work/${b.slug}`, inLanguage: "en-CA" },
+          : { "@context": "https://schema.org", "@type": "CreativeWork", name: b.short, headline: b.name, description: b.metaDesc, creator: { "@id": ORG_ID }, keywords: "n8n, AI automation, lead generation, email automation", url: `${SITE.url}/work/${b.slug}`, inLanguage: "en-CA" },
       ],
       sitemap: { priority: "0.7", changefreq: "monthly" },
     }),

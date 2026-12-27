@@ -102,3 +102,10 @@ html[data-t="light"] .b-top { background: rgba(248, 249, 252, .78); color: #0b0d
 html[data-t="light"] .b-top a { color: #0b0d13; } html[data-t="light"] .b-top .b-cta { color: #f5f7fc; background: linear-gradient(160deg, #262d3c, #10141d 60%, #1f2634); }
 html[data-t="light"] .b-tgl::before { background: rgba(255, 255, 255, .72); box-shadow: inset 0 0 0 1px rgba(20, 28, 48, .22); } html[data-t="light"] .b-tgl__k { background: #0b0d13; }
 html[data-t="light"] .b-hero { background: linear-gradient(180deg, #dfe5ef, #eef1f6 60%, var(--bg)); } html[data-t="light"] .b-hero::before { filter: saturate(.12) contrast(.6) brightness(1.62); opacity: .8; } html[data-t="light"] .b-hero::after { background: linear-gradient(180deg, transparent, var(--bg)); }
+
+a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; } html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (hover: none) { a, button { transition: opacity .35s ease; } a:active, button:active { opacity: .5; transition-duration: 0s; } }
+
+.t-swap *, .t-swap *::before, .t-swap *::after { transition: none !important; } .t-swap::view-transition-old(root), .t-swap::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+.b-crumbs a, nav[aria-label] a { min-width: 44px; }

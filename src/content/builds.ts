@@ -22,7 +22,7 @@ export const BUILDS: Build[] = [
     name: "An n8n system that finds leads and answers replies.",
     short: "n8n outreach system",
     card: "Seven connected workflows that find leads, write to them and handle the replies.",
-    intro: "Seven connected workflows, built for a service company in the GTA.",
+    intro: "Seven workflows, one system.",
     metaTitle: "n8n Automation Example: AI Outreach & Inbox System | ARKA",
     metaDesc: "How ARKA built an n8n system for a GTA service company: AI lead finding, personal outreach, reply handling, follow-ups and booking alerts.",
   },
