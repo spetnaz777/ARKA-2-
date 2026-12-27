@@ -59,6 +59,10 @@ Key facts:
 - [Six Side Marketing](https://www.arkalegion.com/work/six-side-marketing): Toronto creative marketing and production team.
 - [Noctavius Aviation](https://www.arkalegion.com/work/noctavius-aviation): private aircraft detailing, Toronto and Ontario.
 
+## Systems and apps built by ARKA
+- [n8n outreach system](https://www.arkalegion.com/work/n8n-outreach-system): seven connected n8n workflows for a GTA service company: lead finding, personal outreach, reply handling, follow-ups and alerts.
+- [Nordy](https://www.arkalegion.com/work/nordy): a Viking-themed habit and focus app for iPhone, on the App Store.
+
 ## Journal
 - [All articles](https://www.arkalegion.com/blog)
 - [How to choose a web design company in Toronto](https://www.arkalegion.com/blog/choosing-a-web-design-company-toronto)

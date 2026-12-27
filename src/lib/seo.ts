@@ -1,3 +1,4 @@
+import { BUILDS, NORDY_URL } from "../content/builds";
 import { PROJECTS, SERVICES, SITE } from "../content/site";
 import { FAQ as HOME_FAQ } from "../home/content";
 import { HOME_FAQ as SITE_FAQ, HOME_STEPS } from "../content/site";
@@ -32,7 +33,7 @@ export type Meta = {
 };
 
 /* Bump when a page's content materially changes (drives sitemap <lastmod>). */
-const UPDATED = "2026-12-06";
+const UPDATED = "2026-12-27";
 
 const ORG_ID = `${SITE.url}/#organization`;
 const SITE_ID = `${SITE.url}/#website`;
@@ -238,11 +239,22 @@ export const ROUTES: Meta[] = [
         {
           "@context": "https://schema.org",
           "@type": "ItemList",
-          itemListElement: PROJECTS.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE.url}/work/${p.slug}` })),
+          itemListElement: [...PROJECTS, ...BUILDS.map((b) => ({ slug: b.slug, name: b.short }))].map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE.url}/work/${p.slug}` })),
         },
       ],
       sitemap: { priority: "0.8", changefreq: "monthly" },
     },
+  ),
+  ...BUILDS.map<Meta>((b) =>
+    page(`/work/${b.slug}`, b.metaTitle, b.metaDesc, og("work"), {
+      crumbs: [["Home", "/"], ["Work", "/work"], [b.short, `/work/${b.slug}`]],
+      extra: [
+        b.slug === "nordy"
+          ? { "@context": "https://schema.org", "@type": "MobileApplication", name: "Nordy", operatingSystem: "iOS", applicationCategory: "ProductivityApplication", description: b.metaDesc, url: NORDY_URL, creator: { "@id": ORG_ID } }
+          : { "@context": "https://schema.org", "@type": "CreativeWork", name: b.short, headline: b.name, description: b.intro, creator: { "@id": ORG_ID }, keywords: "n8n, AI automation, lead generation, email automation", url: `${SITE.url}/work/${b.slug}`, inLanguage: "en-CA" },
+      ],
+      sitemap: { priority: "0.7", changefreq: "monthly" },
+    }),
   ),
   ...PROJECTS.map<Meta>((p) => {
     const title = `${p.name}: ${p.category} Case Study | ARKA`;

@@ -5,10 +5,12 @@ import { ShowreelButton } from "../components/Showreel";
 import { HOME_OFFERS, HOME_STEPS, INDUSTRIES } from "../content/site";
 import { CLOSING, CONTACT_URL, FAQ, HERO } from "../home/content";
 import { Ask } from "./Ask";
+import { Circuit } from "./Circuit";
 import type { SceneName } from "./Drawing";
 import { Estimator } from "./Estimator";
 import { Glass } from "./glass";
 import { Band, Cards, Close, CTA, Faq, Moon, Page, Path, Points, Sky, Stage } from "./kit";
+import { Nordy } from "./Nordy";
 import { Shots } from "./Shots";
 import { Unit } from "./Unit";
 import { Wire } from "./Wire";
@@ -56,6 +58,8 @@ export default function Home() {
           <ShowreelButton className="gx-flat" />
         </div>
       </Band>
+      <Circuit />
+      <Nordy />
       <Band title="Who we build for." fog="home:fog" cross={64}>
         <Points fog items={INDUSTRIES.map((x) => ({ t: x.t, d: x.d, href: x.to }))} />
       </Band>

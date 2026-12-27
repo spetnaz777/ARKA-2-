@@ -1,7 +1,7 @@
 /* ARKA, night redesign (Dec 2026). One glass, one type system, one set of
    scroll motions. .n-dark sections stay dark in both themes: space and forest
    are photographs of the dark. Motion uses transform, opacity and clip only. */
-.n { --ease: cubic-bezier(.22, 1, .36, 1); --gut: 20px; --r: 30px; color: var(--fg); background: var(--bg); overflow-x: clip; }
+.n { --ease: cubic-bezier(.22, 1, .36, 1); --gut: 20px; --rx: 4px; --wl: calc(max(0px, (100vw - 1360px) / 2) + var(--gut)); --r: 30px; color: var(--fg); background: var(--bg); overflow-x: clip; }
 html:not([data-t="light"]) .n-dark { --bg: #000; --soft: #c3c9d8; --line: rgba(255, 255, 255, .2); }
 .n-dark { color: var(--fg); background: var(--bg); }
 .n-wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: var(--gut); }
@@ -50,7 +50,7 @@ html:not(.x) .lq:not([style*="--rf"]) { backdrop-filter: blur(9px) saturate(1.4)
 
 /* ── The wiring ────────────────────────────────────────── */
 .w, .w-side, .w-run, .w-cap { position: absolute; }
-.w { inset: 0; color: var(--wire); --rx: 4px; }
+.w { inset: 0; color: var(--wire); }
 .w svg { display: block; max-width: none; fill: none; stroke: currentColor; stroke-width: 1; overflow: visible; }
 .w-side > svg, .w-side > g > svg { overflow: hidden; }
 .w-side { top: 0; height: 100%; }
@@ -66,6 +66,16 @@ html:not(.x) .lq:not([style*="--rf"]) { backdrop-filter: blur(9px) saturate(1.4)
 .w--top .w-side { top: 98px; height: calc(100% - 98px); }
 .w--top .w-run { top: 98px; }
 .w-cap { top: 38px; height: 60px; } .w-lid { position: absolute; top: 41.5px; left: calc(var(--rx) + 56px); right: calc(var(--rx) + 56px); height: 1px; background: currentColor; }
+.w-fill { position: absolute; inset: 0; display: none; color: var(--wire-hi); }
+.w-tick { position: absolute; right: calc(var(--rx) + 4px); width: 6px; height: 81px; background: repeating-linear-gradient(180deg, currentColor 0 1px, transparent 1px 10px); }
+.w svg.w-sl { display: none; position: absolute; right: calc(var(--rx) + 14px); }
+.w--end .w-side { height: calc(100% - 98px); bottom: auto; } .w-ln { width: 1px; background: currentColor; } .w-ln.w-l { left: calc(var(--rx) + .5px); } .w-ln.w-r { right: calc(var(--rx) + .5px); }
+.w--end .w-cap { top: auto; bottom: 38px; } .w--end .w-lid { top: auto; bottom: 41.5px; }
+/* a trace runs from the rail into every heading */
+.n-tr { position: absolute; bottom: calc(100% + 4px); left: calc(var(--rx) - var(--wl)); display: flex; align-items: flex-end; color: var(--wire); transform-origin: 0 100%; pointer-events: none; }
+.n-tr b { width: calc(var(--wl) - var(--rx)); height: 1px; margin-bottom: 17px; background: currentColor; } .n-tr b + svg { flex: none; } .n-tr svg { fill: none; stroke: currentColor; overflow: visible; }
+.n-tr svg + b { width: 74px; margin: 0; } .n-tr i { flex: none; width: 7px; height: 7px; margin-bottom: -3px; border-radius: 50%; border: 1px solid var(--wire-hi); }
+.n-grid { position: absolute; inset: 0; background: radial-gradient(circle, var(--wire) 1px, transparent 1.4px) 50% 0 / 26px 26px; -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 74%, transparent); mask-image: linear-gradient(180deg, transparent, #000 30%, #000 74%, transparent); opacity: .62; }
 .w-txt { display: none; }
 
 /* Painted glass for small things in large numbers. */
@@ -165,7 +175,7 @@ html[data-t="light"] .n-close__moon { background-image: url("/media/moon-real-90
 .n-band--fog { padding-block: 120px 120px; overflow: clip; }
 .n-band--water { padding-top: 60px; }
 .n-band--fog .n-lede { color: var(--soft2); }
-.n-head { display: grid; gap: 20px; margin-bottom: 38px; }
+.n-head { position: relative; display: grid; gap: 20px; margin-bottom: 38px; }
 .n-w { display: inline-block; } .n-lit { white-space: nowrap; }
 
 /* Cards: lenses in uneven pairs */
@@ -282,7 +292,7 @@ html[data-t="light"] .n-stack .lq { --tint: rgba(250, 251, 254, .82); }
 .n-close__moon { position: absolute; top: -14vw; right: -34vw; width: 118vw; aspect-ratio: 1; background: image-set(url("/media/moon-gibbous-1400.avif") type("image/avif"), url("/media/moon-gibbous-1400.webp") type("image/webp")) center / contain no-repeat; }
 .n-sig { position: relative; background: var(--bg); }
 .n-sig .hwf-rule { display: none; }
-.n-foot { padding-block: 60px calc(env(safe-area-inset-bottom, 0px) + 100px); }
+.n-foot { position: relative; padding-block: 60px calc(env(safe-area-inset-bottom, 0px) + 112px); }
 .n-foot__lead { display: grid; gap: 8px; justify-items: start; align-content: start; }
 .n-foot__lead .n-mark { font-size: 1.7rem; padding-block: 8px; }
 .n-foot__lead p { color: var(--soft); max-width: 28ch; }
@@ -327,6 +337,25 @@ html[data-t="light"] .n-stack .lq { --tint: rgba(250, 251, 254, .82); }
 .n-reach { display: grid; gap: 8px; margin-top: 34px; }
 .n-reach a { font-size: clamp(1.6rem, 7vw, 2.8rem); font-weight: 200; letter-spacing: -.04em; line-height: 1.2; padding-block: 8px; overflow-wrap: anywhere; }
 
+/* ── The n8n circuit ───────────────────────────────────── */
+.c-wires, .c-out { display: none; }
+.c-board ol { position: relative; display: grid; gap: 12px; }
+.c-board li { position: relative; padding-left: 40px; }
+.c-board li::before { content: ""; position: absolute; left: 10px; top: 32px; bottom: -44px; width: 1px; background: var(--wire); } .c-board li:last-child::before { display: none; }
+.c-board li::after { content: ""; position: absolute; left: 6px; top: 28px; width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--wire-hi); background: var(--bg); } .c-board li.is-on::after { background: var(--wire-hi); }
+.c-node { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 0 22px; border: 0; border-radius: 20px; background: none; text-align: left; cursor: pointer; }
+.c-node b { font-size: 1.24rem; font-weight: 300; letter-spacing: -.025em; } .c-node > i { flex: none; order: 2; margin-left: auto; width: 7px; height: 7px; border-radius: 50%; background: var(--wire); }
+.is-on .c-node { --tint: var(--fill); --edge: var(--wire-hi); } .is-on .c-node > i { background: var(--wire-hi); box-shadow: 0 0 0 4px var(--fill); }
+.c-board li > p { display: none; padding: 14px 8px 12px 22px; color: var(--soft2); } .c-board li.is-on > p { display: block; }
+.c-foot { display: grid; gap: 20px; margin-top: 34px; } .c-foot p { max-width: 46ch; color: var(--soft); }
+
+/* ── Nordy ─────────────────────────────────────────────── */
+.d-copy .n-head { margin-bottom: 26px; } .d-icon { width: 76px; height: 76px; border-radius: 18px; margin-bottom: 52px; }
+.d-scenes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-block: 44px 34px; }
+.d-scenes li { position: relative; overflow: hidden; border-radius: 20px; box-shadow: 0 0 0 1px var(--wire), 0 30px 60px -30px var(--drop); aspect-ratio: 640 / 1300; } .d-scenes li:nth-child(2) { translate: 0 22px; }
+.d-scenes { position: relative; } .d-scenes::before { content: ""; position: absolute; left: -10px; right: calc(var(--rx) - var(--wl)); top: 52%; height: 1px; background: var(--wire); }
+.d-scenes img { width: 100%; height: 100%; object-fit: cover; }
+
 /* ── The estimator ─────────────────────────────────────── */
 .e { display: grid; gap: 26px; padding: 22px 18px 20px; scroll-margin-top: 100px; }
 .e-rail { display: grid; grid-template-columns: repeat(5, 1fr); }
@@ -370,7 +399,7 @@ html[data-t="light"] .n-stack .lq { --tint: rgba(250, 251, 254, .82); }
 @media (min-width: 1500px), (min-width: 1000px) and (min-resolution: 1.5dppx) { .n-photo__img { background-image: var(--big); } }
 @media (min-width: 900px) {
   .n-hero .n-photo::after { background: linear-gradient(90deg, rgba(var(--sh), .76), rgba(var(--sh), .46) 48%, transparent 82%), linear-gradient(180deg, rgba(var(--sh), .4), rgba(var(--sh), .1) 30%, rgba(var(--sh), .24) 60%, rgba(var(--sh), .74)); }
-  .w { --rx: 20px; } .w-big { display: block !important; } .w-small { display: none !important; }
+  .n { --rx: 20px; } .w svg.w-sl { display: block; } .w-big { display: block !important; } .w-small { display: none !important; }
   .w--top .w-side, .w--top .w-run { top: 107px; } .w--top .w-side { height: calc(100% - 107px); } .w-cap { top: 47px; } .w-lid { top: 50.5px; }
   .moon { --d: max(2100px, 150vw); top: 59svh; }
   .moon__img { background-image: image-set(url("/media/lunar-limb-dark-2780.avif") type("image/avif"), url("/media/lunar-limb-dark-2780.webp") type("image/webp")); }
@@ -422,7 +451,7 @@ html[data-t="light"] .n-stack .lq { --tint: rgba(250, 251, 254, .82); }
   .n-close__moon { top: 50%; right: -4vw; width: min(62vw, 1000px); transform: translateY(-50%); }
   .n-contact { display: grid; grid-template-columns: minmax(0, 7fr) 4fr; gap: 64px; align-items: start; }
   .n-reach { margin-top: 0; } .n-reach a { font-size: 1.75rem; }
-  .n-foot { padding-block: 90px 40px; }
+  .n-foot { padding-block: 90px 92px; }
   .n-foot .n-wrap { display: grid; grid-template-columns: 4fr 8fr; column-gap: 60px; }
   .n-foot__cols { margin-top: 0; } .n-foot__legal { grid-column: 1 / -1; }
   .n-bar { display: none; }
@@ -529,3 +558,27 @@ html.gate-quiet .n .n-hero__copy { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .n *, .n *::before, .n *::after { animation: none !important; transition: none !important; } }
 @media (min-width: 1180px) { .w-txt { position: absolute; display: block; top: 50%; writing-mode: vertical-rl; font: 400 14px/1 "Geist Mono", ui-monospace, Menlo, monospace; letter-spacing: .16em; color: var(--soft); } .w-txt--l { left: 58px; transform: rotate(180deg) translateY(50%); } .w-txt--r { right: 34px; transform: translateY(-50%); } }
+@media (min-width: 1024px) {
+  .c-board { position: relative; } .c-board > svg, .c-board ol { aspect-ratio: 1200 / 380; width: 100%; } .c-wires { display: block; position: absolute; inset: 0; fill: none; stroke: var(--wire); stroke-width: 1.2; overflow: visible; } .c-wires circle { fill: var(--bg); stroke: var(--wire-hi); }
+  .c-sig { stroke: var(--wire-hi); stroke-width: 2; }
+  .c-out { display: block; position: absolute; left: 68.4%; top: calc(100% * 60 / 380); margin-top: -1.5em; font-size: 1rem; line-height: 1.5; color: var(--soft2); }
+  .c-board { margin-bottom: 190px; } .c-board ol { display: block; }
+  .c-board li { position: static; padding: 0; } .c-board li::before, .c-board li::after { content: none; }
+  .c-node.gx { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: 194px; height: 68px; margin: -34px 0 0 -97px; }
+  .c-board li > p { display: block; position: absolute; left: 0; top: calc(100% + 56px); max-width: 33ch; padding: 0; font-size: clamp(1.5rem, 2.1vw, 2rem); font-weight: 200; line-height: 1.24; letter-spacing: -.03em; color: var(--fg); opacity: 0; visibility: hidden; } .c-board li.is-on > p { opacity: 1; visibility: visible; }
+  .c .c-foot { position: relative; margin: -132px 0 0 auto; width: min(38%, 26rem); justify-items: start; }
+  .d .n-band__in { display: grid; grid-template-columns: 5fr 7fr; gap: 90px 70px; align-items: center; } .d .n-points { grid-column: 1 / -1; }
+  .d-scenes::before { left: -60px; } .d-scenes { gap: 18px; margin: 0; } .d-scenes li { border-radius: 30px; } .d-scenes li:nth-child(2) { translate: 0 54px; } .d-icon { width: 96px; height: 96px; border-radius: 22px; margin-bottom: 60px; }
+}
+@media (min-width: 1180px) {
+  .n-cards li { position: relative; } .n-cards li:nth-child(odd):not(:last-child)::after { content: ""; position: absolute; z-index: 1; left: calc(100% - 3px); top: 50%; width: 24px; height: 7px; background: radial-gradient(circle at 3.5px 50%, var(--wire-hi) 2.5px, transparent 3px), radial-gradient(circle at calc(100% - 3.5px) 50%, var(--wire-hi) 2.5px, transparent 3px), linear-gradient(var(--wire) 0 0) 50% / 100% 1px no-repeat; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .n-js .n-tr { clip-path: inset(-6px 100% -6px 0); transition: clip-path 1.1s var(--ease) .15s; } .n-js .is-seen .n-tr { clip-path: inset(-6px -6px -6px 0); }
+  .c-sig { stroke-dasharray: 1; animation: c-sig .9s var(--ease) both; } @keyframes c-sig { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .c-board li > p { transition: opacity .5s var(--ease); }
+  @supports (animation-timeline: view()) {
+    .w-fill { display: block; clip-path: inset(0 0 100% 0); animation: w-fill linear both; animation-timeline: view(block 50%); animation-range: cover; }
+    @keyframes w-fill { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  }
+}

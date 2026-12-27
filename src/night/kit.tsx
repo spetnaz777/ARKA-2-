@@ -8,7 +8,7 @@ import { useRouter } from "../lib/router";
 import { forestNo } from "../hx/forest";
 import { Drawing, type SceneName } from "./Drawing";
 import { Glass, useLenses } from "./glass";
-import { Wire } from "./Wire";
+import { Wire, WireEnd } from "./Wire";
 
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mouse = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -174,6 +174,7 @@ const idOf = (t: string) => `${t.toLowerCase().replace(/[^a-z0-9]+/g, "-").repla
 export function Head({ title, lede, id }: { title: string; lede?: React.ReactNode; id?: string }) {
   return (
     <div className="n-head">
+      <span className="n-tr" aria-hidden="true"><b /><svg width="18" height="18"><path d="M0 .5 L17 17.5" /></svg><b /><i /></span>
       <h2 id={id ?? idOf(title)} className="n-words"><Words text={title} /></h2>
       {lede && <p className="n-lede n-rise">{lede}</p>}
     </div>
@@ -341,6 +342,7 @@ const FOOT: [string, [string, string][]][] = [
 function Footer() {
   return (
     <footer className="n-foot n-dark">
+      <WireEnd />
       <div className="n-wrap">
         <div className="n-foot__lead">
           <a className="n-mark" href="/" aria-label="ARKA home">ARKA</a>

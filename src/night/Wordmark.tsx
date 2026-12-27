@@ -1,6 +1,7 @@
 /* A R K A printed in halftone dots, in ARKA's Dune face, above the footer. Dots part around the
    pointer and a click sends a shock ring through the word. Follows the
    theme switch. */
+import { Wire } from "./Wire";
 import { useEffect, useState } from "react";
 import HalftoneWordmarkFooter from "@/components/ui/halftone-wordmark-footer";
 
@@ -30,7 +31,8 @@ export function Wordmark() {
   }, []);
 
   return (
-    <section className="n-sig" aria-label="ARKA">
+    <section className="n-sig" data-sec="" aria-label="ARKA">
+      <div className="n-bg" data-scene=""><Wire jog={[30, 72]} /></div>
       <HalftoneWordmarkFooter
         wordmark="A R K A"
         label=""
