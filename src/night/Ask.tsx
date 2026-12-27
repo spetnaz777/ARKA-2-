@@ -2,7 +2,9 @@
    and the visit lands in the calendar. Scripted, runs in the page, sends
    nothing. Every detail in the answers is made up and labelled as such. */
 import { useEffect, useRef, useState } from "react";
+import { Glass } from "./glass";
 import { Fog, Head, Tick } from "./kit";
+import { Wire } from "./Wire";
 
 type QA = { q: string; a: string; slot?: [string, string] };
 const BUSINESSES: { name: string; hello: string; asks: QA[] }[] = [
@@ -44,15 +46,15 @@ export function Ask() {
   // the panel keeps its height, so only the latest exchanges stay in view
   const shown = asked.slice(-2);
   return (
-    <section className="n-band n-dark n-band--fog n-ask" aria-labelledby="ask-h">
-      <Fog id="home:path" />
+    <section className="n-band n-dark n-band--fog n-ask" data-sec="" aria-labelledby="ask-h">
+      <div className="n-bg" data-scene=""><Fog id="home:path" /><Wire jog={[20, 74]} cross={58} /></div>
       <div className="n-wrap n-band__in">
         <Head id="ask-h" title="Ask it something." lede="This is what your customers get when you can’t pick up. Choose a business and try a question." />
         <div className="n-band__body">
           <div className="n-pick" role="group" aria-label="Choose a business">
             {BUSINESSES.map((x, i) => <button key={x.name} type="button" aria-pressed={i === b} onClick={() => pick(i)}>{x.name}</button>)}
           </div>
-          <div className="lq lq-thick n-chat">
+          <Glass className="n-chat">
             <div className="n-chat__log" aria-live="polite" key={b}>
               {asked.length < 2 && <p className="n-in">{biz.hello}</p>}
               {shown.map((i) => {
@@ -69,7 +71,7 @@ export function Ask() {
               {biz.asks.map((x, i) => !asked.includes(i) && <button key={x.q} type="button" disabled={typing} onClick={() => ask(i)}>{x.q}</button>)}
               {asked.length === biz.asks.length && !typing && <button type="button" onClick={() => pick(b)}>Start again</button>}
             </div>
-          </div>
+          </Glass>
           <p className="n-small">An example with made-up details. Yours is trained on your own business.</p>
         </div>
       </div>

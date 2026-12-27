@@ -41,6 +41,8 @@ export function validateBody(b: Body) {
   const services = Array.isArray(b.services) ? b.services.filter((s): s is string => typeof s === "string") : [];
   const budget = str(b.budget, 40);
   const timeline = str(b.timeline, 40);
+  const phone = str(b.phone, 40); // optional, from the estimator
+  const estimate = b.source === "estimator";
 
   if (name.length < 2) fields.name = "Please enter your name.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || /[\r\n]/.test(email)) fields.email = "Please enter a valid email address.";
@@ -49,9 +51,10 @@ export function validateBody(b: Body) {
   if (details.length > 5000) fields.details = "Please keep project details under 5,000 characters.";
   if (!BUDGETS.includes(budget)) fields.budget = "Invalid budget option.";
   if (!TIMELINES.includes(timeline)) fields.timeline = "Invalid timeline option.";
+  if (phone && !/^[+\d][\d\s().+-]{6,}$/.test(phone)) fields.phone = "Please check the phone number, or leave it empty.";
   if (b.consent !== true) fields.consent = "Please confirm we may contact you about your enquiry.";
 
-  return { ok: Object.keys(fields).length === 0, fields, data: { name, email, company, details, services, budget, timeline } };
+  return { ok: Object.keys(fields).length === 0, fields, data: { name, email, company, details, services, budget, timeline, phone, estimate } };
 }
 
 function rateLimited(ip: string, now = Date.now()) {
@@ -102,14 +105,17 @@ export async function POST(request: Request): Promise<Response> {
     ["Email", d.email],
     ["Company", d.company || "—"],
     ["Services", d.services.join(", ")],
+    ...(d.phone ? [["Phone", d.phone] as [string, string]] : []),
+    ...(d.timeline ? [["Timing", d.timeline] as [string, string]] : []),
   ];
+  const kind = d.estimate ? "estimate request" : "enquiry";
 
   // 1) The enquiry to ARKA. This one must land, or the visitor is told it was not sent.
   const team = await send(RESEND_API_KEY, {
     from: CONTACT_FROM,
     to: CONTACT_TO.split(",").map((s) => s.trim()),
     reply_to: d.email,
-    subject: `New enquiry ${ticket} · ${d.name.replace(/[\r\n]/g, " ")} · ${d.services.join(", ")}`,
+    subject: `New ${kind} ${ticket} · ${d.name.replace(/[\r\n]/g, " ")} · ${d.services.join(", ")}`,
     text: `${rows.map(([k, val]) => `${k}: ${val}`).join("\n")}\n\nProject details:\n${d.details}\n`,
     html: teamHtml(rows, d.details),
     headers: { "X-Entity-Ref-ID": ticket },
@@ -125,7 +131,7 @@ export async function POST(request: Request): Promise<Response> {
     from: CONTACT_FROM,
     to: [d.email],
     reply_to: replyTo,
-    subject: `Enquiry received ✓ · ${ticket} · ARKA`,
+    subject: `${d.estimate ? "Estimate request" : "Enquiry"} received ✓ · ${ticket} · ARKA`,
     text: `Hi ${first},\n\nThanks for reaching out to ARKA. Your enquiry is in, reference ${ticket}. A member of our team will reply within one business day.\n\nWhat you sent:\n${rows.slice(3).map(([k, val]) => `${k}: ${val}`).join("\n")}\n\n${d.details}\n\nReply to this email if you want to add anything.\n\nARKA · AI, Software & Digital Growth · https://www.arkalegion.com\n`,
     html: visitorHtml(first, ticket, rows.slice(3), d.details),
     headers: { "X-Entity-Ref-ID": `${ticket}-c` },

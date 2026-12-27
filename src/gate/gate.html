@@ -56,6 +56,19 @@ html.gate-open #agate{display:block}
 @keyframes ag-up{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
 @keyframes ag-smear{from{opacity:0;transform:translate3d(0,16px,0) scaleY(1.14);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
 @keyframes ag-form{from{opacity:0;transform:scale(.78)}to{opacity:1;transform:none}}
+/* white theme: the same moon by day, in haze */
+html[data-t="light"] #agate{background:#f5f6f8;color:#0b0d13}
+html[data-t="light"] .ag-sky{background:linear-gradient(180deg,#dfe5ef,#eef1f6 46%,#f5f6f8)}
+html[data-t="light"] .ag-air{background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.95),rgba(255,255,255,.4) 45%,transparent 70%)}
+html[data-t="light"] .ag-moon{background:#f5f6f8;box-shadow:0 -1px 0 #fff,0 -14px 70px rgba(255,255,255,.95),0 -60px 160px -30px rgba(255,255,255,.9)}
+html[data-t="light"] .ag-moon i{filter:saturate(.12) contrast(.6) brightness(1.62);opacity:.8}
+html[data-t="light"] .ag-moon i::after{background:linear-gradient(180deg,transparent 40%,#f5f6f8 100%)}
+html[data-t="light"] .ag-word stop{stop-color:#141a28}
+html[data-t="light"] .ag-tag{color:#3a4152}
+html[data-t="light"] .ag-lens{color:#0b0d13}
+html[data-t="light"] .ag-label{text-shadow:none}
+html[data-t="light"] .ag-body{background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0) 40%),rgba(255,255,255,.34);box-shadow:inset 0 0 0 .5px rgba(20,28,48,.2),inset 0 10px 18px -12px #fff,0 18px 40px -14px rgba(40,52,82,.45)}
+html[data-t="light"] .ag-rim{background:radial-gradient(26% 80% at var(--lx,16%) var(--ly,0%),#fff,rgba(255,255,255,0) 72%),radial-gradient(26% 80% at calc(100% - var(--lx,16%)) calc(100% - var(--ly,0%)),#fff,rgba(255,255,255,0) 72%),rgba(20,28,48,.14)}
 /* leaving: the lens dissolves and the moon glides to where the page's own moon is */
 html.gate-leaving #agate{pointer-events:none;background:transparent}
 html.gate-leaving #agate .ag-lens{animation:ag-melt .34s cubic-bezier(.4,0,.2,1) forwards}

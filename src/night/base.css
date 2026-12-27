@@ -9,9 +9,16 @@
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
   --dune: "Dune Rise", -apple-system, sans-serif;
   --bg: #000; --fg: #f5f5f7; --soft: #b4bacb; --line: rgba(255, 255, 255, .16); --acc: #9fb4ff; --lamp: #dfe7ff; --card: #12141b;
+  --soft2: #dbe0ec; --sh: 3, 5, 9; --glass: rgba(7, 9, 15, .5); --glass-s: rgba(8, 10, 16, .3); --glass-hi: rgba(255, 255, 255, .13); --rim: 255, 255, 255; --edge: rgba(255, 255, 255, .1); --drop: rgba(0, 0, 0, .7);
+  --wire: rgba(200, 213, 255, .56); --wire-hi: #e6ecff; --field: rgba(4, 6, 12, .5); --field-ln: rgba(255, 255, 255, .42); --fill: rgba(255, 255, 255, .1); --fill-ln: rgba(255, 255, 255, .24); --bar: rgba(12, 15, 24, .56);
+  --solid: radial-gradient(110% 120% at 18% -30%, #fff, transparent 55%), linear-gradient(160deg, #f4f6fb, #c9d1e4 60%, #eaeefa); --on-solid: #0b0d13; --err: #ffc6c0; --err-ln: #ffb0a8;
   color-scheme: dark;
 }
-html[data-t="light"] { --bg: #f5f6f8; --fg: #0d0f14; --soft: #4d5464; --line: rgba(13, 15, 20, .16); --acc: #4d659c; --lamp: #a9bdf0; --card: #fff; color-scheme: light; }
+html[data-t="light"] { --bg: #f5f6f8; --fg: #0d0f14; --soft: #4d5464; --line: rgba(13, 15, 20, .16); --acc: #4d659c; --lamp: #a9bdf0; --card: #fff;
+  --soft2: #3a4152; --sh: 245, 246, 248; --glass: rgba(250, 251, 254, .58); --glass-s: rgba(255, 255, 255, .46); --glass-hi: rgba(255, 255, 255, .7); --edge: rgba(20, 28, 48, .13); --drop: rgba(40, 52, 82, .34);
+  --wire: rgba(30, 42, 74, .5); --wire-hi: #2c3f6b; --field: rgba(255, 255, 255, .72); --field-ln: rgba(20, 28, 48, .5); --fill: rgba(255, 255, 255, .6); --fill-ln: rgba(20, 28, 48, .22); --bar: rgba(248, 249, 252, .7);
+  --solid: radial-gradient(110% 120% at 18% -30%, #4a546b, transparent 55%), linear-gradient(160deg, #262d3c, #10141d 60%, #1f2634); --on-solid: #f5f7fc; --err: #9c241a; --err-ln: #c0392b;
+  color-scheme: light; }
 
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }

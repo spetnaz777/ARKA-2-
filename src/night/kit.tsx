@@ -7,9 +7,12 @@ import { CONTACT_URL, EMAIL, PHONE, PHONE_HREF } from "../home/content";
 import { useRouter } from "../lib/router";
 import { forestNo } from "../hx/forest";
 import { Drawing, type SceneName } from "./Drawing";
+import { Glass, useLenses } from "./glass";
+import { Wire } from "./Wire";
 
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mouse = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+export const ESTIMATE_URL = "/contact#estimate";
 export const CTA = "Book a free strategy call";
 
 /* ── Motion hooks ───────────────────────────────────────── */
@@ -18,7 +21,7 @@ function useReveal(key: string) {
   useEffect(() => {
     if (!("IntersectionObserver" in window) || calm()) return;
     const root = document.documentElement;
-    const els = Array.from(document.querySelectorAll<HTMLElement>(".n :is(.n-rise, .n-words, .n-stag, .n-rail)"));
+    const els = Array.from(document.querySelectorAll<HTMLElement>(".n :is(.n-rise, .n-words, .n-stag)"));
     els.forEach((el) => { if (el.getBoundingClientRect().top < window.innerHeight * 0.92) el.classList.add("is-in"); });
     root.classList.add("n-js");
     const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -26,6 +29,17 @@ function useReveal(key: string) {
     }), { rootMargin: "0px 0px -8% 0px", threshold: 0.01 });
     els.forEach((el) => { if (!el.classList.contains("is-in")) io.observe(el); });
     return () => { io.disconnect(); root.classList.remove("n-js"); };
+  }, [key]);
+}
+
+/** The wiring only moves in the sections on screen. */
+function useSeen(key: string) {
+  useEffect(() => {
+    const els = document.querySelectorAll("[data-sec]");
+    if (!("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-seen", e.isIntersecting)));
+    els.forEach((n) => io.observe(n));
+    return () => io.disconnect();
   }, [key]);
 }
 
@@ -40,7 +54,7 @@ function usePointerLight() {
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
-        const g = (ev!.target as Element).closest?.<HTMLElement>(".gl, .lq");
+        const g = (ev!.target as Element).closest?.<HTMLElement>(".gx, .lq, .gl");
         if (!g) return;
         const r = g.getBoundingClientRect();
         g.style.setProperty("--mx", `${ev!.clientX - r.left}px`);
@@ -81,8 +95,8 @@ function PhoneIcon() {
 export function Actions({ children }: { children?: React.ReactNode }) {
   return (
     <div className="n-actions">
-      <a className="lq lq-moon n-btn" href={CONTACT_URL}>{CTA}</a>
-      {children ?? <a className="lq n-btn" href={PHONE_HREF}><PhoneIcon />{PHONE}</a>}
+      <a className="n-solid n-btn" href={CONTACT_URL}>{CTA}</a>
+      {children ?? <Glass as="a" className="n-btn" href={ESTIMATE_URL}>Get an estimate</Glass>}
     </div>
   );
 }
@@ -92,10 +106,15 @@ const photoVars = (n: number) => {
   return { "--tall": `url("${b}-tall.avif")`, "--mid": `image-set(url("${b}-1440.avif") type("image/avif"), url("${b}-1440.webp") type("image/webp"))`, "--big": `image-set(url("${b}-2560.avif") type("image/avif"), url("${b}-1440.webp") type("image/webp"))` } as React.CSSProperties;
 };
 /** A page's own fog-forest photo. Each id has a fixed photo, used nowhere else. */
-export function Fog({ id, lazy = true }: { id: string; lazy?: boolean }) {
+const EXTRA: Record<string, React.CSSProperties> = Object.fromEntries((["fog", "mist"] as const).map((k) => {
+  const set = (w: number) => `image-set(url("/media/forest-${k}-${w}.avif") type("image/avif"), url("/media/forest-${k}-${w}.webp") type("image/webp"))`;
+  return [`home:${k}`, { "--tall": set(1200), "--mid": set(1200), "--big": set(2400) } as React.CSSProperties];
+}));
+/** `mirror` continues the page's opening photo below it, like still water under the trees. */
+export function Fog({ id, lazy = true, mirror }: { id: string; lazy?: boolean; mirror?: boolean }) {
   return (
-    <div className="n-photo" aria-hidden="true" data-lazy={lazy || undefined} style={photoVars(forestNo(id))}>
-      <span className="n-photo__img" /><span className="n-photo__mist" />
+    <div className={`n-photo${mirror ? " n-photo--water" : ""}`} aria-hidden="true" data-lazy={lazy || undefined} style={EXTRA[id] ?? photoVars(id === "home:build" ? 70 : forestNo(id))}>
+      <span className="n-photo__img" />
     </div>
   );
 }
@@ -118,8 +137,8 @@ export type Crumb = [string, string];
 export function Hero({ title, intro, crumbs, photo, cta = true, note }: { title: [string, string?]; intro?: string; crumbs?: Crumb[]; photo?: string; cta?: boolean; note?: string }) {
   const long = (title[0] + (title[1] ?? "")).length > 44;
   return (
-    <section className={`n-hero ${photo ? "n-dark n-hero--photo" : "hh n-dark n-hero--moon"}`} aria-labelledby="page-h">
-      {photo ? <Fog id={photo} lazy={false} /> : <><Sky /><Moon /></>}
+    <section className={`n-hero ${photo ? "n-dark n-hero--photo" : "hh n-dark n-hero--moon"}`} data-sec="" aria-labelledby="page-h">
+      <div className="n-bg" data-scene="">{photo ? <Fog id={photo} lazy={false} /> : <><Sky /><Moon /></>}<Wire top jog={[34, 80]} /></div>
       <div className="n-wrap n-hero__copy">
         {crumbs && (
           <nav className="n-crumbs" aria-label="Breadcrumb">
@@ -140,7 +159,8 @@ export function Stage({ text, scene, as = "p" }: { text: string; scene: SceneNam
   const T = as;
   const words = text.split(" ");
   return (
-    <section className="n-stage n-words" aria-label={as === "p" ? "In short" : undefined}>
+    <section className="n-stage n-words" data-sec="" aria-label={as === "p" ? "In short" : undefined}>
+      <div className="n-bg" data-scene=""><Wire jog={[24, 70]} /></div>
       <div className="n-stage__in">
         <T className={`n-wrap n-stage__t${text.length > 95 ? " is-long" : ""}`}>{words.map((w, i) => <React.Fragment key={i}>{i > 0 && " "}<span className="n-lit" style={{ ["--d" as string]: Math.round(4 + (i / words.length) * 58) }}>{w}</span></React.Fragment>)}</T>
         <Drawing scene={scene} />
@@ -161,12 +181,13 @@ export function Head({ title, lede, id }: { title: string; lede?: React.ReactNod
 }
 
 /** A section. `fog` puts it over its own photograph; `split` sets the heading beside the content. */
-export function Band({ title, lede, id, fog, split, children, className = "" }: { title: string; lede?: React.ReactNode; id?: string; fog?: string; split?: boolean; children: React.ReactNode; className?: string }) {
+export function Band({ title, lede, id, fog, mirror, split, cross, children, className = "" }: { title: string; lede?: React.ReactNode; id?: string; fog?: string; mirror?: string; split?: boolean; cross?: number; children: React.ReactNode; className?: string }) {
   const hid = idOf(title);
+  const n = title.length; // varies where the wiring steps, so no two sections match
   return (
-    <section className={`n-band${fog ? " n-dark n-band--fog" : ""}${split ? " n-band--split" : ""} ${className}`} aria-labelledby={hid}>
+    <section data-sec="" className={`n-band${fog || mirror ? " n-dark n-band--fog" : ""}${mirror ? " n-band--water" : ""}${split ? " n-band--split" : ""} ${className}`} aria-labelledby={hid}>
       {id && <span id={id} className="n-anchor" />}
-      {fog && <Fog id={fog} />}
+      <div className="n-bg" data-scene="">{(fog || mirror) && <Fog id={(fog || mirror)!} mirror={!!mirror} />}<Wire jog={[14 + (n * 7) % 24, 56 + (n * 11) % 26]} cross={cross} /></div>
       <div className="n-wrap n-band__in">
         <Head title={title} lede={lede} id={hid} />
         <div className="n-band__body">{children}</div>
@@ -177,52 +198,14 @@ export function Band({ title, lede, id, fog, split, children, className = "" }: 
 
 export type Item = { t: string; d?: string; href?: string; gets?: string[]; scene?: SceneName };
 
-/** A row you swipe, with native scrolling. Arrows appear where there is a mouse. */
-export function Rail({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
-  const row = useRef<HTMLUListElement>(null);
-  const [edge, setEdge] = useState<"start" | "end" | "both" | "">("start");
-  useEffect(() => {
-    const el = row.current;
-    if (!el) return;
-    const read = () => {
-      const s = el.scrollLeft < 8, e = el.scrollLeft + el.clientWidth > el.scrollWidth - 8;
-      setEdge(s && e ? "both" : s ? "start" : e ? "end" : "");
-    };
-    read();
-    let raf = 0;
-    const on = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; read(); }); };
-    el.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on);
-    return () => { el.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
-  }, []);
-  const move = (d: number) => {
-    const el = row.current;
-    const first = el?.firstElementChild as HTMLElement | null;
-    if (el && first) el.scrollBy({ left: d * (first.offsetWidth + 14), behavior: calm() ? "auto" : "smooth" });
-  };
+export function Cards({ items, label }: { items: Item[]; label: string }) {
   return (
-    <div className={`n-rail ${className}`} data-edge={edge}>
-      <ul ref={row} tabIndex={0} aria-label={label}>{children}</ul>
-      <div className="n-wrap n-rail__nav">
-        {([[-1, "Previous", "start", "M15 5l-7 7 7 7"], [1, "Next", "end", "M9 5l7 7-7 7"]] as const).map(([d, l, e, p]) => (
-          <button key={l} type="button" className="gl" aria-label={`${l}, ${label}`} disabled={edge === e || edge === "both"} onClick={() => move(d)}>
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={p} /></svg>
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-export function Cards({ items, label, fog }: { items: Item[]; label: string; fog?: boolean }) {
-  const g = fog ? "lq lq-thick" : "gl";
-  return (
-    <Rail label={label}>
+    <ul className="n-cards n-stag" aria-label={label}>
       {items.map((it, i) => {
         const inner = <>{it.scene ? <Drawing scene={it.scene} /> : <Tick />}<h3>{it.t}</h3>{it.d && <p>{it.d}</p>}{it.href && <span className="n-more">Read more<Go /></span>}</>;
-        return <li key={it.t + i} style={{ ["--n" as string]: i }}>{it.href ? <a className={`${g} n-card`} href={it.href}>{inner}</a> : <div className={`${g} n-card`}>{inner}</div>}</li>;
+        return <li key={it.t + i} style={{ ["--n" as string]: i % 2 }}>{it.href ? <Glass as="a" className="n-card" href={it.href}>{inner}</Glass> : <Glass className="n-card">{inner}</Glass>}</li>;
       })}
-    </Rail>
+    </ul>
   );
 }
 
@@ -233,26 +216,27 @@ export function Points({ items, fog }: { items: Item[]; fog?: boolean }) {
       {items.map((it) => <li key={it.t}>{it.href ? <h3><a href={it.href}>{it.t}<Go /></a></h3> : <h3>{it.t}</h3>}{it.d && <p>{it.d}</p>}</li>)}
     </ul>
   );
-  return fog ? <div className="lq lq-thick n-panel n-rise">{list}</div> : list;
+  return fog ? <Glass className="n-panel">{list}</Glass> : list;
 }
 
 export function Checks({ items }: { items: string[] }) {
   return <ul className="n-checks n-stag">{items.map((b) => <li key={b}><Tick />{b}</li>)}</ul>;
 }
 
-export function Path({ steps }: { steps: { t: string; d: string; href?: string }[] }) {
-  return (
+export function Path({ steps, glass }: { steps: { t: string; d: string; href?: string }[]; glass?: boolean }) {
+  const list = (
     <ol className="n-path">
       {steps.map((s) => <li key={s.t}><Tick /><h3>{s.href ? <a href={s.href}>{s.t}<Go /></a> : s.t}</h3><p>{s.d}</p></li>)}
     </ol>
   );
+  return glass ? <Glass className="n-panel">{list}</Glass> : list;
 }
 
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
-    <div className="gl n-faq n-rise">
+    <Glass className="n-faq">
       {items.map((f) => <details key={f.q}><summary><span>{f.q}</span><i aria-hidden="true" /></summary><p>{f.a}</p></details>)}
-    </div>
+    </Glass>
   );
 }
 
@@ -274,15 +258,14 @@ export function Rows({ items }: { items: Row[] }) {
 export function Chips({ items }: { items: { name: string; href: string }[] }) {
   return <ul className={`n-chips n-stag${items.length > 8 ? " is-many" : ""}`} tabIndex={items.length > 8 ? 0 : undefined} aria-label="Guides">{items.map((c) => <li key={c.href}><a className="gl" href={c.href}>{c.name}</a></li>)}</ul>;
 }
-export function Text({ children }: { children: React.ReactNode }) {
-  return <div className="n-text">{children}</div>;
+export function Text({ children, glass }: { children: React.ReactNode; glass?: boolean }) {
+  return glass ? <Glass className="n-panel"><div className="n-text">{children}</div></Glass> : <div className="n-text">{children}</div>;
 }
 
 export function Close({ title = "Let’s build your AI advantage.", sub = "Every project is scoped and quoted after a free strategy call.", children }: { title?: string; sub?: string; children?: React.ReactNode }) {
   return (
-    <section className="n-close n-dark" aria-labelledby="cta-h">
-      <Sky />
-      <span className="n-close__moon" aria-hidden="true" />
+    <section className="n-close n-dark" data-sec="" aria-labelledby="cta-h">
+      <div className="n-bg" data-scene=""><Sky /><span className="n-close__moon" /><Wire jog={[20, 62]} cross={82} /></div>
       <div className="n-wrap">
         <h2 id="cta-h" className="n-words"><Words text={title} /></h2>
         <p className="n-lede n-rise">{sub}</p>
@@ -325,14 +308,14 @@ function Header() {
   return (
     <>
       <span ref={sentinel} className="n-sentinel" aria-hidden="true" />
-      <header className="lq n-top" data-past={past || undefined} data-open={open || undefined}>
+      <header className="lq n-top" data-refract="" data-past={past || undefined} data-open={open || undefined}>
         <a className="n-mark" href="/" aria-label="ARKA home">ARKA</a>
         <nav className="n-nav" aria-label="Primary">
           {LINKS.map(([l, h]) => <a key={h} href={h} aria-current={cur(h)}>{l}</a>)}
         </nav>
         <div className="n-top__end">
           <ThemeToggle />
-          <a className="lq lq-moon n-btn n-btn--sm n-desk" href={CONTACT_URL}>Book a call</a>
+          <a className="n-solid n-btn n-btn--sm n-desk" href={CONTACT_URL}>Book a call</a>
           <button ref={btn} type="button" className="n-burger" aria-expanded={open} aria-controls="n-menu" onClick={() => setOpen((o) => !o)}><i aria-hidden="true" />{open ? "Close" : "Menu"}</button>
         </div>
       </header>
@@ -341,9 +324,9 @@ function Header() {
         <Actions />
       </nav>
       {!contact && (
-        <div className="lq n-bar" data-show={(past && !open) || undefined}>
+        <div className="lq n-bar" data-refract="" data-show={(past && !open) || undefined}>
           <a className="n-bar__call" href={PHONE_HREF}><PhoneIcon />Call</a>
-          <a className="lq lq-moon n-bar__go" href={CONTACT_URL}>Book a free call</a>
+          <a className="n-solid n-bar__go" href={ESTIMATE_URL}>Get an estimate</a>
         </div>
       )}
     </>
@@ -379,6 +362,8 @@ export function Page({ children }: { children: React.ReactNode }) {
   useReveal(path);
   usePointerLight();
   useNear(path);
+  useLenses(path);
+  useSeen(path);
   return (
     <div className="n">
       <Header />

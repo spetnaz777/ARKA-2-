@@ -8,8 +8,11 @@ import { FAQ as HOME_FAQ_SHORT } from "../home/content";
 import { CASE_GUIDES, aboutFaq, caseFaq, contactFaq, stepFaq, workFaq } from "../hx/faqsets";
 import { PrivacyContent, TermsContent } from "../hx/legal";
 import { Drawing, type SceneName } from "./Drawing";
+import { Estimator } from "./Estimator";
+import { Glass } from "./glass";
 import { Band, Cards, Checks, Chips, Close, Faq, Hero, Page, Path, Points, Rows, Stage, Text } from "./kit";
 import { Shot, Shots } from "./Shots";
+import { Wire } from "./Wire";
 
 export const STEP_PAGES = [
   { slug: "free-strategy-call", ...HOME_STEPS[0] },
@@ -37,11 +40,11 @@ export function ServicesIndex() {
   return (
     <Page>
       <Hero photo="services:outcome" title={["What ARKA builds", "for your business."]} intro="AI chatbots and automation that answer leads and remove busywork, AI strategy that shows where to start, and the websites and marketing they run on." crumbs={[["Home", "/"], ["Services", "/services"]]} />
-      <Band title="Four ways we put AI to work." lede="Pick one, or combine them.">
+      <Band mirror="services:outcome" cross={56} title="Four ways we put AI to work." lede="Pick one, or combine them.">
         <Cards label="Services" items={SERVICES.map((s) => ({ t: s.name, d: s.card, href: `/services/${s.slug}`, scene: SCENE[s.slug] }))} />
       </Band>
       <Stage scene="street" text="One system behind the front desk, the inbox and the website, so nothing waits for you." />
-      <Band title="What you actually get.">
+      <Band title="What you actually get." cross={58}>
         <Cards label="What you get" items={HOME_OFFERS.map((o, i) => ({ t: o.t, d: `${o.d} ${o.gets.join(". ")}.`, href: o.to, scene: OFFER[i] }))} />
       </Band>
       <Band title="Who we build for." split><Points items={INDUSTRIES.map((x) => ({ t: x.t, d: x.d, href: x.to }))} /></Band>
@@ -60,16 +63,16 @@ export function ServiceDetail({ slug }: { slug: string }) {
   return (
     <Page>
       <Hero photo={`svc:${slug}:payoff`} title={s.heroTitle} intro={s.intro} crumbs={[["Home", "/"], ["Services", "/services"], [s.short, `/services/${s.slug}`]]} />
-      <Band title="What gets in the way."><Points items={s.problems} /></Band>
+      <Band mirror={`svc:${slug}:payoff`} cross={62} title="What gets in the way."><Points fog items={s.problems} /></Band>
       <Stage scene={SCENE[slug]} text={s.solution.lead} />
       <Band title="How ARKA fixes it." split><Checks items={s.solution.points} /></Band>
-      <Band title="What we build."><Cards label="What we build" items={s.capabilities} /></Band>
-      <Band title="Where it pays off." fog={`svc:${slug}:build`}><Points fog items={s.useCases} /></Band>
+      <Band title="What we build." cross={50}><Cards label="What we build" items={s.capabilities} /></Band>
+      <Band title="Where it pays off." cross={60} fog={`svc:${slug}:build`}><Points fog items={s.useCases} /></Band>
       <Band title="How the build runs." split><Path steps={s.workflow} /></Band>
       {examples.length > 0 && <Band title="Related work."><Rows items={works(examples)} /></Band>}
       <Band title="Questions about this service." split><Faq items={s.faq} /></Band>
       {local.length > 0 && <Band title="Go deeper."><Chips items={guides(local)} /></Band>}
-      <Band title="Pairs well with."><Cards label="Other services" items={SERVICES.filter((x) => x.slug !== slug).map((x) => ({ t: x.name, d: x.card, href: `/services/${x.slug}`, scene: SCENE[x.slug] }))} /></Band>
+      <Band title="Pairs well with." cross={66}><Cards label="Other services" items={SERVICES.filter((x) => x.slug !== slug).map((x) => ({ t: x.name, d: x.card, href: `/services/${x.slug}`, scene: SCENE[x.slug] }))} /></Band>
       <Close />
     </Page>
   );
@@ -80,7 +83,7 @@ export function WorkIndex() {
   return (
     <Page>
       <Hero photo="work" title={["Recent work,", "built and live."]} intro="Real ARKA client builds. Each one is a live site you can visit." crumbs={[["Home", "/"], ["Work", "/work"]]} />
-      <Band title="Selected projects."><Shots /></Band>
+      <Band mirror="work" title="Selected projects."><Shots /></Band>
       <Band title="Industries in the portfolio."><Points items={PROJECTS.map((p) => ({ t: p.sector, d: `${p.name}, ${p.location}`, href: `/work/${p.slug}` }))} /></Band>
       <Band title="How every build runs." split><Path steps={steps} /></Band>
       <Band title="Questions about our work." split><Faq items={workFaq()} /></Band>
@@ -95,11 +98,11 @@ export function CaseStudyPage({ slug }: { slug: string }) {
   return (
     <Page>
       <Hero photo={`case:${slug}`} title={[p.name]} intro={p.summary} note={`${p.sector}, ${p.location}`} crumbs={[["Home", "/"], ["Work", "/work"], [p.name, `/work/${p.slug}`]]} cta={false} />
-      <Band title="The project." lede={p.overview}>
+      <Band mirror={`case:${slug}`} title="The project." lede={p.overview}>
         <Shot slug={slug} name={`Visit ${p.name}`} sub={domain} href={p.url} external alt={`The ${p.name} website, top of the homepage`} />
       </Band>
       <Band title="What we delivered." split><Checks items={p.scope} /></Band>
-      <Band title="Services behind this build.">
+      <Band title="Services behind this build." cross={60}>
         <Cards label="Services behind this build" items={[
           ...["web-development", "digital-marketing"].map((k) => serviceBySlug(k)!).map((sv) => ({ t: sv.name, d: sv.card, href: `/services/${sv.slug}`, scene: SCENE[sv.slug] })),
           ...(CASE_GUIDES[slug] ?? []).map((g) => LOCAL_PAGES.find((l) => l.slug === g)!).filter(Boolean).map((l) => ({ t: l.short, d: l.eyebrow, href: `/${l.slug}`, scene: sceneFor(l.slug, l.service) })),
@@ -118,9 +121,9 @@ export function ProcessIndex() {
   return (
     <Page>
       <Hero photo="process" title={["How it works,", "from first call to launch."]} intro="A clear path: a free call, a written plan and quote, a tested build, then support. You own everything we deliver." crumbs={[["Home", "/"], ["Process", "/process"]]} />
-      <Band title="Four steps, in order." split><Path steps={steps} /></Band>
+      <Band mirror="process" cross={50} title="Four steps, in order." split><Path glass steps={steps} /></Band>
       <Stage scene="plan" text="You see the plan and the price in writing before any work starts." />
-      <Band title="What each build looks like."><Cards label="Builds by service" items={SERVICES.map((s) => ({ t: s.name, d: `${s.workflow.map((w) => w.t).join(", then ")}.`, href: `/services/${s.slug}`, scene: SCENE[s.slug] }))} /></Band>
+      <Band title="What each build looks like." cross={60}><Cards label="Builds by service" items={SERVICES.map((s) => ({ t: s.name, d: `${s.workflow.map((w) => w.t).join(", then ")}.`, href: `/services/${s.slug}`, scene: SCENE[s.slug] }))} /></Band>
       <Band title="Common process questions." split><Faq items={HOME_FAQ} /></Band>
       <Close title="Start with step one." />
     </Page>
@@ -134,8 +137,8 @@ export function ProcessStep({ slug }: { slug: string }) {
   return (
     <Page>
       <Hero photo={`step:${slug}`} title={[`${s.t}.`, "Here is what happens."]} intro={s.d} crumbs={[["Home", "/"], ["Process", "/process"], [s.t, `/process/${s.slug}`]]} />
-      <Band title={`${s.t}, service by service.`}>
-        <Points items={SERVICES.map((sv) => {
+      <Band mirror={`step:${slug}`} cross={62} title={`${s.t}, service by service.`}>
+        <Points fog items={SERVICES.map((sv) => {
           const w = sv.workflow[Math.min(i, sv.workflow.length - 1)];
           return { t: sv.name, d: `${w.t}. ${w.d}`, href: `/services/${sv.slug}` };
         })} />
@@ -153,7 +156,7 @@ export function FaqIndex() {
   return (
     <Page>
       <Hero photo="faq" title={["Questions,", "answered plainly."]} intro="Cost, timing, tools and ownership, plus questions about each service." crumbs={[["Home", "/"], ["Questions", "/faq"]]} />
-      <Band title="The basics." split><Faq items={HOME_FAQ_SHORT} /></Band>
+      <Band mirror="faq" cross={52} title="The basics." split><Faq items={HOME_FAQ_SHORT} /></Band>
       <Band title="Working with ARKA." split><Faq items={HOME_FAQ} /></Band>
       {SERVICES.map((s) => <Band key={s.slug} title={`${s.name}.`} split><Faq items={s.faq} /></Band>)}
       <Close title="Still have a question?" sub="Ask it on a free strategy call. You get a straight answer and a clear next step." />
@@ -166,8 +169,8 @@ export function AboutPage() {
   return (
     <Page>
       <Hero photo="about" title={["The ARKA", "studio."]} intro="An AI consulting company. We help businesses find where AI pays off, then build it, along with the software, sites and growth systems it runs on." crumbs={[["Home", "/"], ["About", "/about"]]} />
-      <Band title="Founder-led, AI-powered." split>
-        <Text>
+      <Band mirror="about" cross={56} title="Founder-led, AI-powered." split>
+        <Text glass>
           <p>ARKA is a founder-led AI consulting company based in the Greater Toronto Area, working with clients worldwide. We help businesses work out where AI pays off, then design and build it, along with the websites and marketing systems around it, and we stay close to every project from first call to launch.</p>
           <p>We combine hands-on experience running a real service business with AI-accelerated production. That means you work directly with the person building your system, and you get senior-level work without the overhead of a traditional agency.</p>
         </Text>
@@ -186,9 +189,11 @@ export function ContactPage() {
   return (
     <Page>
       <Hero photo="contact" title={["Let’s build", "what’s next."]} intro="Tell us what you’re working on. We’ll set up a free strategy call, then send a clear scope and quote." crumbs={[["Home", "/"], ["Contact", "/contact"]]} cta={false} />
-      <section className="n-band n-dark n-contact-band" aria-labelledby="form-h">
+      <Estimator photo="contact" mirror />
+      <section className="n-band n-dark n-contact-band" data-sec="" aria-labelledby="form-h">
+        <div className="n-bg" data-scene=""><Wire jog={[24, 70]} cross={44} /></div>
         <div className="n-wrap n-contact">
-          <div className="gl n-form"><h2 id="form-h">Send a message.</h2><ContactForm /></div>
+          <Glass className="n-form"><h2 id="form-h">Or just write to us.</h2><ContactForm /></Glass>
           <div>
             <div className="n-reach">
               <p>Call or text. It’s the fastest way to book a free strategy call.</p>
@@ -211,7 +216,7 @@ export function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
   return (
     <Page>
       <Hero title={[title]} intro="Draft, last updated November 2026." crumbs={[["Home", "/"], [title, `/${kind}`]]} cta={false} />
-      <section className="n-band"><div className="n-wrap">
+      <section className="n-band" data-sec=""><div className="n-bg" data-scene=""><Wire /></div><div className="n-wrap">
         <Text>
           <p>Draft, pending legal review. This page has not been reviewed by a lawyer and is not final legal terms. Questions: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
           {kind === "privacy" ? <PrivacyContent /> : <TermsContent />}
@@ -228,7 +233,7 @@ export function JournalIndex() {
   return (
     <Page>
       <Hero photo="journal" title={["The ARKA", "journal."]} intro="Plain guides on AI, automation, websites and search for growing businesses." crumbs={[["Home", "/"], ["Journal", "/blog"]]} />
-      <Band title="Latest notes."><Cards label="Latest notes" items={latest.map((p) => ({ t: p.title, d: p.description, href: `/blog/${p.slug}` }))} /></Band>
+      <Band mirror="journal" cross={60} title="Latest notes."><Cards label="Latest notes" items={latest.map((p) => ({ t: p.title, d: p.description, href: `/blog/${p.slug}` }))} /></Band>
       {topics.map((t) => <Band key={t} title={`${t}.`} split><Rows items={POSTS.filter((p) => p.topic === t).map(post)} /></Band>)}
       <Close />
     </Page>
@@ -245,11 +250,11 @@ export function LocalPageHx({ slug }: { slug: string }) {
   return (
     <Page>
       <Hero photo={`local:${slug}`} title={l.title} intro={l.intro} note={l.eyebrow} crumbs={[["Home", "/"], ["Services", "/services"], [l.short, `/${l.slug}`]]} />
-      <Band title="The short answer." split>
-        <Text>{l.answer.map((a) => <p key={a.slice(0, 24)}>{a}</p>)}</Text>
+      <Band mirror={`local:${slug}`} cross={58} title="The short answer." split>
+        <Text glass>{l.answer.map((a) => <p key={a.slice(0, 24)}>{a}</p>)}</Text>
         <div className="n-scene n-words"><Drawing scene={sceneFor(slug, l.service)} /></div>
       </Band>
-      <Band title="What we build."><Cards label="What we build" items={l.build} /></Band>
+      <Band title="What we build." cross={54}><Cards label="What we build" items={l.build} /></Band>
       <Band title="Why local matters."><Points items={l.local} /></Band>
       {projects.length > 0 && <Band title="Related work."><Rows items={works(projects)} /></Band>}
       <Band title="Questions." split><Faq items={l.faq} /></Band>
