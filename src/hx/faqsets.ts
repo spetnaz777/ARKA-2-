@@ -18,7 +18,8 @@ export const caseFaq = (slug: string) => {
   const web = serviceBySlug("web-development")?.faq ?? [];
   const i = Math.max(0, PROJECTS.findIndex((p) => p.slug === slug));
   const n = web.length;
-  return n ? [web[i % n], web[(i + 2) % n], web[(i + 4) % n]].filter((f, k, a) => a.indexOf(f) === k) : [];
+  // two questions about this kind of site, then one general one, rotated per project
+  return [...(PROJECTS[i]?.faq ?? []), ...(n ? [web[i % n]] : [])];
 };
 
 /* related GTA guides for each case study (only slugs that exist are used) */

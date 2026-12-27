@@ -105,14 +105,14 @@ export function CaseStudyPage({ slug }: { slug: string }) {
       <Band mirror={`case:${slug}`} title="The project." lede={p.overview}>
         <Shot slug={slug} name={`Visit ${p.name}`} sub={domain} href={p.url} external alt={`The ${p.name} website, top of the homepage`} />
       </Band>
-      <Band title="What we delivered." split><Checks items={p.scope} /></Band>
+      <Band title="What the site had to do." lede={p.brief} split><Checks items={p.scope} /></Band>
+      <Band title="What we built."><Points items={p.built} /></Band>
       <Band title="Services behind this build." cross={60}>
         <Cards label="Services behind this build" items={[
           ...["web-development", "digital-marketing"].map((k) => serviceBySlug(k)!).map((sv) => ({ t: sv.name, d: sv.card, href: `/services/${sv.slug}`, scene: SCENE[sv.slug] })),
           ...(CASE_GUIDES[slug] ?? []).map((g) => LOCAL_PAGES.find((l) => l.slug === g)!).filter(Boolean).map((l) => ({ t: l.short, d: l.eyebrow, href: `/${l.slug}`, scene: sceneFor(l.slug, l.service) })),
         ]} />
       </Band>
-      <Band title="How the build ran." split><Path steps={steps} /></Band>
       <Band title={`Questions about a build like ${p.name}.`} split><Faq items={caseFaq(slug)} /></Band>
       <Band title="Other projects."><Rows items={works(PROJECTS.filter((x) => x.slug !== slug))} /></Band>
       <Close title="Want something like this?" />
@@ -244,7 +244,7 @@ export function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
       <Hero title={[title]} intro="Draft, last updated November 2026." crumbs={[["Home", "/"], [title, `/${kind}`]]} cta={false} />
       <section className="n-band" data-sec=""><div className="n-bg" data-scene=""><Wire /></div><div className="n-wrap">
         <Text>
-          <p>Draft, pending legal review. This page has not been reviewed by a lawyer and is not final legal terms. Questions: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+          <p>Effective December 27, 2026. Questions: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
           {kind === "privacy" ? <PrivacyContent /> : <TermsContent />}
         </Text>
       </div></section>

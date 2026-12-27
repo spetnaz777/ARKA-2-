@@ -295,6 +295,11 @@ export type Project = {
   summary: string;
   overview: string;
   scope: string[];
+  /** What the site had to do, what was built, and questions about this kind of build.
+      Written from what is visible on the live site; no results are claimed. */
+  brief: string;
+  built: { t: string; d: string }[];
+  faq: { q: string; a: string }[];
   url: string;
   image?: string;
   wave: number; // contour-wave variant
@@ -313,6 +318,18 @@ export const PROJECTS: Project[] = [
     overview:
       "Royal Caspian is a luxury cleaning company serving Toronto and the GTA: estate, house, deep, office and Airbnb cleaning by consultation. ARKA designed and built the website and its search foundations.",
     scope: ["Website design & development", "Service & location page architecture", "Technical & local SEO"],
+    brief:
+      "Royal Caspian sells two very different things: private home care and contract cleaning for businesses. The site had to serve both, in every city the company covers, without sounding like two companies.",
+    built: [
+      { t: "A page for each job and place", d: "85 pages: one per service, separate residential and commercial pages for each city, and pages for Toronto neighbourhoods." },
+      { t: "A quote that starts with one tap", d: "The first question on the homepage is what needs cleaning. The answer carries through to the enquiry form." },
+      { t: "Guides that answer first", d: "15 cleaning guides open with a short answer, then the detail, so people and AI search can both use them." },
+      { t: "Readable without scripts", d: "Every page is delivered as finished HTML, so search engines see the full text straight away." },
+    ],
+    faq: [
+      { q: "Why does a local service company need so many pages?", a: "Because people search for a job in a place, such as office cleaning in Markham. One page per real service and area can answer that properly. A single services page cannot." },
+      { q: "How do you stop city pages from repeating each other?", a: "Each one needs its own content: the business districts, the building types and the questions that apply there. If there is nothing local to say, the page should not exist." },
+    ],
     url: "https://www.royalcaspiancleaning.com",
     wave: 0,
   },
@@ -326,6 +343,18 @@ export const PROJECTS: Project[] = [
     overview:
       "Healexa is a multidisciplinary clinic in North York and Thornhill offering physiotherapy, chiropractic care, therapeutic massage and acupuncture. ARKA designed and built the clinic's website.",
     scope: ["Website design & development", "Service & practitioner pages"],
+    brief:
+      "Patients arrive with a sore back, not a treatment name. The site had to help them recognise their problem, see who would treat them and reach the clinic quickly.",
+    built: [
+      { t: "Therapies in one place", d: "Physiotherapy, chiropractic care, massage and acupuncture are explained together, so patients can compare them." },
+      { t: "The first visit, explained", d: "A step-by-step section shows what happens at an appointment, from arrival to a treatment plan." },
+      { t: "A quiz that points the way", d: "A short body quiz helps visitors work out where to start before they call." },
+      { t: "Calling comes first", d: "Call-to-book buttons stay close at hand, with both clinic numbers listed." },
+    ],
+    faq: [
+      { q: "What should a clinic website show first?", a: "What the clinic treats, where it is and how to book. Practitioner names and what happens at a first visit come next, because they answer the worries that stop people from booking." },
+      { q: "Can a clinic website take bookings online?", a: "Yes, by connecting it to the clinic’s booking system. Where most patients prefer to phone, clear call buttons can work better than a form." },
+    ],
     url: "https://www.drhealexa.com",
     wave: 1,
   },
@@ -337,8 +366,20 @@ export const PROJECTS: Project[] = [
     location: "Toronto & GTA",
     summary: "Personal brand website for a GTA real estate sales representative.",
     overview:
-      "Mehri Noshad is a RE/MAX sales representative serving the Greater Toronto Area. ARKA designed and built her personal brand website.",
+      "Mehri Noshad is a RE/MAX sales representative serving the Greater Toronto Area. ARKA designed and built the personal brand website.",
     scope: ["Website design & development", "Personal brand presentation"],
+    brief:
+      "Real estate clients choose a person before they choose a property. The site had to put the agent first and still give every listing a page worth sharing.",
+    built: [
+      { t: "The agent up front", d: "The name, the brokerage and two clear actions, request listings or book a consultation, fill the first screen." },
+      { t: "A page for each property", d: "Ten property pages carry the size, features and neighbourhood in the same order, so they are easy to compare." },
+      { t: "Showing requests on the listing", d: "Each property page has its own request form, so an enquiry arrives with the address attached." },
+      { t: "Three ways to work together", d: "Buying, selling and investing each have a plain list of what is included." },
+    ],
+    faq: [
+      { q: "Should an agent have a personal website as well as a brokerage page?", a: "It helps. A brokerage page follows the brokerage’s layout and lists many agents. A personal site can explain how one agent works and stays with them if they move." },
+      { q: "Can listings update automatically?", a: "They can be connected to a listing feed where the brokerage and board allow it, or added by hand when the agent prefers to share a selected few." },
+    ],
     url: "https://www.mehrinoshad.ca",
     wave: 2,
   },
@@ -352,6 +393,18 @@ export const PROJECTS: Project[] = [
     overview:
       "Six Side Marketing is a Toronto creative marketing team covering strategy, cinematic content, ads, websites and CRM. ARKA designed and built the team's website.",
     scope: ["Website design & development", "Portfolio & services presentation"],
+    brief:
+      "Six Side Marketing works across film, ads, websites and CRM for several industries. The site had to show that range while letting a realtor or a beauty brand find their own part quickly.",
+    built: [
+      { t: "Two ways in", d: "Visitors can browse by service or by industry, and both routes lead to the same work." },
+      { t: "A home for real estate", d: "Real estate has its own section covering eight services, from listing launches to follow-up." },
+      { t: "A brief instead of a blank box", d: "The real estate form asks for brokerage, project, area, timeline and budget, so the first call starts with facts." },
+      { t: "Work people can watch", d: "The portfolio puts films, reels and photography at the centre of the site." },
+    ],
+    faq: [
+      { q: "Should an agency site be organised by service or by industry?", a: "Both, if the work supports it. Buyers who know what they need look for the service. Buyers who don’t look for someone who understands their industry." },
+      { q: "How do you keep a video-heavy site fast?", a: "Show a still image first and load the video only when it is needed. The page stays quick on a phone and nothing is lost visually." },
+    ],
     url: "https://sixsidemarketing.com",
     wave: 3,
   },
@@ -365,7 +418,19 @@ export const PROJECTS: Project[] = [
     overview:
       "Noctavius Aviation provides private aircraft detailing for jets, turboprops and helicopters in Toronto and across Ontario. ARKA built the website and its brand presentation.",
     scope: ["Website design & development", "Brand presentation", "Regional service pages"],
-    url: "https://noctavius-aviation.vercel.app",
+    brief:
+      "The people who approve aircraft detailing want to know exactly what will be done, with which materials, and where. The site had to answer those questions before the first call.",
+    built: [
+      { t: "Organised the way operators think", d: "117 pages by service, aircraft maker, type of client and location." },
+      { t: "Every surface has a method", d: "Paint, leather, cockpit, galley and brightwork each have their own page explaining the approach." },
+      { t: "Consultation, not a price list", d: "The enquiry asks about the aircraft and where it is based, because each scope is written before booking." },
+      { t: "Built for search from the start", d: "Each page has its own title, structured data and links to related services and locations." },
+    ],
+    faq: [
+      { q: "Is a large website worth it for a specialist business?", a: "It can be when buyers ask detailed questions. Each page should answer one of them. Pages that only repeat the same text with a new keyword do more harm than good." },
+      { q: "Can one owner run two brands on separate websites?", a: "Yes. When the customers and the service are different, separate sites keep each message clear, and one can link to the other where it helps." },
+    ],
+    url: "https://www.noctaviusaviation.com",
     wave: 4,
   },
 ];

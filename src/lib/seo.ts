@@ -347,11 +347,11 @@ export const ROUTES: Meta[] = [
     extra: [faqPage(FAQ_ALL)],
     sitemap: { priority: "0.7", changefreq: "monthly" },
   }),
-  page("/privacy", "Privacy Policy (Draft) | ARKA AI Consulting", "How ARKA handles information submitted through this website, including the contact form. Draft pending legal review.", og("home"), {
+  page("/privacy", "Privacy Policy | ARKA AI Consulting", "What ARKA collects through this website, why, who processes it, how long it is kept, and how to see, correct or delete your information.", og("home"), {
     crumbs: [["Home", "/"], ["Privacy", "/privacy"]],
     sitemap: { priority: "0.2", changefreq: "yearly" },
   }),
-  page("/terms", "Terms of Use (Draft) | ARKA AI Consulting", "Terms for using the ARKA website: acceptable use, no-advice notice, intellectual property, external links and liability. Draft pending legal review.", og("home"), {
+  page("/terms", "Terms of Use | ARKA AI Consulting", "Terms for using the ARKA website: acceptable use, no-advice notice, intellectual property, external links, liability and governing law.", og("home"), {
     crumbs: [["Home", "/"], ["Terms", "/terms"]],
     sitemap: { priority: "0.2", changefreq: "yearly" },
   }),
