@@ -627,7 +627,7 @@ html.gate-quiet .n .n-hero__copy { opacity: 0; }
 /* One circle far below the frame. Its spokes hold the apps, and turning it is a single angle
    that every app reads. */
 .aw { position: relative; isolation: isolate; }
-.aw__hero { --p: min(94vw, 500px); --top: 306px; --step: 13.5deg; --spring: cubic-bezier(.3, 1.2, .4, 1); position: relative; isolation: isolate; container-type: inline-size; overflow: hidden; overflow: clip; display: grid; min-height: max(100svh, calc(var(--top) + var(--p) + 226px)); touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.aw__hero { --p: min(86vw, 500px); --top: 272px; --step: 13.5deg; --spring: cubic-bezier(.3, 1.2, .4, 1); position: relative; isolation: isolate; container-type: inline-size; overflow: hidden; overflow: clip; display: grid; min-height: max(100svh, calc(var(--top) + var(--p) + 226px)); touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .aw__bg { z-index: -2; background: var(--bg); }
 .aw__bg .n-photo__img { opacity: 0; transition: opacity .9s ease; }
 .aw__bg .n-photo__img[data-on] { opacity: 1; }
@@ -645,7 +645,7 @@ html[data-t="light"] .aw__word { color: rgba(255, 255, 255, .86); }
 .aw__float, .aw__item picture { display: block; width: 100%; height: 100%; }
 .aw__item img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; filter: drop-shadow(0 26px 24px rgba(3, 20, 11, .34)); transform: rotate(calc(var(--at) * 20deg + var(--drag, 0deg) * .8)); }
 .aw__hero[data-dragging], .aw__hero[data-dragging] .aw__item { cursor: grabbing; }
-.aw__in { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; padding-block: 92px calc(env(safe-area-inset-bottom, 0px) + 88px); pointer-events: none; }
+.aw__in { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; padding-block: 60px calc(env(safe-area-inset-bottom, 0px) + 88px); pointer-events: none; }
 .aw__stack { display: grid; } .aw__stack > div { grid-area: 1 / 1; visibility: hidden; opacity: 0; } .aw__stack > div[data-on] { visibility: visible; opacity: 1; }
 .aw__copy h3 { max-width: 13ch; font-size: clamp(2.1rem, 9.4vw, 2.8rem); font-weight: 250; line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
 .aw__copy p { max-width: 34ch; margin-top: 14px; font-size: 1.02rem; line-height: 1.42; color: var(--soft2); text-wrap: pretty; }
@@ -673,6 +673,7 @@ html[data-t="light"] .aw__word { color: rgba(255, 255, 255, .86); }
   .aw__points { padding-block: 56px 130px; } .aw__points .n-points { grid-template-columns: repeat(4, 1fr); gap: 34px; }
   .aw__points .n-points h3 { font-size: 1.6rem; }
 }
+@media (max-width: 350px) { .aw__act > div { grid-template-columns: 1fr; } .aw__hero { min-height: calc(var(--top) + var(--p) + 296px); } }
 @media (hover: hover) { .aw__item:not([data-front]):hover { scale: .54; } .aw__pick button:hover img { translate: 0 -2px; } }
 @media (prefers-reduced-motion: no-preference) {
   .aw__spoke, .aw__item img { transition: transform 1s var(--spring); } .aw__item { transition: scale 1s var(--spring); }
