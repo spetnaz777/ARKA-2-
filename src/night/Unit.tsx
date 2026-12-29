@@ -20,7 +20,7 @@ vec2 u=v+(c-k)*z*vec2(.0725,.0500);u=clamp(u,.004,.996);return texture2D(t,(c+u)
 void main(){vec2 k=p*(G-1.);vec2 b=min(floor(k),G-2.);vec2 f=smoothstep(.12,.88,k-b);
 gl_FragColor=mix(mix(one(b,k),one(b+vec2(1.,0.),k),f.x),mix(one(b+vec2(0.,1.),k),one(b+1.,k),f.x),f.y);}`;
 
-function start(canvas: HTMLCanvasElement, img: ImageBitmap) {
+function start(canvas: HTMLCanvasElement, w: number, h: number) {
   const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: "low-power" });
   if (!gl) return null;
   const sh = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
@@ -32,11 +32,12 @@ function start(canvas: HTMLCanvasElement, img: ImageBitmap) {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, "a"); gl.vertexAttribPointer(gl.getAttribLocation(pr, "a"), 2, gl.FLOAT, false, 0, 0);
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
   for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
   const at = gl.getUniformLocation(pr, "p");
-  return (x: number, y: number) => { gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(at, x, y); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  return { put: (strip: ImageBitmap, y: number) => gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, gl.RGBA, gl.UNSIGNED_BYTE, strip), draw: (x: number, y: number) => { gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(at, x, y); gl.drawArrays(gl.TRIANGLES, 0, 3); } };
 }
+const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
 
 export function Unit() {
   const stage = useRef<HTMLDivElement>(null);
@@ -45,7 +46,7 @@ export function Unit() {
     const el = stage.current!;
     const canvas = el.querySelector("canvas")!, head = el.querySelector<HTMLElement>(".u-head")!, bot = el.querySelector<HTMLElement>(".u-bot")!;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let draw: ReturnType<typeof start> = null;
+    let draw: ((x: number, y: number) => void) | null = null;
     let raf = 0, on = false, last = 0, dead = false, seen = 0;
     // 0 to 1 across the poses; .5,.55 looks straight out
     let x = 0.5, y = 0.55, tx = 0.5, ty = 0.55;
@@ -72,8 +73,8 @@ export function Unit() {
       seen = performance.now();
       go();
     };
-    const move = (e: PointerEvent) => { if (e.pointerType === "mouse") look(e.clientX, e.clientY); };
-    const touch = (e: TouchEvent) => { const t = e.touches[0]; if (t) look(t.clientX, t.clientY); };
+    const move = (e: PointerEvent) => { if (on && e.pointerType === "mouse") look(e.clientX, e.clientY); };
+    const touch = (e: TouchEvent) => { const t = e.touches[0]; if (on && t) look(t.clientX, t.clientY); };
     // with no pointer on it, the head follows the page: it looks up as you arrive and down as you leave
     const scroll = () => {
       if (!on || performance.now() - seen < 1200) return;
@@ -84,18 +85,32 @@ export function Unit() {
     };
     const size = () => { const d = Math.min(2, window.devicePixelRatio || 1); canvas.width = Math.round(canvas.offsetWidth * d); canvas.height = Math.round(canvas.offsetHeight * d); go(); };
     const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) { scroll(); go(); } });
-    const near = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      near.disconnect();
-      // unpacked off the main thread, so scrolling never waits for it
-      fetch(`/media/unit/heads-${window.innerWidth < 900 ? 1980 : 3432}.webp`).then((r) => r.blob()).then((b) => createImageBitmap(b, { premultiplyAlpha: "premultiply", colorSpaceConversion: "none" })).then((img) => {
-        if (dead) return;
-        draw = start(canvas, img);
-        img.close();
-        if (!draw) return;
-        size(); draw(x, y); setLive(true); go();
-      }).catch(() => {});
-    }, { rootMargin: "1200px 0px" });
+    // Unpacked off the main thread, then handed to the graphics chip one row of poses per frame:
+    // the whole sheet at once froze the page for a quarter of a second on big screens.
+    const load = async () => {
+      const blob = await (await fetch(`/media/unit/heads-${window.innerWidth < 900 ? 1980 : 3432}.webp`)).blob();
+      const o: ImageBitmapOptions = { premultiplyAlpha: "premultiply", colorSpaceConversion: "none" };
+      const img = await createImageBitmap(blob, o);
+      const u = dead ? null : start(canvas, img.width, img.height);
+      const row = Math.ceil(img.height / ROWS);
+      for (let y = 0; u && !dead && y < img.height; y += row) {
+        const strip = await createImageBitmap(img, 0, y, img.width, Math.min(row, img.height - y), o);
+        await frame();
+        u.put(strip, y);
+        strip.close();
+      }
+      img.close();
+      if (dead || !u) return;
+      draw = u.draw;
+      size(); draw(x, y); setLive(true); go();
+    };
+    // a phone may take the graphics memory back while the page is in the background: show the
+    // still at once, and wake the live head again when it is returned
+    const lost = (e: Event) => { e.preventDefault(); draw = null; setLive(false); };
+    const back = () => { load().catch(() => {}); };
+    canvas.addEventListener("webglcontextlost", lost);
+    canvas.addEventListener("webglcontextrestored", back);
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); back(); } }, { rootMargin: "1200px 0px" });
     near.observe(el); io.observe(el);
     const ro = new ResizeObserver(size);
     ro.observe(canvas);
@@ -104,7 +119,7 @@ export function Unit() {
     window.addEventListener("touchmove", touch, { passive: true });
     window.addEventListener("scroll", scroll, { passive: true });
     return () => {
-      dead = true; near.disconnect(); io.disconnect(); ro.disconnect(); cancelAnimationFrame(raf);
+      dead = true; canvas.removeEventListener("webglcontextlost", lost); canvas.removeEventListener("webglcontextrestored", back); near.disconnect(); io.disconnect(); ro.disconnect(); cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", move); window.removeEventListener("touchstart", touch); window.removeEventListener("touchmove", touch); window.removeEventListener("scroll", scroll);
     };
   }, []);
@@ -114,7 +129,7 @@ export function Unit() {
       <div className="n-wrap">
         <div ref={stage} className={`u${live ? " is-live" : ""}`} role="img" aria-label="The ARKA unit, a robot with a mirrored face that turns to look at you">
           <div className="u-bot">
-            <img className="u-body" src="/media/unit/body-960.webp" srcSet="/media/unit/body-960.webp 960w, /media/unit/body-1700.webp 1700w" sizes="(max-width: 899px) 135vw, 860px" alt="" width={1700} height={1180} loading="lazy" decoding="async" />
+            <img className="u-body" src="/media/unit/body-960.webp" srcSet="/media/unit/body-960.webp 960w, /media/unit/body-1700.webp 1700w" sizes="(max-width: 599px) 135vw, (max-width: 899px) 860px, min(max(820px, 66vw), 114vh)" alt="" width={1700} height={1180} loading="lazy" decoding="async" />
             <span className="u-head"><img src="/media/unit/head-still.webp" alt="" width={312} height={376} loading="lazy" decoding="async" /><canvas /></span>
           </div>
         </div>

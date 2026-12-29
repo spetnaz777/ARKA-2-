@@ -13,6 +13,7 @@ html.gate-open #agate{display:block}
 #agate{--H:100vh;--D:2600px;--hz:.6;--pw:260px;--ph:72px;--pk:.3;--e:cubic-bezier(.16,1,.3,1);position:fixed;inset:0;z-index:2147483000;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;outline:0;background:#000;color:#f5f5f7;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 @supports (height:100dvh){#agate{--H:100dvh}}
 @media (max-width:900px){#agate{--D:1500px;--pw:212px;--ph:60px}}
+@media (min-width:1800px) and (min-height:900px){#agate{--k:max(1px,min(.049vw,.0825vh));--D:max(2600px,min(135vw,250vh));--pw:calc(260*var(--k));--ph:calc(72*var(--k))}#agate .ag-word{width:calc(420*var(--k))}#agate .ag-tag{font-size:calc(15*var(--k));line-height:1.47}#agate .ag-label{font-size:calc(16*var(--k))}}
 #agate::backdrop{background:transparent}
 #agate *,#agate *::before,#agate *::after{box-sizing:border-box}
 /* the scene: drawn once full screen, and again inside the lens */

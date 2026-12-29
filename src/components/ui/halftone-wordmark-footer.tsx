@@ -307,13 +307,15 @@ export default function HalftoneWordmarkFooter({
 
       h = Math.max(1, Math.round(root.getBoundingClientRect().height))
       if (!o.centered) baseline = h + cap * Math.max(0, Math.min(0.6, o.crop))
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      // very wide screens: keep the canvas under about 4000 real pixels across
+      dpr = Math.min(window.devicePixelRatio || 1, 2, Math.max(1, 4000 / w))
       canvas.width = Math.round(w * dpr)
       canvas.height = Math.round(h * dpr)
 
       // Set the word once on a 1x mask, then sample it into dots. Only the strip of rows the
       // letters cover is drawn, read back and sampled, not the whole band.
-      const gap = Math.max(3, o.dotGap)
+      // past a full-HD screen the dots grow with the word, so it stays a halftone and costs the same
+      const gap = Math.max(3, o.dotGap, Math.round(w / 320))
       const cols = Math.ceil(w / gap)
       const gy0 = Math.max(0, Math.floor((baseline - cap) / gap) - 1)
       const gy1 = Math.min(Math.ceil(h / gap), Math.ceil((baseline + desc) / gap) + 1)
@@ -362,7 +364,7 @@ export default function HalftoneWordmarkFooter({
       ctx.fillStyle = o.colors.background
       ctx.fillRect(0, 0, w, h)
 
-      const r = o.interactive && !reduced ? Math.max(0, o.radius) : 0
+      const r = o.interactive && !reduced ? Math.max(0, o.radius, w / 19.2) : 0
       const ringAge = ring.t < 0 ? 1e9 : now - ring.t
       const ringR = ringAge * 0.9
       let moving = false
@@ -503,8 +505,7 @@ export default function HalftoneWordmarkFooter({
           if (!alive || laid) return
           laid = true
           layout()
-          draw(performance.now())
-          wake()
+          requestAnimationFrame((t) => { if (alive) { draw(t); wake() } })
         }
         if ("requestIdleCallback" in window) window.requestIdleCallback(go, { timeout: 700 })
         else setTimeout(go, 60)

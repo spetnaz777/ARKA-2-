@@ -15,12 +15,13 @@ export function Circuit({ title = "An n8n system we built.", lede = "Seven workf
   const [on, setOn] = useState(0);
   const board = useRef<HTMLDivElement>(null);
   const held = useRef(false);
+  const reading = useRef(false);
   useEffect(() => {
     if (!window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)").matches) return;
     let t = 0;
     const io = new IntersectionObserver(([e]) => {
       window.clearInterval(t);
-      if (e.isIntersecting) t = window.setInterval(() => { if (!held.current) setOn((n) => (n + 1) % FLOWS.length); }, 3400);
+      if (e.isIntersecting) t = window.setInterval(() => { if (!held.current && !reading.current) setOn((n) => (n + 1) % FLOWS.length); }, 3400);
     }, { threshold: 0.5 });
     io.observe(board.current!);
     return () => { io.disconnect(); window.clearInterval(t); };
@@ -38,7 +39,7 @@ export function Circuit({ title = "An n8n system we built.", lede = "Seven workf
       <div className="n-bg" data-scene=""><span className="n-grid" /><Wire jog={[26, 70]} /></div>
       <div className="n-wrap n-band__in">
         <Head id="n8n-h" title={title} lede={lede} />
-        <div ref={board} className="c-board">
+        <div ref={board} className="c-board" onPointerEnter={() => (reading.current = true)} onPointerLeave={() => (reading.current = false)} onFocus={() => (reading.current = true)} onBlur={() => (reading.current = false)}>
           <span className="c-plate" aria-hidden="true"><i /></span>
           <svg className="c-wires" viewBox="0 0 1200 380" aria-hidden="true">
             {WIRES.map((d, i) => <path key={d} d={d} />)}

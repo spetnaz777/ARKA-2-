@@ -109,3 +109,13 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 .t-swap *, .t-swap *::before, .t-swap *::after { transition: none !important; } .t-swap::view-transition-old(root), .t-swap::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 .b-crumbs a, nav[aria-label] a { min-width: 44px; }
+
+/* big monitors: the page grows with the window, the line of text keeps its length */
+@media (min-width: 1800px) and (min-height: 900px) {
+  html { font-size: max(100%, min(.78vw, 1.32vh, 26px)); } body { font-size: 1.125rem; }
+  article { max-width: 50rem; padding: 3.125rem 1.25rem 8rem; }
+  .b-top { width: calc(max(85rem, min(58vw, 118rem)) - 11.25rem); height: 4rem; padding: 0 .5625rem 0 1.75rem; } .b-brand { font-size: 1.125rem; } .b-nav { font-size: 1.0625rem; } .b-nav a { padding: 0 1.0625rem; } .b-top .b-cta { min-height: 2.875rem; padding: 0 1.25rem; font-size: 1rem; }
+  .b-hero::before { width: min(max(150vw, 2100px), 330svh); }
+  .b-crumbs, .b-meta, article table, .b-mono { font-size: 1rem; }
+  .b-foot__row { max-width: calc(max(85rem, min(58vw, 118rem)) - 6rem); } .b-foot__mark { font-size: 1.625rem; }
+}

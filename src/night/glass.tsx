@@ -23,7 +23,7 @@ function field(w: number, h: number, r: number, bz: number) {
   const W = Math.max(8, Math.round(w * k)), H = Math.max(8, Math.round(h * k));
   const c = document.createElement("canvas");
   c.width = W; c.height = H;
-  const x = c.getContext("2d");
+  const x = c.getContext("2d", { willReadFrequently: true }); // stays in memory: reading back from the GPU stalls the page
   if (!x) return "";
   const im = x.createImageData(W, H), p = im.data;
   const hw = w / 2, hh = h / 2;

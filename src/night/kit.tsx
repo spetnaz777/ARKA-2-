@@ -333,17 +333,20 @@ function Header() {
     if (main) main.inert = true;
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); btn.current?.focus(); } };
     document.addEventListener("keydown", key);
-    return () => { document.body.style.overflow = prev; document.documentElement.style.overflow = ""; if (main) main.inert = false; document.removeEventListener("keydown", key); };
+    // turning a tablet sideways brings the full header back: never leave the page locked behind it
+    const wide = window.matchMedia("(min-width: 1040px)");
+    const shut = () => { if (wide.matches) setOpen(false); };
+    wide.addEventListener("change", shut);
+    return () => { wide.removeEventListener("change", shut); document.body.style.overflow = prev; document.documentElement.style.overflow = ""; if (main) main.inert = false; document.removeEventListener("keydown", key); };
   }, [open]);
 
   // on phones the header leaves while you read down and returns the moment you scroll up
   const [away, setAway] = useState(false);
   useEffect(() => {
-    if (!window.matchMedia("(max-width: 1023px)").matches) return;
     let last = window.scrollY, turn = last, down = false;
     const on = () => {
       const y = Math.max(0, window.scrollY);
-      if (y === last) return;
+      if (y === last || window.innerWidth > 1023) return;
       if (y > last !== down) { down = y > last; turn = last; }
       if (y < 160) setAway(false);
       else if (down && y - turn > 48) setAway(true);

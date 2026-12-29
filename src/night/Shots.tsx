@@ -9,7 +9,7 @@ export function Shot({ slug, name, sub, href, external, alt = "" }: { slug: stri
       <picture>
         <source media="(max-width: 599px)" type="image/avif" srcSet={`${b}-mobile-780.avif`} width={780} height={1688} />
         <source media="(max-width: 599px)" srcSet={`${b}-mobile-780.webp`} width={780} height={1688} />
-        <source type="image/avif" srcSet={`${b}-tall-800.avif 800w, ${b}-tall-1440.avif 1440w, ${b}-tall-2160.avif 2160w`} sizes="(max-width: 1360px) 94vw, 1264px" />
+        <source type="image/avif" srcSet={`${b}-tall-800.avif 800w, ${b}-tall-1440.avif 1440w, ${b}-tall-2160.avif 2160w`} sizes="(max-width: 1360px) 94vw, (max-width: 1800px) 1264px, 58vw" />
         <img src={`${b}-tall-1440.webp`} alt={alt} width={1440} height={2600} loading="lazy" decoding="async" />
       </picture>
       <span className="lq lq-thick n-shot__c"><span><b>{name}</b><small>{sub}</small></span>
