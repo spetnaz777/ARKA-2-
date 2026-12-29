@@ -356,6 +356,32 @@ html[data-t="light"] .n-stack .lq { --tint: rgba(250, 251, 254, .82); }
 .d-scenes { position: relative; } .d-scenes::before { content: ""; position: absolute; left: -10px; right: calc(var(--rx) - var(--wl)); top: 52%; height: 1px; background: var(--wire); }
 .d-scenes img { width: 100%; height: 100%; object-fit: cover; } .d-scenes.is-ui picture { display: block; height: 100%; } .d-scenes.is-ui img { object-position: bottom; }
 
+/* ── The forest behind the Caspian apps ───────────────────
+   Two screens of forest that stay put while the apps pass. Between and over them lie painted
+   fades in the page's own colour, so it turns into fog and pines stand in it, in both themes. */
+.fw { position: relative; isolation: isolate; padding-top: 38svh; color: var(--fg); view-timeline: --fw block; color-scheme: dark;
+  --bg: #14251c; --fg: #f8faf6; --soft: #e2eae3; --soft2: #edf3ee; --line: rgba(236, 246, 238, .26); --acc: #f0dba8; --sh: 10, 21, 16; --card: #1a2a22;
+  --glass: rgba(16, 32, 24, .5); --glass-s: rgba(16, 32, 24, .34); --glass-hi: rgba(255, 255, 255, .15); --rim: 255, 255, 255; --edge: rgba(255, 255, 255, .16); --drop: rgba(2, 8, 5, .75);
+  --wire: rgba(232, 221, 184, .5); --wire-hi: #f0dba8; --fill: rgba(255, 255, 255, .1); --fill-ln: rgba(255, 255, 255, .24);
+  --solid: radial-gradient(110% 120% at 18% -30%, #fff8e4, transparent 55%), linear-gradient(165deg, #fbeec9, #e8cc89 50%, #d9b768); --on-solid: #1c1704; }
+.fw__bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; overflow: clip; pointer-events: none; background: var(--bg); }
+.fw__bg i { position: absolute; display: block; }
+.fw__view { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; } .fw__view + .fw__in + .fw__view { margin-top: -100vh; margin-top: -100lvh; }
+.fw__view i { inset: -8% -5%; background: center / cover no-repeat; }
+.fw-far { background-image: image-set(url("/media/caspian-forest/far-tall.avif") type("image/avif")) !important; }
+.fw__view:first-child::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--sh), .34), rgba(var(--sh), .5) 60%, rgba(var(--sh), .62)); }
+.fw-near { background-image: image-set(url("/media/caspian-forest/near-tall.avif") type("image/avif"), url("/media/caspian-forest/near-tall.webp") type("image/webp")) !important; transform-origin: 50% 30%; -webkit-mask-image: linear-gradient(180deg, transparent 2%, #000 26%); mask-image: linear-gradient(180deg, transparent 2%, #000 26%); }
+.fw__view .fw-mist { inset: 14% -40% auto; height: 60%; background: url("/media/caspian-forest/mist.webp") 0 0 / auto 100% repeat-x; opacity: .5; } .fw__view .fw-low { inset: 50% -40% auto; opacity: .3; }
+.fw-soft { background-image: url("/media/caspian-forest/soft-tall.webp") !important; opacity: .3; }
+.fw__in, .fw__out { left: 0; right: 0; }
+.fw { --fog: 6, 14, 10; } html[data-t="light"] .fw { --fog: 176, 197, 184; }
+.fw__in { top: 0; height: 74svh; background: linear-gradient(180deg, rgb(var(--page)) 5%, rgba(var(--page), .9) 18%, rgba(var(--page), 0) 62%), linear-gradient(180deg, rgb(var(--fog)) 12%, rgba(var(--fog), .82) 34%, rgba(var(--fog), .45) 56%, rgba(var(--fog), .14) 78%, rgba(var(--fog), 0)); }
+.fw__bg .fw__top { height: 40svh; background: linear-gradient(180deg, rgb(var(--page)) 5%, rgba(var(--page), .7) 34%, rgba(var(--page), .24) 68%, rgba(var(--page), 0)); }
+.fw__out { bottom: 0; height: 70svh; background: linear-gradient(0deg, rgb(var(--page)) 5%, rgba(var(--page), .9) 20%, rgba(var(--page), 0) 66%), linear-gradient(0deg, rgb(var(--fog)) 14%, rgba(var(--fog), .8) 36%, rgba(var(--fog), .4) 60%, rgba(var(--fog), .12) 82%, rgba(var(--fog), 0)); }
+.fw > .n-band:last-child { padding-bottom: 62svh; }
+.fw .gx__lens { background: #22392e url("/media/caspian-forest/soft.webp") 50% 20% / cover; }
+.fw__bg[data-lazy] i:not(.fw__in):not(.fw__out) { background-image: none !important; }
+
 /* ── The estimator ─────────────────────────────────────── */
 .e { display: grid; gap: 26px; padding: 22px 18px 20px; scroll-margin-top: 100px; }
 .e-rail { display: grid; grid-template-columns: repeat(5, 1fr); }
@@ -396,6 +422,10 @@ html[data-t="light"] .n-stack .lq { --tint: rgba(250, 251, 254, .82); }
   .n-faq { padding: 12px 34px; }
 }
 @media (min-aspect-ratio: 1/1) { .n-photo__img { background-image: var(--mid); } }
+@media (min-aspect-ratio: 4/5) {
+  .fw-far { background-image: image-set(url("/media/caspian-forest/far.avif") type("image/avif")) !important; } .fw-soft { background-image: url("/media/caspian-forest/soft.webp") !important; }
+  .fw-near { background-image: image-set(url("/media/caspian-forest/near.avif") type("image/avif"), url("/media/caspian-forest/near.webp") type("image/webp")) !important; }
+}
 @media (min-width: 1500px), (min-width: 1000px) and (min-resolution: 1.5dppx) { .n-photo__img { background-image: var(--big); } }
 @media (min-width: 900px) {
   .n-hero .n-photo::after { background: linear-gradient(90deg, rgba(var(--sh), .76), rgba(var(--sh), .46) 48%, transparent 82%), linear-gradient(180deg, rgba(var(--sh), .4), rgba(var(--sh), .1) 30%, rgba(var(--sh), .24) 60%, rgba(var(--sh), .74)); }
@@ -542,6 +572,13 @@ html.gate-quiet .n .n-hero__copy { opacity: 0; }
     .n-shot img { animation: n-browse linear both; animation-timeline: view(); animation-range: entry 70% cover 100%; }
     @keyframes n-grow { from { transform: scaleY(0); } }
     @keyframes n-step { from { opacity: .3; transform: translate3d(14px, 0, 0); } }
+    /* the forest: pines rise out of the fog, then you walk in; the further, the calmer */
+    @keyframes fw-far { from { transform: translate3d(0, 5%, 0); } to { transform: translate3d(0, -5%, 0); } }
+    @keyframes fw-near { from { transform: translate3d(0, 34%, 0); } 24% { transform: translate3d(0, 2%, 0) scale(1.01); } to { transform: translate3d(0, -4%, 0) scale(1.16); } }
+    @keyframes fw-mist { from { transform: translate3d(14%, 0, 0); } to { transform: translate3d(-14%, 0, 0); } }
+    @keyframes fw-soft { 0%, 40% { opacity: 0; } 62%, 100% { opacity: .82; } }
+    .fw__view i { animation: fw-far linear both; animation-timeline: --fw; animation-range: cover; }
+    .fw__view .fw-near { animation-name: fw-near; } .fw__view .fw-mist { animation-name: fw-mist; } .fw__view .fw-low { animation-direction: reverse; } .fw__view .fw-soft { animation-name: fw-soft; }
     .n-path { view-timeline: --path block; }
     .n-path::after { animation: n-grow linear both; animation-timeline: --path; animation-range: cover 24% cover 74%; }
     .n-path li > :is(h3, p) { animation: n-step linear both; animation-timeline: view(); animation-range: entry 60% cover 38%; }

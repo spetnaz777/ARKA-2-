@@ -83,7 +83,7 @@ function usePointerLight() {
 /** Loads each photo band shortly before it is reached. */
 function useNear(key: string) {
   useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>(".n-photo[data-lazy]");
+    const els = document.querySelectorAll<HTMLElement>(".n-photo[data-lazy], .fw__bg[data-lazy]");
     const show = (n: Element) => n.removeAttribute("data-lazy");
     if (!("IntersectionObserver" in window)) { els.forEach(show); return; }
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: "900px 0px" });

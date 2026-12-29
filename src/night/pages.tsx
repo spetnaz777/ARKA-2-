@@ -13,7 +13,7 @@ import { Drawing, type SceneName } from "./Drawing";
 import { Estimator } from "./Estimator";
 import { Glass } from "./glass";
 import { Band, Cards, Checks, Chips, Close, Faq, Hero, Page, Path, Points, Rows, Stage, Text } from "./kit";
-import { AppBand } from "./AppBand";
+import { AppBand, CaspianForest } from "./AppBand";
 import { Shot, Shots } from "./Shots";
 import { Wire } from "./Wire";
 
@@ -131,7 +131,7 @@ export function BuildPage({ slug }: { slug: string }) {
   return (
     <Page>
       <Hero title={[b.name]} intro={b.intro} crumbs={[["Home", "/"], ["Work", "/work"], [b.short, `/work/${slug}`]]} />
-      {n8n ? <Circuit title="Seven workflows, one system." lede="Each one has a single job and passes its work to the next. Pick one to see what it does." more={false} /> : <AppBand app={APPS.find((a) => a.slug === slug)!} page />}
+      {n8n ? <Circuit title="Seven workflows, one system." lede="Each one has a single job and passes its work to the next. Pick one to see what it does." more={false} /> : slug.startsWith("caspian") ? <CaspianForest><AppBand app={APPS.find((a) => a.slug === slug)!} page /></CaspianForest> : <AppBand app={APPS.find((a) => a.slug === slug)!} page />}
       {n8n && <Band title="How it stays in line."><Points items={FLOW_RULES} /></Band>}
       <Band title="How every build runs." split><Path steps={steps} /></Band>
       <Band title="Related services."><Cards label="Related services" items={[
