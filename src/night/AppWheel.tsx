@@ -3,7 +3,8 @@
    "Product Wheel Hero" by @lousens on 21st.dev. Styles: night.css, "The app wheel". */
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import { APPS } from "../content/builds";
-import { Points, photoVars } from "./kit";
+import { Points } from "./kit";
+import { photoVars } from "./photo";
 import { Wire } from "./Wire";
 
 /** One word, one forest and one sentence each. */

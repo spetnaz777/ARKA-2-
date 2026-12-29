@@ -93,3 +93,7 @@ Portfolio screenshots (public/media/shots/*-desktop.webp) are captures of ARKA's
 ## Apps (public/media/apps)
 
 Phone pictures rendered by ARKA from its own app screens: Nordy (opening screen and focus artwork), Caspian CRM and Caspian Quote (sample data only). The wheel they sit on is adapted from "Product Wheel Hero" by @lousens, 21st.dev.
+
+## Machined parts (public/media/metal)
+
+Drawn by ARKA in SVG. The barcode is Code 39 for ARKALEGION.COM and the raised dots are braille for ARKA.

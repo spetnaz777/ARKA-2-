@@ -696,6 +696,63 @@ html[data-t="light"] .aw__word { color: rgba(255, 255, 255, .86); }
 @media (prefers-reduced-motion: reduce) { .aw__bg .n-photo__img { transition: none; } }
 @media (orientation: landscape) and (max-height: 500px) { .aw__hero { --p: 330px; --top: 64px; min-height: 440px; } .aw__stage { left: 66%; } .aw__word, .aw__item:not([data-front]) { display: none; } .aw__in { padding-block: 76px 22px; } .aw__copy h3 { font-size: 1.9rem; } .aw__copy p { max-width: 27ch; } .aw__foot { gap: 8px; justify-items: start; } .aw__act { width: 340px; } .aw__act a { min-height: 48px; } }
 
+/* ── Machined parts ────────────────────────────────────── */
+/* The metal is a picture per theme; the light, the dial and the views are live layers on it. */
+.hw { position: relative; pointer-events: none; } .hw > * { position: absolute; }
+.hw-plate { inset: 0; background: var(--m-dark) center / 100% 100% no-repeat; } html[data-t="light"] .hw-plate { background-image: var(--m-light); } .hw[data-lazy] :is(.hw-plate, .hw-hole i), .cap__lens[data-lazy] i { background-image: none !important; }
+.hw--console { --m-dark: url("/media/metal/console-dark.webp"); --m-light: url("/media/metal/console-light.webp"); aspect-ratio: 1280 / 940; width: calc(100% + 24px); margin: 4px -12px 34px; } .hw--console .hw-plate { -webkit-mask: linear-gradient(0deg, transparent 1%, #000 11%), linear-gradient(90deg, transparent, #000 7%); mask: linear-gradient(0deg, transparent 1%, #000 11%), linear-gradient(90deg, transparent, #000 7%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.hw-hole { left: 68.7%; top: 63.5%; width: 16.7%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; } .hw-hole::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 10px 22px rgba(0, 0, 0, .75), inset 0 0 0 1px rgba(0, 0, 0, .5); }
+.hw-hole i { position: absolute; inset: -14% 0; background: var(--mid) 47% 62% / auto 118% no-repeat; filter: saturate(1.15) contrast(1.1); }
+.hw-dial { left: 14.85%; top: 17.05%; width: 17.5%; aspect-ratio: 1; } .hw-dial i { position: absolute; inset: 0; transform: rotate(130deg); }
+.hw-dial i::before { content: ""; position: absolute; left: 50%; top: 5%; width: 3px; height: 15%; margin-left: -1.5px; border-radius: 2px; background: #fff; box-shadow: 0 0 10px 1px var(--lamp); }
+.hw-tube { left: 87.75%; top: 21.7%; width: 1.25%; height: 25%; border-radius: 99px; overflow: hidden; background: rgba(255, 255, 255, .1); } .hw-tube i { position: absolute; inset: 0; border-radius: 99px; background: #fff; }
+.hw-glow { left: 80%; top: 12%; width: 16.8%; height: 44%; background: radial-gradient(closest-side, rgba(223, 231, 255, .62), rgba(223, 231, 255, .16) 46%, transparent); } html[data-t="light"] .hw-glow { background: radial-gradient(closest-side, rgba(169, 189, 240, .8), rgba(169, 189, 240, .2) 46%, transparent); }
+.hw--edge { --m-dark: url("/media/metal/edge-dark.webp"); --m-light: url("/media/metal/edge-light.webp"); position: absolute; z-index: 0; right: 0; top: 0; width: 262px; aspect-ratio: 1240 / 600; }
+.n-band--plate { overflow-x: clip; padding-top: 158px !important; }
+.hw--name { --m-dark: url("/media/metal/name-dark.webp"); --m-light: url("/media/metal/name-light.webp"); width: min(100%, 360px); aspect-ratio: 1080 / 380; margin: 14px 0 0 -13px; }
+/* the n8n board is bolted to a plate of its own */
+.c-plate { position: absolute; inset: -22px -12px; clip-path: polygon(26px 0, calc(100% - 26px) 0, 100% 26px, 100% calc(100% - 26px), calc(100% - 26px) 100%, 26px 100%, 0 calc(100% - 26px), 0 26px); background: linear-gradient(160deg, rgba(226, 234, 255, .5), rgba(255, 255, 255, .06) 40%, rgba(226, 234, 255, .22)); }
+.c-plate i { position: absolute; inset: 1.5px; clip-path: inherit; background: url("/media/metal/grain.webp") 0 0 / 200px, linear-gradient(200deg, #363c47, #1c1f27 52%, #0e1015); background-blend-mode: soft-light; } html[data-t="light"] .c-plate { background: linear-gradient(160deg, #fff, rgba(70, 84, 116, .28) 50%, #fff); } html[data-t="light"] .c-plate i { background-image: url("/media/metal/grain.webp"), linear-gradient(200deg, #fff, #e6e9f0 52%, #ccd2de); }
+.c-plate::before { content: ""; position: absolute; z-index: 1; inset: 0; --p: radial-gradient(circle, #eef3ff 1.6px, rgba(238, 243, 255, .28) 2.2px, transparent 7px); background: var(--p) 34px 12px / 16px 16px no-repeat, var(--p) 46px 12px / 16px 16px no-repeat, var(--p) calc(100% - 34px) 12px / 16px 16px no-repeat, var(--p) 34px calc(100% - 12px) / 16px 16px no-repeat, var(--p) calc(100% - 34px) calc(100% - 12px) / 16px 16px no-repeat; } html[data-t="light"] .c-plate::before { --p: radial-gradient(circle, #fff 1.8px, rgba(70, 84, 116, .5) 2.4px, transparent 3px); }
+.c-plate::after { content: ""; position: absolute; z-index: 1; left: 50%; bottom: -4px; width: min(38%, 420px); height: 8px; border-radius: 9px; background: #fff; transform: translateX(-50%); box-shadow: 0 0 14px 2px #dfe7ff, 0 0 60px 14px rgba(223, 231, 255, .4); } html[data-t="light"] .c-plate::after { box-shadow: 0 0 12px 2px #8fa8ee, 0 0 60px 16px rgba(143, 168, 238, .5); }
+.c-board { position: relative; }
+
+/* A glass capsule with a round lens onto the forest behind it. */
+.n .cap { --d: 112px; --pill: #50535c; display: grid; grid-template-columns: var(--d) 1fr; gap: 16px; align-items: center; padding: 10px; border-radius: 999px; margin-bottom: 26px; } html[data-t="light"] .cap { --pill: #dde2ec; }
+.cap__lens { position: relative; width: var(--d); height: var(--d); border-radius: 50%; overflow: hidden; } .cap__lens::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), inset 0 14px 30px -10px rgba(0, 0, 0, .5); }
+.cap__lens i { position: absolute; inset: -9%; background: var(--mid) var(--lx, 62%) 74% / auto 138% no-repeat; filter: saturate(1.15) contrast(1.12) brightness(.86); } html[data-t="light"] .cap__lens i { filter: saturate(1.15) contrast(1.05) brightness(1.04); }
+.cap__t { display: grid; justify-items: start; gap: 1px; } .cap__t small { font-size: .94rem; color: var(--soft2); } .cap__t b { font-size: 1.7rem; font-weight: 300; letter-spacing: -.035em; line-height: 1.08; }
+.cap__now { display: none; align-items: center; gap: 9px; color: var(--soft2); font-variant-numeric: tabular-nums; } .cap__now i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.cap__go { display: flex; gap: 7px; margin-top: 6px; } .cap__go a { display: flex; align-items: center; min-height: 44px; border-radius: 99px; } .cap__go a:active { opacity: .6; }
+.cap__go svg { flex: none; width: 34px; height: 34px; padding: 9px; border-radius: 50%; background: var(--pill); fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; }
+.cap__go span { position: relative; display: grid; place-items: center; height: 34px; margin-left: 5px; padding: 0 12px; border-radius: 99px; background: var(--pill); font-size: .96rem; }
+/* the neck that joins the two drops */
+.cap__go span::before { content: ""; position: absolute; right: calc(100% - 7px); width: 19px; height: 18px; background: radial-gradient(circle at 50% -5px, transparent 10px, var(--pill) 10.5px) 0 0 / 100% 50% no-repeat, radial-gradient(circle at 50% calc(100% + 5px), transparent 10px, var(--pill) 10.5px) 0 100% / 100% 50% no-repeat; }
+@media (min-width: 900px) {
+  .n-side { position: sticky; top: 118px; } .n-band--split .n-side .n-head { position: relative; top: 0; margin-bottom: 34px; }
+  .hw--console { width: clamp(330px, calc((100svh - 470px) * 1.36), 108%); margin: 0 0 0 -18px; }
+  .hw--edge { width: min(47vw, 760px); top: 14px; } .n-band--plate { padding-top: 190px !important; } .n-band--plate .n-head { max-width: 48%; min-height: 150px; align-content: start; }
+  .c-plate { inset: -46px -40px; }
+  .n .cap { --d: 224px; width: 246px; grid-template-columns: 1fr; gap: 20px; padding: 11px 11px 34px; margin: 0; } .cap__t { justify-items: center; text-align: center; } .cap__t small { font-size: 1.02rem; } .cap__t b { font-size: 2.35rem; } .cap__now { display: flex; margin-top: 4px; } .cap__go { margin-top: 18px; }
+}
+@media (min-width: 900px) and (max-height: 760px) { .n .cap { --d: 164px; width: 226px; justify-items: center; } }
+@media (hover: hover) { .cap__go a:hover { color: var(--acc); } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .n-band--split { timeline-scope: --path; }
+    .hw-hole i, .cap__lens i { animation: hw-drift linear both; animation-timeline: view(); }
+    .hw--edge { animation: hw-slide linear both; animation-timeline: view(); animation-range: entry 10% cover 46%; }
+    .hw-tube i { animation: hw-fill linear both; } .hw-dial i { animation: hw-turn linear both; } .hw-glow { animation: hw-lit linear both; }
+    .hw-tube i, .hw-dial i, .hw-glow { animation-timeline: view(); animation-range: entry 70% exit 10%; }
+  }
+  @keyframes hw-drift { from { transform: translate3d(0, -6%, 0) scale(1.08); } to { transform: translate3d(0, 6%, 0) scale(1.08); } }
+  @keyframes hw-slide { from { transform: translate3d(46%, 0, 0); } to { transform: none; } }
+  @keyframes hw-fill { from { transform: translate3d(0, 92%, 0); } to { transform: none; } }
+  @keyframes hw-turn { from { transform: rotate(-130deg); } to { transform: rotate(130deg); } }
+  @keyframes hw-lit { from { opacity: .12; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) { @supports (animation-timeline: view()) { .hw-tube i, .hw-dial i, .hw-glow { animation-timeline: --path; animation-range: cover 24% cover 74%; } } }
+
 /* ── Touch ─────────────────────────────────────────────── */
 .n :is(a, button, summary, label, input, textarea) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .n :is(button, summary, .lq, .c-node, .n-pick, .e-opt) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }

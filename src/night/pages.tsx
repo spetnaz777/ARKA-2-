@@ -47,7 +47,7 @@ export function ServicesIndex() {
         <Cards label="Services" items={SERVICES.map((s) => ({ t: s.name, d: s.card, href: `/services/${s.slug}`, scene: SCENE[s.slug] }))} />
       </Band>
       <Stage scene="street" text="One system behind the front desk, the inbox and the website, so nothing waits for you." />
-      <Band title="What you actually get." cross={58}>
+      <Band title="What you actually get." aside="plate" cross={58}>
         <Cards label="What you get" items={HOME_OFFERS.map((o, i) => ({ t: o.t, d: `${o.d} ${o.gets.join(". ")}.`, href: o.to, scene: OFFER[i] }))} />
       </Band>
       <Band title="Who we build for." split><Points items={INDUSTRIES.map((x) => ({ t: x.t, d: x.d, href: x.to }))} /></Band>
@@ -71,11 +71,11 @@ export function ServiceDetail({ slug }: { slug: string }) {
       <Band title="How ARKA fixes it." split><Checks items={s.solution.points} /></Band>
       <Band title="What we build." cross={50}><Cards label="What we build" items={s.capabilities} /></Band>
       <Band title="Where it pays off." cross={60} fog={`svc:${slug}:build`}><Points fog items={s.useCases} /></Band>
-      <Band title="How the build runs." split><Path steps={s.workflow} /></Band>
+      <Band title="How the build runs." split aside="console"><Path steps={s.workflow} /></Band>
       {examples.length > 0 && <Band title="Related work."><Rows items={works(examples)} /></Band>}
-      <Band title="Questions about this service." split><Faq items={s.faq} /></Band>
+      <Band title="Questions about this service." split aside="capsule"><Faq items={s.faq} /></Band>
       {local.length > 0 && <Band title="Go deeper."><Chips items={guides(local)} /></Band>}
-      <Band title="Pairs well with." cross={66}><Cards label="Other services" items={SERVICES.filter((x) => x.slug !== slug).map((x) => ({ t: x.name, d: x.card, href: `/services/${x.slug}`, scene: SCENE[x.slug] }))} /></Band>
+      <Band title="Pairs well with." aside="plate" cross={66}><Cards label="Other services" items={SERVICES.filter((x) => x.slug !== slug).map((x) => ({ t: x.name, d: x.card, href: `/services/${x.slug}`, scene: SCENE[x.slug] }))} /></Band>
       <Close />
     </Page>
   );
@@ -88,9 +88,9 @@ export function WorkIndex() {
       <Hero photo="work" title={["Recent work,", "built and live."]} intro="Client websites you can visit, an automation system and three apps." crumbs={[["Home", "/"], ["Work", "/work"]]} />
       <Band mirror="work" title="Selected projects."><Shots /></Band>
       <Band title="Systems and apps." cross={58}><Cards label="Systems and apps" items={BUILDS.map((b) => ({ t: b.short, d: b.card, href: `/work/${b.slug}`, scene: b.slug === "n8n-outreach-system" ? "flow" : b.slug === "caspian-quote" ? "chat" : b.slug === "caspian-crm" ? "site" : "plan" }))} /></Band>
-      <Band title="Industries in the portfolio."><Points items={PROJECTS.map((p) => ({ t: p.sector, d: `${p.name}, ${p.location}`, href: `/work/${p.slug}` }))} /></Band>
-      <Band title="How every build runs." split><Path steps={steps} /></Band>
-      <Band title="Questions about our work." split><Faq items={workFaq()} /></Band>
+      <Band title="Industries in the portfolio." aside="plate"><Points items={PROJECTS.map((p) => ({ t: p.sector, d: `${p.name}, ${p.location}`, href: `/work/${p.slug}` }))} /></Band>
+      <Band title="How every build runs." split aside="console"><Path steps={steps} /></Band>
+      <Band title="Questions about our work." split aside="capsule"><Faq items={workFaq()} /></Band>
       <Close title="Your project could be next." />
     </Page>
   );
@@ -106,14 +106,14 @@ export function CaseStudyPage({ slug }: { slug: string }) {
         <Shot slug={slug} name={`Visit ${p.name}`} sub={domain} href={p.url} external alt={`The ${p.name} website, top of the homepage`} />
       </Band>
       <Band title="What the site had to do." lede={p.brief} split><Checks items={p.scope} /></Band>
-      <Band title="What we built."><Points items={p.built} /></Band>
+      <Band title="What we built." aside="plate"><Points items={p.built} /></Band>
       <Band title="Services behind this build." cross={60}>
         <Cards label="Services behind this build" items={[
           ...["web-development", "digital-marketing"].map((k) => serviceBySlug(k)!).map((sv) => ({ t: sv.name, d: sv.card, href: `/services/${sv.slug}`, scene: SCENE[sv.slug] })),
           ...(CASE_GUIDES[slug] ?? []).map((g) => LOCAL_PAGES.find((l) => l.slug === g)!).filter(Boolean).map((l) => ({ t: l.short, d: l.eyebrow, href: `/${l.slug}`, scene: sceneFor(l.slug, l.service) })),
         ]} />
       </Band>
-      <Band title={`Questions about a build like ${p.name}.`} split><Faq items={caseFaq(slug)} /></Band>
+      <Band title={`Questions about a build like ${p.name}.`} split aside="capsule"><Faq items={caseFaq(slug)} /></Band>
       <Band title="Other projects."><Rows items={works(PROJECTS.filter((x) => x.slug !== slug))} /></Band>
       <Close title="Want something like this?" />
     </Page>
@@ -132,8 +132,8 @@ export function BuildPage({ slug }: { slug: string }) {
     <Page>
       <Hero title={[b.name]} intro={b.intro} crumbs={[["Home", "/"], ["Work", "/work"], [b.short, `/work/${slug}`]]} />
       {n8n ? <Circuit title="Seven workflows, one system." lede="Each one has a single job and passes its work to the next. Pick one to see what it does." more={false} /> : slug.startsWith("caspian") ? <CaspianForest><AppBand app={APPS.find((a) => a.slug === slug)!} page /></CaspianForest> : <AppBand app={APPS.find((a) => a.slug === slug)!} page />}
-      {n8n && <Band title="How it stays in line."><Points items={FLOW_RULES} /></Band>}
-      <Band title="How every build runs." split><Path steps={steps} /></Band>
+      {n8n && <Band title="How it stays in line." aside="plate"><Points items={FLOW_RULES} /></Band>}
+      <Band title="How every build runs." split aside="console"><Path steps={steps} /></Band>
       <Band title="Related services."><Cards label="Related services" items={[
         { t: service.name, d: service.card, href: `/services/${service.slug}`, scene: SCENE[service.slug] },
         ...read.map((l) => ({ t: l.short, d: l.eyebrow, href: `/${l.slug}`, scene: sceneFor(l.slug, l.service) })),
@@ -148,10 +148,10 @@ export function ProcessIndex() {
   return (
     <Page>
       <Hero photo="process" title={["How it works,", "from first call to launch."]} intro="A clear path: a free call, a written plan and quote, a tested build, then support. You own everything we deliver." crumbs={[["Home", "/"], ["Process", "/process"]]} />
-      <Band mirror="process" cross={50} title="Four steps, in order." split><Path glass steps={steps} /></Band>
+      <Band mirror="process" cross={50} title="Four steps, in order." split aside="console"><Path glass steps={steps} /></Band>
       <Stage scene="plan" text="You see the plan and the price in writing before any work starts." />
       <Band title="What each build looks like." cross={60}><Cards label="Builds by service" items={SERVICES.map((s) => ({ t: s.name, d: `${s.workflow.map((w) => w.t).join(", then ")}.`, href: `/services/${s.slug}`, scene: SCENE[s.slug] }))} /></Band>
-      <Band title="Common process questions." split><Faq items={HOME_FAQ} /></Band>
+      <Band title="Common process questions." split aside="capsule"><Faq items={HOME_FAQ} /></Band>
       <Close title="Start with step one." />
     </Page>
   );
@@ -170,8 +170,8 @@ export function ProcessStep({ slug }: { slug: string }) {
           return { t: sv.name, d: `${w.t}. ${w.d}`, href: `/services/${sv.slug}` };
         })} />
       </Band>
-      <Band title="The full path." split><Path steps={steps} /></Band>
-      <Band title="Questions at this step." split><Faq items={stepFaq(s.slug)} /></Band>
+      <Band title="The full path." split aside="console"><Path steps={steps} /></Band>
+      <Band title="Questions at this step." split aside="capsule"><Faq items={stepFaq(s.slug)} /></Band>
       {next && <Band title="Next step."><Rows items={[{ name: next.t, sub: next.d, href: `/process/${next.slug}` }]} /></Band>}
       <Close />
     </Page>
@@ -184,7 +184,7 @@ export function FaqIndex() {
     <Page>
       <Hero photo="faq" title={["Questions,", "answered plainly."]} intro="Cost, timing, tools and ownership, plus questions about each service." crumbs={[["Home", "/"], ["Questions", "/faq"]]} />
       <Band mirror="faq" cross={52} title="The basics." split><Faq items={HOME_FAQ_SHORT} /></Band>
-      <Band title="Working with ARKA." split><Faq items={HOME_FAQ} /></Band>
+      <Band title="Working with ARKA." split aside="capsule"><Faq items={HOME_FAQ} /></Band>
       {SERVICES.map((s) => <Band key={s.slug} title={`${s.name}.`} split><Faq items={s.faq} /></Band>)}
       <Close title="Still have a question?" sub="Ask it on a free strategy call. You get a straight answer and a clear next step." />
     </Page>
@@ -203,10 +203,10 @@ export function AboutPage() {
         </Text>
       </Band>
       <Stage scene="street" text="You work directly with the person building your system." />
-      <Band title="How we operate."><Points items={PRINCIPLES} /></Band>
+      <Band title="How we operate." aside="plate"><Points items={PRINCIPLES} /></Band>
       <Band title="The studio in short." split><Checks items={["More than five sites launched", "AI-powered delivery", "One to one with the founder", "Based in the GTA, working worldwide"]} /></Band>
-      <Band title="From idea to growth." split><Path steps={steps} /></Band>
-      <Band title="About ARKA." split><Faq items={aboutFaq()} /></Band>
+      <Band title="From idea to growth." split aside="console"><Path steps={steps} /></Band>
+      <Band title="About ARKA." split aside="capsule"><Faq items={aboutFaq()} /></Band>
       <Close />
     </Page>
   );
@@ -232,8 +232,8 @@ export function ContactPage() {
           </div>
         </div>
       </section>
-      <Band title="After you send it." split><Path steps={steps} /></Band>
-      <Band title="Before you reach out." split><Faq items={contactFaq()} /></Band>
+      <Band title="After you send it." split aside="console"><Path steps={steps} /></Band>
+      <Band title="Before you reach out." split aside="capsule"><Faq items={contactFaq()} /></Band>
     </Page>
   );
 }
@@ -287,9 +287,9 @@ export function LocalPageHx({ slug }: { slug: string }) {
       </Band>
       <Band title="What we build." cross={54}><Cards label="What we build" items={l.build} /></Band>
       {l.slug.startsWith("n8n-") && <Circuit />}
-      <Band title="Why local matters."><Points items={l.local} /></Band>
+      <Band title="Why local matters." aside="plate"><Points items={l.local} /></Band>
       {projects.length > 0 && <Band title="Related work."><Rows items={works(projects)} /></Band>}
-      <Band title="Questions." split><Faq items={l.faq} /></Band>
+      <Band title="Questions." split aside="capsule"><Faq items={l.faq} /></Band>
       {(reading.length > 0 || svc) && (
         <Band title="Read next." split><Rows items={[...(svc ? [{ name: svc.name, sub: svc.card, href: `/services/${svc.slug}` }] : []), ...reading.map(post)]} /></Band>
       )}

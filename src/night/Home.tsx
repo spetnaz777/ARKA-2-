@@ -51,7 +51,7 @@ export default function Home() {
         <Cards label="What we build" items={HOME_OFFERS.map((o, i) => ({ t: o.t, d: o.d, href: o.to, scene: SCENE[i] }))} />
       </Band>
       <Unit />
-      <Band title="Recent work." id="work" lede="Client sites we designed and built. All of them are live.">
+      <Band title="Recent work." id="work" aside="plate" lede="Client sites we designed and built. All of them are live.">
         <Shots />
         <div className="n-work__end">
           <a className="gx-flat" href="/work">See all work</a>
@@ -64,10 +64,10 @@ export default function Home() {
         <Points fog items={INDUSTRIES.map((x) => ({ t: x.t, d: x.d, href: x.to }))} />
       </Band>
       <Estimator photo="home:faq" />
-      <Band title="How it works." id="process" split lede="You see the plan and the price before any work starts.">
+      <Band title="How it works." id="process" split aside="console" lede="You see the plan and the price before any work starts.">
         <Path steps={HOME_STEPS} />
       </Band>
-      <Band title="Good questions." id="faq" split fog="home:mist" cross={48}><Faq items={FAQ} /></Band>
+      <Band title="Good questions." id="faq" split aside="capsule" fog="home:mist" cross={48}><Faq items={FAQ} /></Band>
       <Close title={CLOSING.h2} sub={CLOSING.sub} />
       <Wordmark />
     </Page>

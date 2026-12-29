@@ -39,6 +39,7 @@ export function Circuit({ title = "An n8n system we built.", lede = "Seven workf
       <div className="n-wrap n-band__in">
         <Head id="n8n-h" title={title} lede={lede} />
         <div ref={board} className="c-board">
+          <span className="c-plate" aria-hidden="true"><i /></span>
           <svg className="c-wires" viewBox="0 0 1200 380" aria-hidden="true">
             {WIRES.map((d, i) => <path key={d} d={d} />)}
             <path d="M700 136 V100 L740 60 H800" /><circle cx="804" cy="60" r="4" />

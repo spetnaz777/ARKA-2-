@@ -8,6 +8,8 @@ import { useRouter } from "../lib/router";
 import { forestNo } from "../hx/forest";
 import { Drawing, type SceneName } from "./Drawing";
 import { Glass, useLenses } from "./glass";
+import { Capsule, Console, EdgePlate, NamePlate } from "./Metal";
+import { photoVars } from "./photo";
 import { Wire, WireEnd } from "./Wire";
 
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -83,7 +85,7 @@ function usePointerLight() {
 /** Loads each photo band shortly before it is reached. */
 function useNear(key: string) {
   useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>(".n-photo[data-lazy], .fw__bg[data-lazy]");
+    const els = document.querySelectorAll<HTMLElement>(".n-photo[data-lazy], .fw__bg[data-lazy], .hw[data-lazy], .cap__lens[data-lazy]");
     const show = (n: Element) => n.removeAttribute("data-lazy");
     if (!("IntersectionObserver" in window)) { els.forEach(show); return; }
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: "900px 0px" });
@@ -115,10 +117,6 @@ export function Actions({ children }: { children?: React.ReactNode }) {
   );
 }
 
-export const photoVars = (n: number) => {
-  const b = `/media/night/f${String(n).padStart(2, "0")}`;
-  return { "--tall": `url("${b}-tall.avif")`, "--mid": `image-set(url("${b}-1440.avif") type("image/avif"), url("${b}-1440.webp") type("image/webp"))`, "--big": `image-set(url("${b}-2560.avif") type("image/avif"), url("${b}-1440.webp") type("image/webp"))` } as React.CSSProperties;
-};
 /** A page's own fog-forest photo. Each id has a fixed photo; the home page's are named here. */
 const HOME: Record<string, number> = { "home:build": 40, "home:unit": 49, "home:fog": 38, "home:faq": 67, "home:mist": 51 };
 /** `mirror` continues the page's opening photo below it, like still water under the trees. */
@@ -192,16 +190,18 @@ export function Head({ title, lede, id }: { title: string; lede?: React.ReactNod
   );
 }
 
-/** A section. `fog` puts it over its own photograph; `split` sets the heading beside the content. */
-export function Band({ title, lede, id, fog, mirror, split, cross, children, className = "" }: { title: string; lede?: React.ReactNode; id?: string; fog?: string; mirror?: string; split?: boolean; cross?: number; children: React.ReactNode; className?: string }) {
+/** A section. `aside` adds a machined part: the console or the capsule under a split heading, or a plate at the edge. `fog` puts it over its own photograph; `split` sets the heading beside the content. */
+export function Band({ title, lede, id, fog, mirror, split, cross, aside, children, className = "" }: { aside?: "console" | "capsule" | "plate"; title: string; lede?: React.ReactNode; id?: string; fog?: string; mirror?: string; split?: boolean; cross?: number; children: React.ReactNode; className?: string }) {
   const hid = idOf(title);
   const n = title.length; // varies where the wiring steps, so no two sections match
   return (
-    <section data-sec="" className={`n-band${fog || mirror ? " n-dark n-band--fog" : ""}${mirror ? " n-band--water" : ""}${split ? " n-band--split" : ""} ${className}`} aria-labelledby={hid}>
+    <section data-sec="" className={`n-band${fog || mirror ? " n-dark n-band--fog" : ""}${mirror ? " n-band--water" : ""}${split ? " n-band--split" : ""}${aside === "plate" ? " n-band--plate" : ""} ${className}`} aria-labelledby={hid}>
       {id && <span id={id} className="n-anchor" />}
-      <div className="n-bg" data-scene="">{(fog || mirror) && <Fog id={(fog || mirror)!} mirror={!!mirror} />}<Wire jog={[14 + (n * 7) % 24, 56 + (n * 11) % 26]} cross={cross} /></div>
+      <div className="n-bg" data-scene="">{(fog || mirror) && <Fog id={(fog || mirror)!} mirror={!!mirror} />}<Wire jog={[14 + (n * 7) % 24, 56 + (n * 11) % 26]} cross={cross} />{aside === "plate" && <EdgePlate />}</div>
       <div className="n-wrap n-band__in">
-        <Head title={title} lede={lede} id={hid} />
+        {aside === "console" || aside === "capsule"
+          ? <div className="n-side"><Head title={title} lede={lede} id={hid} />{aside === "console" ? <Console /> : <Capsule photo={HOME[fog ?? ""] ?? forestNo(fog ?? mirror ?? hid)} />}</div>
+          : <Head title={title} lede={lede} id={hid} />}
         <div className="n-band__body">{children}</div>
       </div>
     </section>
@@ -415,6 +415,7 @@ function Footer() {
           <p>AI Consulting &amp; Automation in Toronto, working worldwide.</p>
           <a href={PHONE_HREF}>{PHONE}</a>
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <NamePlate />
         </div>
         <div className="n-foot__cols">
           {FOOT.map(([t, ls]) => <nav key={t} aria-label={t}><h2>{t}</h2><ul>{ls.map(([l, h]) => <li key={h}><a href={h}>{l}</a></li>)}</ul></nav>)}
