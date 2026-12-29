@@ -349,12 +349,12 @@ html[data-t="light"] .n-stack .lq { --tint: rgba(250, 251, 254, .82); }
 .c-board li > p { display: none; padding: 14px 8px 12px 22px; color: var(--soft2); } .c-board li.is-on > p { display: block; }
 .c-foot { display: grid; gap: 20px; margin-top: 34px; } .c-foot p { max-width: 46ch; color: var(--soft); }
 
-/* ── Nordy ─────────────────────────────────────────────── */
+/* ── The apps ─────────────────────────────────────────────── */
 .d-copy .n-head { margin-bottom: 26px; } .d-icon { width: 76px; height: 76px; border-radius: 18px; margin-bottom: 52px; }
 .d-scenes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-block: 44px 34px; }
 .d-scenes li { position: relative; overflow: hidden; border-radius: 20px; box-shadow: 0 0 0 1px var(--wire), 0 30px 60px -30px var(--drop); aspect-ratio: 640 / 1300; } .d-scenes li:nth-child(2) { translate: 0 22px; }
 .d-scenes { position: relative; } .d-scenes::before { content: ""; position: absolute; left: -10px; right: calc(var(--rx) - var(--wl)); top: 52%; height: 1px; background: var(--wire); }
-.d-scenes img { width: 100%; height: 100%; object-fit: cover; }
+.d-scenes img { width: 100%; height: 100%; object-fit: cover; } .d-scenes.is-ui picture { display: block; height: 100%; } .d-scenes.is-ui img { object-position: bottom; }
 
 /* ── The estimator ─────────────────────────────────────── */
 .e { display: grid; gap: 26px; padding: 22px 18px 20px; scroll-margin-top: 100px; }

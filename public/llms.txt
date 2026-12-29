@@ -91,6 +91,8 @@ Key facts:
 ## Systems and apps built by ARKA
 - [n8n outreach system](https://www.arkalegion.com/work/n8n-outreach-system): seven connected n8n workflows for a GTA service company: lead finding, personal outreach, reply handling, follow-ups and alerts.
 - [Nordy](https://www.arkalegion.com/work/nordy): a Viking-themed habit and focus app for iPhone, on the App Store.
+- [Caspian CRM](https://www.arkalegion.com/work/caspian-crm): a private CRM for a Toronto cleaning company, on iPhone and web, in sync with Google Calendar. Shown by demo.
+- [Caspian Quote](https://www.arkalegion.com/work/caspian-quote): a private iPhone app that prices a cleaning visit room by room. Shown by demo.
 
 ## Journal
 - [All articles](https://www.arkalegion.com/blog)

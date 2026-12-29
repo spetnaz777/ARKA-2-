@@ -1,6 +1,6 @@
 /* Systems and apps, next to the client websites in site.ts. Every line here
-   describes something that exists: the n8n workflows as exported, and Nordy as
-   listed on the App Store. No results or numbers are claimed. */
+   describes something that exists: the n8n workflows as exported, Nordy as listed
+   on the App Store, and two private apps shown with sample data. No results or numbers are claimed. */
 export const NORDY_URL = "https://apps.apple.com/ca/app/nordy/id6805612729";
 
 export type Flow = { t: string; d: string; x: number; y: number };
@@ -35,6 +35,24 @@ export const BUILDS: Build[] = [
     metaTitle: "Nordy: iPhone Habit & Focus App Built by ARKA",
     metaDesc: "Nordy is a Viking-themed habit and focus app for iPhone, designed and built by ARKA: quests, app limits and Lock Screen focus sessions.",
   },
+  {
+    slug: "caspian-crm",
+    name: "Caspian CRM, a company in one app.",
+    short: "Caspian CRM",
+    card: "A private CRM for a luxury cleaning company, on iPhone and on the web. By demo.",
+    intro: "Jobs, clients and money, on iPhone and on the web.",
+    metaTitle: "Caspian CRM: Custom CRM & iPhone App Built by ARKA",
+    metaDesc: "A custom CRM ARKA built for a Toronto cleaning company: jobs, leads, invoices and profit on iPhone and web, in sync with Google Calendar. See it by demo.",
+  },
+  {
+    slug: "caspian-quote",
+    name: "Caspian Quote, a price on the spot.",
+    short: "Caspian Quote",
+    card: "An iPhone app that prices a cleaning visit room by room. By demo.",
+    intro: "Walk through the home, leave with a price.",
+    metaTitle: "Caspian Quote: Cleaning Estimate App Built by ARKA",
+    metaDesc: "An iPhone app ARKA built for a Toronto cleaning company: price a visit room by room, send the quote, book the job and make the invoice. See it by demo.",
+  },
 ];
 export const buildBySlug = (s: string) => BUILDS.find((b) => b.slug === s);
 
@@ -44,6 +62,58 @@ export const NORDY_POINTS = [
   { t: "Focus that holds", d: "Timed sessions you can see on the Lock Screen." },
   { t: "Private by design", d: "How you use your apps never leaves your phone." },
 ];
+export type AppShow = { slug: string; name: string; title: string; lede: string; pageTitle: string; pageLede: string; scenes: { n: string; alt: string }[]; points: { t: string; d: string }[]; url?: string };
+export const NORDY: AppShow = {
+  slug: "nordy", name: "Nordy", url: NORDY_URL,
+  title: "Nordy, on the App Store.",
+  lede: "A habit and focus app for iPhone, told as a Viking saga. We designed and built it.",
+  pageTitle: "A saga instead of a checklist.",
+  pageLede: "We designed and built Nordy for iPhone, from the first screen to the App Store.",
+  scenes: [
+    { n: "snow", alt: "A snowy forest path between carved pines, from Nordy" },
+    { n: "fjord", alt: "Nordy the Viking sitting on a cliff above a fjord" },
+    { n: "giant", alt: "A longship sailing past a sleeping frost giant, from Nordy" },
+  ],
+  points: NORDY_POINTS,
+};
+/* Private apps: not in a store, shown by demo. Their screens hold invented sample data only. */
+export const CASPIAN_CRM: AppShow = {
+  slug: "caspian-crm", name: "Caspian CRM",
+  title: "Caspian CRM, by demo.",
+  lede: "The whole of a luxury cleaning company in one private app, on iPhone and on the web. We designed and built it. Request a demo to see it.",
+  pageTitle: "The whole day on one screen.",
+  pageLede: "It is a private app, so it is not in the App Store. Request a demo and we will show you around. The screens here use sample data.",
+  scenes: [
+    { n: "today", alt: "The Today screen of Caspian CRM, with follow-ups waiting. Sample data." },
+    { n: "profit", alt: "The profit screen of Caspian CRM, with revenue, costs and a profit gauge. Sample data." },
+    { n: "calendar", alt: "The calendar of Caspian CRM, with the month and today's visits. Sample data." },
+  ],
+  points: [
+    { t: "One calendar", d: "Move a visit in the app or in Google Calendar and the other one follows." },
+    { t: "Nothing to tick off", d: "When a visit is over, it marks itself complete and counts as revenue." },
+    { t: "Every lead in view", d: "Leads, follow-ups and outreach emails sit next to the clients they become." },
+    { t: "Only your people", d: "Only approved people can sign in, and a second step can be added to each account." },
+  ],
+};
+export const CASPIAN_QUOTE: AppShow = {
+  slug: "caspian-quote", name: "Caspian Quote",
+  title: "Caspian Quote, by demo.",
+  lede: "A private iPhone app that prices a cleaning visit while you are still in the home. We designed and built it. Request a demo to see it.",
+  pageTitle: "Room by room, to one price.",
+  pageLede: "It is a private app, so it is not in the App Store. Request a demo and we will price a home with you. The screens here use sample data.",
+  scenes: [
+    { n: "price", alt: "Caspian Quote pricing a three-bedroom house. Sample data." },
+    { n: "rooms", alt: "The room list in Caspian Quote, with the kitchen set to heavy. Sample data." },
+    { n: "quote", alt: "An approved quote in Caspian Quote, ready to share or book. Sample data." },
+  ],
+  points: [
+    { t: "Each room counts", d: "A busy kitchen changes the kitchen, not the whole house." },
+    { t: "The right team", d: "See how long the visit takes with one cleaner or four." },
+    { t: "Quote to invoice", d: "The quote and the invoice are PDFs, made from the price you approved." },
+    { t: "Straight to the calendar", d: "Book the job and it appears in the CRM and in Google Calendar." },
+  ],
+};
+export const APPS: AppShow[] = [NORDY, CASPIAN_CRM, CASPIAN_QUOTE];
 export const FLOW_RULES = [
   { t: "Every AI email is checked", d: "A second step reviews each message. If it fails, a plain template goes out instead." },
   { t: "It stops when asked", d: "Anyone who unsubscribes goes on a list that is checked before every send." },

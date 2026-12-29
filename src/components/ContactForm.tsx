@@ -1,5 +1,6 @@
 import { enterNext } from "../lib/enterNext";
 import React, { useEffect, useRef, useState } from "react";
+import { APPS } from "../content/builds";
 import { SERVICES, SITE } from "../content/site";
 import { Link } from "../lib/router";
 
@@ -54,6 +55,12 @@ export function ContactForm() {
   const summary = useRef<HTMLDivElement>(null);
   const started = useRef(Date.now());
   const thanks = useRef<HTMLDivElement>(null);
+
+  // "Request a demo" links arrive as /contact?demo=caspian-crm: fill in the first lines for them
+  useEffect(() => {
+    const app = APPS.find((a) => !a.url && a.slug === new URLSearchParams(window.location.search).get("demo"));
+    if (app) setF((p) => (p.details ? p : { ...p, services: ["Web & Software Development"], details: `I would like a demo of ${app.name}.` }));
+  }, []);
 
   // the form is much taller than the thank-you note, so bring the note into view
   useEffect(() => {

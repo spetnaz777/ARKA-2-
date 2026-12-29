@@ -1,7 +1,7 @@
 /* Every inner page. Content comes from src/content/*; nothing new is claimed.
    Each page opens on its own forest photo; space (the moon) is for the
    homepage, the legal pages and the 404. */
-import { BUILDS, FLOW_RULES, buildBySlug } from "../content/builds";
+import { APPS, BUILDS, FLOW_RULES, buildBySlug } from "../content/builds";
 import { ContactForm } from "../components/ContactForm";
 import { LOCAL_PAGES, POSTS } from "../content/growth";
 import { HOME_FAQ, HOME_OFFERS, HOME_STEPS, INDUSTRIES, PRINCIPLES, PROJECTS, SERVICES, SITE, projectBySlug, serviceBySlug } from "../content/site";
@@ -13,7 +13,7 @@ import { Drawing, type SceneName } from "./Drawing";
 import { Estimator } from "./Estimator";
 import { Glass } from "./glass";
 import { Band, Cards, Checks, Chips, Close, Faq, Hero, Page, Path, Points, Rows, Stage, Text } from "./kit";
-import { Nordy } from "./Nordy";
+import { AppBand } from "./AppBand";
 import { Shot, Shots } from "./Shots";
 import { Wire } from "./Wire";
 
@@ -85,9 +85,9 @@ export function ServiceDetail({ slug }: { slug: string }) {
 export function WorkIndex() {
   return (
     <Page>
-      <Hero photo="work" title={["Recent work,", "built and live."]} intro="Client websites you can visit, an automation system and an iPhone app." crumbs={[["Home", "/"], ["Work", "/work"]]} />
+      <Hero photo="work" title={["Recent work,", "built and live."]} intro="Client websites you can visit, an automation system and three apps." crumbs={[["Home", "/"], ["Work", "/work"]]} />
       <Band mirror="work" title="Selected projects."><Shots /></Band>
-      <Band title="Systems and apps." cross={58}><Cards label="Systems and apps" items={BUILDS.map((b) => ({ t: b.short, d: b.card, href: `/work/${b.slug}`, scene: b.slug === "nordy" ? "plan" : "flow" }))} /></Band>
+      <Band title="Systems and apps." cross={58}><Cards label="Systems and apps" items={BUILDS.map((b) => ({ t: b.short, d: b.card, href: `/work/${b.slug}`, scene: b.slug === "n8n-outreach-system" ? "flow" : b.slug === "caspian-quote" ? "chat" : b.slug === "caspian-crm" ? "site" : "plan" }))} /></Band>
       <Band title="Industries in the portfolio."><Points items={PROJECTS.map((p) => ({ t: p.sector, d: `${p.name}, ${p.location}`, href: `/work/${p.slug}` }))} /></Band>
       <Band title="How every build runs." split><Path steps={steps} /></Band>
       <Band title="Questions about our work." split><Faq items={workFaq()} /></Band>
@@ -121,16 +121,17 @@ export function CaseStudyPage({ slug }: { slug: string }) {
 }
 
 /* ── Process ────────────────────────────────────────────── */
-/** Systems and apps: the n8n outreach system and Nordy. */
+/** Systems and apps: the n8n outreach system and the three apps. */
 export function BuildPage({ slug }: { slug: string }) {
   const b = buildBySlug(slug)!;
   const n8n = slug === "n8n-outreach-system";
+  const crm = slug === "caspian-crm";
   const service = serviceBySlug(n8n ? "ai-solutions" : "web-development")!;
-  const read = LOCAL_PAGES.filter((l) => (n8n ? ["n8n-make-automation-agency", "n8n-workflow-automation-toronto", "crm-automation-toronto"] : ["custom-software-development-toronto", "web-app-development-toronto", "saas-web-app-toronto"]).includes(l.slug));
+  const read = LOCAL_PAGES.filter((l) => (n8n ? ["n8n-make-automation-agency", "n8n-workflow-automation-toronto", "crm-automation-toronto"] : crm ? ["crm-automation-toronto", "custom-software-development-toronto", "web-app-development-toronto"] : ["custom-software-development-toronto", "web-app-development-toronto", "saas-web-app-toronto"]).includes(l.slug));
   return (
     <Page>
       <Hero title={[b.name]} intro={b.intro} crumbs={[["Home", "/"], ["Work", "/work"], [b.short, `/work/${slug}`]]} />
-      {n8n ? <Circuit title="Seven workflows, one system." lede="Each one has a single job and passes its work to the next. Pick one to see what it does." more={false} /> : <Nordy title="A saga instead of a checklist." lede="We designed and built Nordy for iPhone, from the first screen to the App Store." more={false} />}
+      {n8n ? <Circuit title="Seven workflows, one system." lede="Each one has a single job and passes its work to the next. Pick one to see what it does." more={false} /> : <AppBand app={APPS.find((a) => a.slug === slug)!} page />}
       {n8n && <Band title="How it stays in line."><Points items={FLOW_RULES} /></Band>}
       <Band title="How every build runs." split><Path steps={steps} /></Band>
       <Band title="Related services."><Cards label="Related services" items={[

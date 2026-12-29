@@ -10,7 +10,8 @@ import type { SceneName } from "./Drawing";
 import { Estimator } from "./Estimator";
 import { Glass } from "./glass";
 import { Band, Cards, Close, CTA, Faq, Moon, Page, Path, Points, Sky, Stage } from "./kit";
-import { Nordy } from "./Nordy";
+import { APPS } from "../content/builds";
+import { AppBand } from "./AppBand";
 import { Shots } from "./Shots";
 import { Unit } from "./Unit";
 import { Wire } from "./Wire";
@@ -59,7 +60,7 @@ export default function Home() {
         </div>
       </Band>
       <Circuit />
-      <Nordy />
+      {APPS.map((a) => <AppBand key={a.slug} app={a} />)}
       <Band title="Who we build for." fog="home:fog" cross={64}>
         <Points fog items={INDUSTRIES.map((x) => ({ t: x.t, d: x.d, href: x.to }))} />
       </Band>
