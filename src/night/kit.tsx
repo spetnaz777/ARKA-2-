@@ -115,19 +115,16 @@ export function Actions({ children }: { children?: React.ReactNode }) {
   );
 }
 
-const photoVars = (n: number) => {
+export const photoVars = (n: number) => {
   const b = `/media/night/f${String(n).padStart(2, "0")}`;
   return { "--tall": `url("${b}-tall.avif")`, "--mid": `image-set(url("${b}-1440.avif") type("image/avif"), url("${b}-1440.webp") type("image/webp"))`, "--big": `image-set(url("${b}-2560.avif") type("image/avif"), url("${b}-1440.webp") type("image/webp"))` } as React.CSSProperties;
 };
-/** A page's own fog-forest photo. Each id has a fixed photo, used nowhere else. */
-const EXTRA: Record<string, React.CSSProperties> = Object.fromEntries((["fog", "mist"] as const).map((k) => {
-  const set = (w: number) => `image-set(url("/media/forest-${k}-${w}.avif") type("image/avif"), url("/media/forest-${k}-${w}.webp") type("image/webp"))`;
-  return [`home:${k}`, { "--tall": set(1200), "--mid": set(1200), "--big": set(2400) } as React.CSSProperties];
-}));
+/** A page's own fog-forest photo. Each id has a fixed photo; the home page's are named here. */
+const HOME: Record<string, number> = { "home:build": 40, "home:unit": 49, "home:fog": 38, "home:faq": 67, "home:mist": 51 };
 /** `mirror` continues the page's opening photo below it, like still water under the trees. */
 export function Fog({ id, lazy = true, mirror }: { id: string; lazy?: boolean; mirror?: boolean }) {
   return (
-    <div className={`n-photo${mirror ? " n-photo--water" : ""}`} aria-hidden="true" data-lazy={lazy || undefined} style={EXTRA[id] ?? photoVars(id === "home:build" ? 70 : forestNo(id))}>
+    <div className={`n-photo${mirror ? " n-photo--water" : ""}`} aria-hidden="true" data-lazy={lazy || undefined} style={photoVars(HOME[id] ?? forestNo(id))}>
       <span className="n-photo__img" />
     </div>
   );

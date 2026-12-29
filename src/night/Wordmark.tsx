@@ -6,8 +6,8 @@ import { useEffect, useState } from "react";
 import HalftoneWordmarkFooter from "@/components/ui/halftone-wordmark-footer";
 
 const PALETTE = {
-  dark: { background: "#000000", ink: "#f5f5f7", warm: "#9fb4ff" },
-  light: { background: "#f5f6f8", ink: "#0d0f12", warm: "#6f86b8" },
+  dark: { background: "#000000", ink: "#f5f5f7", warm: "#a6d3b4" },
+  light: { background: "#f1f5f0", ink: "#0d0f12", warm: "#3f8a61" },
 };
 
 

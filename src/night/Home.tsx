@@ -10,8 +10,7 @@ import type { SceneName } from "./Drawing";
 import { Estimator } from "./Estimator";
 import { Glass } from "./glass";
 import { Band, Cards, Close, CTA, Faq, Moon, Page, Path, Points, Sky, Stage } from "./kit";
-import { APPS } from "../content/builds";
-import { AppBand, CaspianForest } from "./AppBand";
+import { AppWheel } from "./AppWheel";
 import { Shots } from "./Shots";
 import { Unit } from "./Unit";
 import { Wire } from "./Wire";
@@ -60,8 +59,7 @@ export default function Home() {
         </div>
       </Band>
       <Circuit />
-      {APPS.filter((a) => a.url).map((a) => <AppBand key={a.slug} app={a} />)}
-      <CaspianForest>{APPS.filter((a) => !a.url).map((a) => <AppBand key={a.slug} app={a} />)}</CaspianForest>
+      <AppWheel />
       <Band title="Who we build for." fog="home:fog" cross={64}>
         <Points fog items={INDUSTRIES.map((x) => ({ t: x.t, d: x.d, href: x.to }))} />
       </Band>

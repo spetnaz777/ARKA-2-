@@ -80,7 +80,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-VBxdqtLQO92t4sKw7tS9GycuJ1hTRcfVdfpSpVhWjdY=' 'sha256-58bj7XOiyPwn9x41cpe481bGbv31/Gk+Y1hiBMTM6Ps='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'sha256-fPQe9FiVCt01JDrS8ujNWx0QzHvC/VXCBG8PxLCI4mw=' 'sha256-58bj7XOiyPwn9x41cpe481bGbv31/Gk+Y1hiBMTM6Ps='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
         }
       ]
     },
@@ -89,7 +89,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' 'sha256-VBxdqtLQO92t4sKw7tS9GycuJ1hTRcfVdfpSpVhWjdY=' 'sha256-58bj7XOiyPwn9x41cpe481bGbv31/Gk+Y1hiBMTM6Ps='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' data: blob:; connect-src 'self' blob: data: https://unpkg.com; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; worker-src 'self' blob:; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' 'sha256-fPQe9FiVCt01JDrS8ujNWx0QzHvC/VXCBG8PxLCI4mw=' 'sha256-58bj7XOiyPwn9x41cpe481bGbv31/Gk+Y1hiBMTM6Ps='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' data: blob:; connect-src 'self' blob: data: https://unpkg.com; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; worker-src 'self' blob:; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
         }
       ]
     },

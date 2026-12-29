@@ -181,6 +181,6 @@ export function useLenses(key: string) {
     bend();
     const rb = new ResizeObserver(bend);
     bars.forEach((b) => rb.observe(b));
-    return () => { io.disconnect(); ro.disconnect(); mo.disconnect(); rb.disconnect(); cancelAnimationFrame(raf); };
+    return () => { io.disconnect(); ro.disconnect(); mo.disconnect(); rb.disconnect(); cancelAnimationFrame(raf); document.querySelectorAll<HTMLElement>(".gx[data-seen]").forEach((g) => { delete g.dataset.seen; delete g.dataset.near; }); };
   }, [key]);
 }

@@ -2,7 +2,7 @@
    scroll motions. .n-dark sections stay dark in both themes: space and forest
    are photographs of the dark. Motion uses transform, opacity and clip only. */
 .n { --ease: cubic-bezier(.22, 1, .36, 1); --gut: 20px; --rx: 4px; --wl: calc(max(0px, (100vw - 1360px) / 2) + var(--gut)); --r: 30px; color: var(--fg); background: var(--bg); overflow-x: clip; }
-html:not([data-t="light"]) .n-dark { --bg: #000; --soft: #c3c9d8; --line: rgba(255, 255, 255, .2); }
+html:not([data-t="light"]) .n-dark { --bg: #000; --soft: #c4cfc7; --line: rgba(255, 255, 255, .2); }
 .n-dark { color: var(--fg); background: var(--bg); }
 .n-wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: var(--gut); }
 .n h1, .n h2 { font-weight: 200; letter-spacing: -.045em; line-height: 1; text-wrap: balance; }
@@ -33,7 +33,7 @@ html:not([data-t="light"]) .n-dark { --bg: #000; --soft: #c3c9d8; --line: rgba(2
 .gx.n-btn { --tint: var(--glass-s); }
 .gx.n-btn::before { background: radial-gradient(70px 40px at var(--mx) var(--my), rgba(var(--rim), .98), rgba(var(--rim), 0) 74%), radial-gradient(70px 40px at calc(100% - var(--mx)) calc(100% - var(--my)), rgba(var(--rim), .6), rgba(var(--rim), 0) 74%), var(--edge); }
 .gx.n-btn::after { background: linear-gradient(180deg, var(--glass-hi), transparent 40%), var(--tint); }
-html[data-t="light"] :is(.gx, .lq)::before { --rim: 255, 255, 255; box-shadow: 0 0 0 .5px rgba(20, 28, 48, .16); }
+html[data-t="light"] :is(.gx, .lq)::before { --rim: 255, 255, 255; box-shadow: 0 0 0 .5px rgba(16, 50, 30, .16); }
 
 .lq { --tint: var(--glass); position: relative; isolation: isolate; border-radius: var(--r); color: var(--fg); background: linear-gradient(180deg, var(--glass-hi), transparent 46%), var(--tint); -webkit-backdrop-filter: blur(9px) saturate(1.4); backdrop-filter: var(--rf, ) blur(4px) saturate(1.4); box-shadow: inset 0 10px 18px -12px rgba(255, 255, 255, .26), inset 0 -10px 16px -12px rgba(255, 255, 255, .16), 0 22px 44px -22px var(--drop); }
 @supports not (backdrop-filter: blur(1px)) { .lq { --tint: var(--card); } }
@@ -119,7 +119,7 @@ html:not([data-t="light"]) .tgl__i--moon, html[data-t="light"] .tgl__i--sun { co
 .n-hero { position: relative; isolation: isolate; overflow: clip; display: flex; min-height: 100svh; }
 .n-hero__copy { display: flex; flex-direction: column; justify-content: flex-end; gap: 22px; padding-block: 104px calc(env(safe-area-inset-bottom, 0px) + 26px); }
 .n-hero .n-lede { color: var(--soft2); }
-html[data-t="light"] .n-hero--photo .n-lede { color: #1c2230; }
+html[data-t="light"] .n-hero--photo .n-lede { color: #14261b; }
 .n-hero .n-actions { margin-top: 6px; }
 .n-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 9px; width: fit-content; margin-left: -4px; padding: 0 16px; border-radius: 22px; background: var(--field); box-shadow: inset 0 0 0 1px var(--fill-ln); font-size: .95rem; color: var(--fg); }
 .n-crumbs a, .n-crumbs span { display: inline-flex; align-items: center; min-height: 44px; }
@@ -128,11 +128,11 @@ html[data-t="light"] .n-hero--photo .n-lede { color: #1c2230; }
 .n-note { color: var(--soft2); }
 
 .n-photo { position: absolute; inset: 0; overflow: hidden; }
-.n-photo__img { position: absolute; inset: 0; background: var(--tall) center / cover no-repeat; filter: saturate(.5) contrast(1.16) brightness(.8); }
-html[data-t="light"] .n-photo__img { filter: saturate(.34) contrast(.78) brightness(1.36); }
+.n-photo__img { position: absolute; inset: 0; background: var(--tall) center / cover no-repeat; filter: saturate(1.2) contrast(1.08) brightness(.72); }
+html[data-t="light"] .n-photo__img { filter: saturate(1.25) contrast(1.04) brightness(1.1); }
 .n-photo[data-lazy] .n-photo__img { background-image: none; }
-.n-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--sh), .5), rgba(var(--sh), .3) 18%, rgba(var(--sh), .57) 42%, rgba(var(--sh), .76)); }
-.n-band--fog .n-photo::after, .n-unit .n-photo::after { background: linear-gradient(180deg, var(--bg), rgba(var(--sh), .56) 12%, rgba(var(--sh), .46) 40%, rgba(var(--sh), .4) 82%, var(--bg)), linear-gradient(rgba(52, 78, 160, .13) 0 0); }
+.n-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--sh), .5), rgba(var(--sh), .3) 18%, rgba(var(--sh), .57) 42%, rgba(var(--sh), .76)), linear-gradient(rgba(24, 78, 46, .2) 0 0); }
+.n-band--fog .n-photo::after, .n-unit .n-photo::after { background: linear-gradient(180deg, var(--bg), rgba(var(--sh), .56) 12%, rgba(var(--sh), .46) 40%, rgba(var(--sh), .4) 82%, var(--bg)), linear-gradient(rgba(24, 78, 46, .2) 0 0); }
 .n-photo--water.n-photo { height: min(100%, 118svh); inset: 0 0 auto; }
 .n-photo--water .n-photo__img { height: 100svh; bottom: auto; transform: scaleY(-1); }
 .n-band--fog .n-photo--water.n-photo::after { background: linear-gradient(180deg, rgba(var(--sh), .74), rgba(var(--sh), .62) 40%, var(--bg) min(92%, 98svh)); }
@@ -140,21 +140,22 @@ html[data-t="light"] .n-photo__img { filter: saturate(.34) contrast(.78) brightn
 .n-sky { position: absolute; inset: 0; } html[data-t="light"] .n-sky { display: none; }
 .n-sky i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .55; }
 .n-sky i:nth-child(3n) { width: 3px; height: 3px; }
-.moon { --d: 235vw; position: absolute; left: 50%; top: 47svh; width: var(--d); height: var(--d); margin-left: calc(var(--d) / -2); border-radius: 50%; overflow: hidden; box-shadow: 0 -1px 0 rgba(255, 255, 255, .5), 0 -14px 60px rgba(190, 206, 250, .3), 0 -60px 160px -30px rgba(170, 190, 245, .34); }
+.moon { --d: 235vw; position: absolute; left: 50%; top: 47svh; width: var(--d); height: var(--d); margin-left: calc(var(--d) / -2); border-radius: 50%; overflow: hidden; box-shadow: 0 -1px 0 rgba(255, 255, 255, .5), 0 -14px 60px rgba(200, 232, 212, .26), 0 -60px 160px -30px rgba(172, 218, 190, .28); }
 .moon__img { position: absolute; inset: 0 0 auto; height: calc(var(--d) * .2736); background: image-set(url("/media/lunar-limb-dark-1400.avif") type("image/avif"), url("/media/lunar-limb-dark-1400.webp") type("image/webp")) center top / 100% 100% no-repeat; filter: saturate(.25) brightness(1.05); -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
 .n-hero--moon .n-hero__copy { justify-content: flex-start; padding-top: 124px; }
 .n-hero--moon .n-actions { margin-top: auto; }
+.n-hero--moon:not(.n-hero--home) .moon { top: 55svh; }
 .n-hero--home h1 { max-width: 8ch; }
 .n-hero--home .n-bg::after { content: ""; position: absolute; inset: auto 0 0; height: 34%; background: linear-gradient(180deg, rgba(var(--sh), 0), var(--bg) 88%); }
 html[data-t="light"] .n-hero--home .n-bg::after { height: 24%; }
 .n-hero--small { min-height: 82svh; }
 
 /* White theme: the moon by day, in haze */
-html[data-t="light"] .n-hero--moon .n-bg { background: linear-gradient(180deg, #dfe5ef, #eef1f6 46%, var(--bg)); }
-html[data-t="light"] .n-close .n-bg { background: linear-gradient(180deg, var(--bg), #e2e8f2 40%, var(--bg)); }
-html[data-t="light"] .moon { box-shadow: 0 -1px 0 #fff, 0 -14px 70px rgba(255, 255, 255, .95), 0 -60px 160px -30px rgba(255, 255, 255, .9); }
-html[data-t="light"] .moon__img { filter: saturate(.12) contrast(.6) brightness(1.62); opacity: .8; }
-html[data-t="light"] .n-close__moon { background-image: url("/media/moon-real-900.webp"); filter: contrast(.62) brightness(1.38); opacity: .72; }
+html[data-t="light"] .n-hero--moon .n-bg { background: linear-gradient(180deg, #a9c4b2, #cfdfd3 50%, var(--bg) 92%); }
+html[data-t="light"] .n-close .n-bg { background: linear-gradient(180deg, var(--bg), #bdd3c4 45%, var(--bg)); }
+html[data-t="light"] .moon { box-shadow: 0 -1px 0 rgba(255, 255, 255, .9), 0 -14px 60px rgba(255, 255, 255, .5), 0 -60px 160px -30px rgba(255, 255, 255, .55); }
+html[data-t="light"] .moon__img { filter: saturate(.1) contrast(.94) brightness(1.3); }
+html[data-t="light"] .n-close__moon { background-image: url("/media/moon-real-900.webp"); filter: contrast(.96) brightness(1.06); }
 
 /* ── The stage: the page holds still while a drawing is drawn ── */
 .n-stage { position: relative; isolation: isolate; background: var(--bg); }
@@ -166,7 +167,7 @@ html[data-t="light"] .n-close__moon { background-image: url("/media/moon-real-90
 .n-draw { width: 100%; height: auto; color: var(--fg); overflow: visible; }
 .n-stage .n-draw { width: min(100%, 1180px, 92svh); margin-inline: auto; padding-inline: 6px; }
 .nl-lamp { fill: var(--lamp); stroke: none; } .nl-soft { fill-opacity: .24; }
-.gx .nl-back { fill: #12151d; } html[data-t="light"] .gx .nl-back { fill: #eef1f7; }
+.gx .nl-back { fill: #0e1711; } html[data-t="light"] .gx .nl-back { fill: #edf4ee; }
 .nl-dot { fill: var(--acc); stroke: none; } .nl-back { fill: var(--bg); stroke: none; }
 .nl-pulse { stroke: var(--acc); stroke-width: 3; stroke-dasharray: .05 .95; stroke-dashoffset: 1; opacity: 0; }
 
@@ -253,7 +254,7 @@ html[data-t="light"] .n-close__moon { background-image: url("/media/moon-real-90
 .n-me { align-self: flex-end; background: var(--solid); color: var(--on-solid); border-bottom-right-radius: 7px !important; }
 .n-dots { display: flex; gap: 5px; align-items: center; height: 46px; }
 .n-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--fg); }
-.n-slot { display: grid; grid-template-columns: 34px 1fr; gap: 0 14px; align-items: center; width: min(100%, 21rem); padding: 15px 17px; border-radius: 20px; background: rgba(159, 180, 255, .24); box-shadow: inset 0 0 0 1px rgba(200, 212, 255, .5); }
+.n-slot { display: grid; grid-template-columns: 34px 1fr; gap: 0 14px; align-items: center; width: min(100%, 21rem); padding: 15px 17px; border-radius: 20px; background: rgba(150, 214, 172, .22); box-shadow: inset 0 0 0 1px rgba(196, 234, 208, .5); }
 .n-slot svg { width: 32px; height: 32px; color: var(--wire-hi); }
 .n-slot b { display: block; font-weight: 450; } .n-slot small { font-size: .95rem; color: var(--soft2); }
 .n-asks { display: grid; gap: 8px; }
@@ -261,8 +262,8 @@ html[data-t="light"] .n-close__moon { background-image: url("/media/moon-real-90
 .n-asks button:disabled { opacity: .45; cursor: default; }
 .n-small { margin-top: 16px; font-size: .95rem; color: var(--soft2); }
 html[data-t="light"] .n-small { color: var(--fg); }
-html[data-t="light"] .gx .n-more { color: #263f86; }
-html[data-t="light"] .n-stack .lq { --tint: rgba(250, 251, 254, .82); }
+html[data-t="light"] .gx .n-more { color: #1f5a3a; }
+html[data-t="light"] .n-stack .lq { --tint: rgba(246, 250, 246, .84); }
 
 /* ── Home: the unit ────────────────────────────────────── */
 .n-unit { position: relative; isolation: isolate; overflow: clip; padding-block: 60px 90px; }
@@ -277,7 +278,7 @@ html[data-t="light"] .n-stack .lq { --tint: rgba(250, 251, 254, .82); }
 /* ── Home: work, one site after another ────────────────── */
 .n-stack { display: grid; gap: 18px; }
 .n-stack li { position: sticky; top: calc(84px + var(--i) * 10px); }
-.n-shot { position: relative; display: block; height: min(74svh, 620px); border-radius: var(--r); overflow: clip; background: #11141b; box-shadow: 0 -20px 50px -30px rgba(0, 0, 0, .7), 0 0 0 1px var(--line); }
+.n-shot { position: relative; display: block; height: min(74svh, 620px); border-radius: var(--r); overflow: clip; background: #0f1712; box-shadow: 0 -20px 50px -30px rgba(0, 0, 0, .7), 0 0 0 1px var(--line); }
 .n-shot picture { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
 .n-shot img { width: 100%; height: auto; max-width: none; }
 .n-shot__c { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 17px 20px; border-radius: 22px; }
@@ -432,6 +433,7 @@ html[data-t="light"] .n-stack .lq { --tint: rgba(250, 251, 254, .82); }
   .n { --rx: 20px; } .w svg.w-sl { display: block; } .w-big { display: block !important; } .w-small { display: none !important; }
   .w--top .w-side, .w--top .w-run { top: 107px; } .w--top .w-side { height: calc(100% - 107px); } .w-cap { top: 47px; } .w-lid { top: 50.5px; }
   .moon { --d: max(2100px, 150vw); top: 59svh; }
+  .n-hero--moon:not(.n-hero--home) .moon { top: 77svh; }
   .moon__img { background-image: image-set(url("/media/lunar-limb-dark-2780.avif") type("image/avif"), url("/media/lunar-limb-dark-2780.webp") type("image/webp")); }
   .n { --gut: 48px; --r: 36px; }
   .n-hero__copy { padding-bottom: 60px; gap: 26px; }
@@ -621,6 +623,71 @@ html.gate-quiet .n .n-hero__copy { opacity: 0; }
   }
 }
 
+/* ── The app wheel ─────────────────────────────────────── */
+/* One circle far below the frame. Its spokes hold the apps, and turning it is a single angle
+   that every app reads. */
+.aw { position: relative; isolation: isolate; }
+.aw__hero { --p: min(94vw, 500px); --top: 306px; --step: 13.5deg; --spring: cubic-bezier(.3, 1.2, .4, 1); position: relative; isolation: isolate; container-type: inline-size; overflow: hidden; overflow: clip; display: grid; min-height: max(100svh, calc(var(--top) + var(--p) + 226px)); touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.aw__bg { z-index: -2; background: var(--bg); }
+.aw__bg .n-photo__img { opacity: 0; transition: opacity .9s ease; }
+.aw__bg .n-photo__img[data-on] { opacity: 1; }
+.aw__bg .n-photo__img[data-app="nordy"] { filter: saturate(1.5) contrast(1.05) brightness(.66); } .aw__bg .n-photo__img[data-app="caspian-crm"] { filter: saturate(1.35) contrast(1.1) brightness(.7); } .aw__bg .n-photo__img[data-app="caspian-quote"] { filter: saturate(1.5) contrast(1.06) brightness(.62); }
+html[data-t="light"] .aw__bg .n-photo__img { filter: saturate(1.35) contrast(1.02) brightness(1.06); } html[data-t="light"] .aw__bg .n-photo__img[data-app="nordy"] { filter: saturate(.86) contrast(1.06) brightness(.96); }
+.n .aw__bg.n-photo::after { background: linear-gradient(180deg, var(--bg), rgba(var(--sh), .74) 14%, rgba(var(--sh), .5) 34%, rgba(var(--sh), .08) 56%, rgba(var(--sh), .16) 76%, var(--bg)); }
+.aw__hero > .w { z-index: -1; }
+.aw__word { position: absolute; z-index: -1; left: 0; right: 0; top: calc(var(--top) - 10px); margin: 0; font-family: var(--dune); font-size: calc(76cqw / var(--len)); line-height: 1; letter-spacing: 0; text-align: center; white-space: nowrap; color: rgba(226, 244, 232, .3); translate: 0 -50%; pointer-events: none; }
+html[data-t="light"] .aw__word { color: rgba(255, 255, 255, .86); }
+.aw__word span { display: inline-block; }
+.aw__stage { --r: 236cqw; position: absolute; left: 50%; top: calc(var(--top) + var(--p) / 2); width: 0; height: 0; }
+.aw__spoke { position: absolute; width: 0; height: 0; transform-origin: 0 var(--r); transform: rotate(calc(var(--at) * var(--step) + var(--drag, 0deg))); }
+.aw__item { position: absolute; left: calc(var(--p) / -2); top: calc(var(--p) / -2); width: var(--p); height: var(--p); padding: 0; border: 0; background: none; cursor: pointer; scale: .5; }
+.aw__item[data-front] { scale: 1; cursor: grab; }
+.aw__float, .aw__item picture { display: block; width: 100%; height: 100%; }
+.aw__item img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; filter: drop-shadow(0 26px 24px rgba(3, 20, 11, .34)); transform: rotate(calc(var(--at) * 20deg + var(--drag, 0deg) * .8)); }
+.aw__hero[data-dragging], .aw__hero[data-dragging] .aw__item { cursor: grabbing; }
+.aw__in { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; padding-block: 92px calc(env(safe-area-inset-bottom, 0px) + 88px); pointer-events: none; }
+.aw__stack { display: grid; } .aw__stack > div { grid-area: 1 / 1; visibility: hidden; opacity: 0; } .aw__stack > div[data-on] { visibility: visible; opacity: 1; }
+.aw__copy h3 { max-width: 13ch; font-size: clamp(2.1rem, 9.4vw, 2.8rem); font-weight: 250; line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
+.aw__copy p { max-width: 34ch; margin-top: 14px; font-size: 1.02rem; line-height: 1.42; color: var(--soft2); text-wrap: pretty; }
+.aw__foot { display: grid; gap: 18px; justify-items: center; }
+.aw__pick { display: flex; gap: 6px; pointer-events: auto; }
+.aw__pick button { display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 20px; background: none; cursor: pointer; }
+.aw__pick img { width: 48px; height: 48px; border-radius: 12px; box-shadow: 0 8px 18px -8px rgba(3, 20, 11, .6); }
+.aw__pick [aria-checked=true] img { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--fg), 0 8px 18px -8px rgba(3, 20, 11, .6); }
+.aw__act { width: 100%; } .aw__act > div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.aw__act a { pointer-events: auto; padding-inline: 14px; font-size: 1rem; }
+.aw__act [data-on] ~ div, .aw__act div:not([data-on]) { pointer-events: none; }
+.aw__points { padding-block: 30px 70px; }
+.aw__points .n-points { grid-template-columns: 1fr 1fr; gap: 26px 20px; }
+.aw__points .n-points li { align-content: start; padding: 14px 0 0; border-top: 1px solid var(--line); }
+.aw__points .n-points h3 { font-size: 1.34rem; font-weight: 250; }
+@media (min-width: 900px) {
+  .aw__hero { --p: min(80svh, 56vw, 850px); min-height: min(100svh, 1040px); }
+  .n .aw__bg.n-photo::after { background: linear-gradient(180deg, var(--bg), rgba(var(--sh), .4) 15%, rgba(var(--sh), .06) 44%, rgba(var(--sh), .1) 74%, var(--bg)), linear-gradient(90deg, rgba(var(--sh), .56), rgba(var(--sh), 0) 46%); }
+  .aw__word { top: 51%; font-size: calc(80cqw / var(--len)); }
+  .aw__stage { --r: 190cqw; top: 54%; }
+  .aw__in { padding-block: 136px 56px; }
+  .aw__copy h3 { font-size: clamp(2.5rem, 3.6vw, 3.7rem); } .aw__copy p { max-width: 30ch; margin-top: 20px; font-size: 1.12rem; }
+  .aw__foot { display: flex; justify-content: space-between; align-items: center; }
+  .aw__act { width: auto; justify-items: end; } .aw__act > div { display: flex; } .aw__act a { padding-inline: 26px; font-size: 1.06rem; }
+  .aw__points { padding-block: 56px 130px; } .aw__points .n-points { grid-template-columns: repeat(4, 1fr); gap: 34px; }
+  .aw__points .n-points h3 { font-size: 1.6rem; }
+}
+@media (hover: hover) { .aw__item:not([data-front]):hover { scale: .54; } .aw__pick button:hover img { translate: 0 -2px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .aw__spoke, .aw__item img { transition: transform 1s var(--spring); } .aw__item { transition: scale 1s var(--spring); }
+  .aw__hero[data-dragging] :is(.aw__spoke, .aw__item img) { transition-duration: 0s; }
+  .aw__pick img { transition: box-shadow .25s ease, translate .25s ease; }
+  .aw__stack > div[data-on] { transition: opacity .5s ease .18s; animation: aw-in .7s var(--ease) .12s backwards; }
+  @keyframes aw-in { from { transform: translate3d(0, 14px, 0); } }
+  .aw__word span { animation: aw-letter .85s cubic-bezier(.16, 1, .3, 1) calc(var(--i) * 34ms) backwards; }
+  @keyframes aw-letter { from { opacity: 0; transform: translate3d(0, 34%, 0) scaleY(1.22); } }
+  .is-seen .aw__item[data-front] .aw__float { animation: aw-float 6s ease-in-out infinite; }
+  @keyframes aw-float { 50% { transform: translate3d(0, -1.3%, 0) rotate(.7deg); } }
+}
+@media (prefers-reduced-motion: reduce) { .aw__bg .n-photo__img { transition: none; } }
+@media (orientation: landscape) and (max-height: 500px) { .aw__hero { --p: 330px; --top: 64px; min-height: 440px; } .aw__stage { left: 66%; } .aw__word, .aw__item:not([data-front]) { display: none; } .aw__in { padding-block: 76px 22px; } .aw__copy h3 { font-size: 1.9rem; } .aw__copy p { max-width: 27ch; } .aw__foot { gap: 8px; justify-items: start; } .aw__act { width: 340px; } .aw__act a { min-height: 48px; } }
+
 /* ── Touch ─────────────────────────────────────────────── */
 .n :is(a, button, summary, label, input, textarea) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .n :is(button, summary, .lq, .c-node, .n-pick, .e-opt) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -668,6 +735,8 @@ html.gate-quiet .n .n-hero__copy { opacity: 0; }
   html[data-t="light"] .n-close__moon { top: 3vw; }
 }
 html[data-t="light"] .n-close__moon { -webkit-mask-image: linear-gradient(180deg, transparent, #000 34%); mask-image: linear-gradient(180deg, transparent, #000 34%); }
+/* by day the moon fades into the haze where the headline crosses it */
+@media (min-width: 900px) { html[data-t="light"] .n-close__moon { -webkit-mask-image: linear-gradient(97deg, transparent 4%, rgba(0, 0, 0, .3) 26%, #000 58%); mask-image: linear-gradient(97deg, transparent 4%, rgba(0, 0, 0, .3) 26%, #000 58%); } }
 
 /* ── Changing theme: the new one opens from the switch ──── */
 .t-veil { position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0; }

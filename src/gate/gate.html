@@ -18,8 +18,8 @@ html.gate-open #agate{display:block}
 /* the scene: drawn once full screen, and again inside the lens */
 .ag-scene{position:absolute;left:0;top:0;width:100vw;height:var(--H);overflow:hidden;pointer-events:none}
 .ag-sky{position:absolute;inset:0;background:#000}
-.ag-air{position:absolute;left:50%;top:calc(var(--H)*var(--hz) - 260px);width:1800px;height:520px;margin-left:-900px;background:radial-gradient(50% 50% at 50% 50%,rgba(150,170,225,.16),rgba(150,170,225,.05) 45%,transparent 70%)}
-.ag-moon{position:absolute;left:50%;top:calc(var(--H)*var(--hz));width:var(--D);height:var(--D);margin-left:calc(var(--D)/-2);border-radius:50%;overflow:hidden;background:#000;transform-origin:50% 0;box-shadow:0 -1px 0 rgba(214,226,255,.35),0 -14px 50px rgba(150,170,225,.16),0 -50px 140px -40px rgba(150,170,225,.16)}
+.ag-air{position:absolute;left:50%;top:calc(var(--H)*var(--hz) - 260px);width:1800px;height:520px;margin-left:-900px;background:radial-gradient(50% 50% at 50% 50%,rgba(160,212,180,.16),rgba(160,212,180,.05) 45%,transparent 70%)}
+.ag-moon{position:absolute;left:50%;top:calc(var(--H)*var(--hz));width:var(--D);height:var(--D);margin-left:calc(var(--D)/-2);border-radius:50%;overflow:hidden;background:#000;transform-origin:50% 0;box-shadow:0 -1px 0 rgba(214,240,222,.35),0 -14px 50px rgba(160,212,180,.16),0 -50px 140px -40px rgba(160,212,180,.16)}
 .ag-moon i{position:absolute;left:0;top:0;width:100%;height:calc(var(--D)*.2736);background:url("/media/lunar-limb-dark-2780.webp") center top/100% 100% no-repeat;background-image:image-set(url("/media/lunar-limb-dark-2780.avif") type("image/avif"),url("/media/lunar-limb-dark-2780.webp") type("image/webp"));filter:saturate(.25) contrast(1.06)}
 .ag-moon i::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#000 100%)}
 @media (max-width:900px){.ag-moon i{background-image:url("/media/lunar-limb-dark-1400.webp");background-image:image-set(url("/media/lunar-limb-dark-1400.avif") type("image/avif"),url("/media/lunar-limb-dark-1400.webp") type("image/webp"))}}
@@ -42,7 +42,7 @@ html.gate-open #agate{display:block}
 @media (hover:hover) and (pointer:fine){.ag-lens:hover{scale:1.045}.ag-lens:hover .ag-shine{opacity:1}.ag-lens:hover .ag-label svg{transform:translateX(3px)}}
 .ag-lens:active{scale:.965;transition-duration:.12s}
 .ag-lens:focus{outline:0}
-.ag-lens:focus-visible .ag-body{box-shadow:inset 0 1px .5px rgba(255,255,255,.5),inset 0 0 0 .5px rgba(255,255,255,.16),0 0 0 2px rgba(255,255,255,.7),0 0 28px 4px rgba(190,205,255,.35)}
+.ag-lens:focus-visible .ag-body{box-shadow:inset 0 1px .5px rgba(255,255,255,.5),inset 0 0 0 .5px rgba(255,255,255,.16),0 0 0 2px rgba(255,255,255,.7),0 0 28px 4px rgba(190,235,205,.35)}
 .ag-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ag-defs{position:absolute;width:0;height:0;overflow:hidden}
 /* arrival: the moon rises out of the dark, the name resolves, the lens forms on the horizon */
@@ -59,18 +59,18 @@ html.gate-open #agate{display:block}
 @keyframes ag-smear{from{opacity:0;transform:translate3d(0,16px,0) scaleY(1.14);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
 @keyframes ag-form{from{opacity:0;transform:scale(.78)}to{opacity:1;transform:none}}
 /* white theme: the same moon by day, in haze */
-html[data-t="light"] #agate{background:#f5f6f8;color:#0b0d13}
-html[data-t="light"] .ag-sky{background:linear-gradient(180deg,#dfe5ef,#eef1f6 46%,#f5f6f8)}
-html[data-t="light"] .ag-air{background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.95),rgba(255,255,255,.4) 45%,transparent 70%)}
-html[data-t="light"] .ag-moon{background:#f5f6f8;box-shadow:0 -1px 0 #fff,0 -14px 70px rgba(255,255,255,.95),0 -60px 160px -30px rgba(255,255,255,.9)}
-html[data-t="light"] .ag-moon i{filter:saturate(.12) contrast(.6) brightness(1.62);opacity:.8}
-html[data-t="light"] .ag-moon i::after{background:linear-gradient(180deg,transparent 40%,#f5f6f8 100%)}
-html[data-t="light"] .ag-word stop{stop-color:#141a28}
-html[data-t="light"] .ag-tag{color:#3a4152}
+html[data-t="light"] #agate{background:#f1f5f0;color:#0b0d13}
+html[data-t="light"] .ag-sky{background:linear-gradient(180deg,#a9c4b2,#cfdfd3 50%,#f1f5f0 92%)}
+html[data-t="light"] .ag-air{background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.5),rgba(255,255,255,.2) 45%,transparent 70%)}
+html[data-t="light"] .ag-moon{background:#f1f5f0;box-shadow:0 -1px 0 rgba(255,255,255,.9),0 -14px 60px rgba(255,255,255,.5),0 -60px 160px -30px rgba(255,255,255,.55)}
+html[data-t="light"] .ag-moon i{filter:saturate(.1) contrast(.94) brightness(1.3)}
+html[data-t="light"] .ag-moon i::after{background:linear-gradient(180deg,transparent 40%,#f1f5f0 100%)}
+html[data-t="light"] .ag-word stop{stop-color:#0f2a1a}
+html[data-t="light"] .ag-tag{color:#2d4336}
 html[data-t="light"] .ag-lens{color:#0b0d13}
 html[data-t="light"] .ag-label{text-shadow:none}
-html[data-t="light"] .ag-body{background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0) 40%),rgba(255,255,255,.34);box-shadow:inset 0 0 0 .5px rgba(20,28,48,.2),inset 0 10px 18px -12px #fff,0 18px 40px -14px rgba(40,52,82,.45)}
-html[data-t="light"] .ag-rim{background:radial-gradient(26% 80% at var(--lx,16%) var(--ly,0%),#fff,rgba(255,255,255,0) 72%),radial-gradient(26% 80% at calc(100% - var(--lx,16%)) calc(100% - var(--ly,0%)),#fff,rgba(255,255,255,0) 72%),rgba(20,28,48,.14)}
+html[data-t="light"] .ag-body{background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0) 40%),rgba(255,255,255,.34);box-shadow:inset 0 0 0 .5px rgba(16,50,30,.2),inset 0 10px 18px -12px #fff,0 18px 40px -14px rgba(14,44,26,.45)}
+html[data-t="light"] .ag-rim{background:radial-gradient(26% 80% at var(--lx,16%) var(--ly,0%),#fff,rgba(255,255,255,0) 72%),radial-gradient(26% 80% at calc(100% - var(--lx,16%)) calc(100% - var(--ly,0%)),#fff,rgba(255,255,255,0) 72%),rgba(16,50,30,.14)}
 /* leaving: the lens dissolves and the moon glides to where the page's own moon is */
 html.gate-leaving #agate{pointer-events:none;background:transparent}
 html.gate-leaving #agate .ag-lens{animation:ag-melt .34s cubic-bezier(.4,0,.2,1) forwards}
@@ -89,7 +89,7 @@ html.gate-leaving #agate.is-handoff .ag-scene--out .ag-moon{animation:ag-hand .6
 <svg class="ag-defs" aria-hidden="true" focusable="false"><filter id="ag-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="ag-field" x="0" y="0" width="260" height="72" preserveAspectRatio="none" result="f"/><feDisplacementMap in="SourceGraphic" in2="f" scale="38" xChannelSelector="R" yChannelSelector="G" result="dr"/><feDisplacementMap in="SourceGraphic" in2="f" scale="36" xChannelSelector="R" yChannelSelector="G" result="dg"/><feDisplacementMap in="SourceGraphic" in2="f" scale="34" xChannelSelector="R" yChannelSelector="G" result="db"/><feColorMatrix in="dr" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feColorMatrix in="dg" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feColorMatrix in="db" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen" result="rgb"/><feComposite in="rgb" in2="f" operator="in"/></filter></svg>
 <div class="ag-scene ag-scene--out" aria-hidden="true"><div class="ag-sky"></div><div class="ag-air"></div><div class="ag-moon"><i></i></div></div>
 <div class="ag-id">
-<svg class="ag-word" viewBox="10 20 507.8 80" role="img" aria-label="ARKA"><defs><linearGradient id="ag-ink" x1="0" y1="0" x2="0" y2="1"><stop offset=".25" stop-color="#fff"/><stop offset="1" stop-color="#aeb2bc"/></linearGradient></defs><path fill="url(#ag-ink)" d="M10 100H18.2L55 34.5L91.7 100H99.9L55 20ZM235.9 41.7C235.9 29.7 226.2 20 214.2 20H155.9V26.7H214.2C222.5 26.7 229.2 33.4 229.2 41.7C229.2 49.9 222.5 56.6 214.2 56.6H155.9V100H162.6V63.4H214.2C222.5 63.4 229.2 70.1 229.2 78.3V100H235.9V78.3C235.9 70.6 231.9 63.8 225.8 60C231.9 56.2 235.9 49.4 235.9 41.7ZM361.5 20 298.6 72.9V20H291.9V78.5V87.3V100H298.6V81.7L319.2 64.4L361.5 100H371.9L324.4 60L371.9 20ZM427.9 100H436.1L472.9 34.5L509.6 100H517.8L472.9 20Z"/></svg>
+<svg class="ag-word" viewBox="10 20 507.8 80" role="img" aria-label="ARKA"><defs><linearGradient id="ag-ink" x1="0" y1="0" x2="0" y2="1"><stop offset=".25" stop-color="#fff"/><stop offset="1" stop-color="#aebcb2"/></linearGradient></defs><path fill="url(#ag-ink)" d="M10 100H18.2L55 34.5L91.7 100H99.9L55 20ZM235.9 41.7C235.9 29.7 226.2 20 214.2 20H155.9V26.7H214.2C222.5 26.7 229.2 33.4 229.2 41.7C229.2 49.9 222.5 56.6 214.2 56.6H155.9V100H162.6V63.4H214.2C222.5 63.4 229.2 70.1 229.2 78.3V100H235.9V78.3C235.9 70.6 231.9 63.8 225.8 60C231.9 56.2 235.9 49.4 235.9 41.7ZM361.5 20 298.6 72.9V20H291.9V78.5V87.3V100H298.6V81.7L319.2 64.4L361.5 100H371.9L324.4 60L371.9 20ZM427.9 100H436.1L472.9 34.5L509.6 100H517.8L472.9 20Z"/></svg>
 <p class="ag-tag">AI consulting &amp; automation · Toronto</p>
 </div>
 <button type="button" class="ag-lens"><span class="ag-glass" aria-hidden="true"><span class="ag-scene ag-scene--in"><span class="ag-sky"></span><span class="ag-air"></span><span class="ag-moon"><i></i></span></span></span><span class="ag-body" aria-hidden="true"></span><span class="ag-shine" aria-hidden="true"></span><span class="ag-rim" aria-hidden="true"></span><span class="ag-label">Enter<span class="ag-sr"> ARKA</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>

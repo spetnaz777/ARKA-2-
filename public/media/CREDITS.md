@@ -89,3 +89,7 @@ Portfolio screenshots (public/media/shots/*-desktop.webp) are captures of ARKA's
 | forest/f01–f70 | Unsplash (free licence); one photo per forest band, photo IDs in public/media/forest/SOURCES.txt | light colour trim only, shown unfaded |
 | forest/f01–f70 (v24) | Unsplash (free licence), 4K+ originals, fog-and-pine set; photo IDs in public/media/forest/SOURCES.txt | light colour trim, CSS background blur |
 | caspian-forest/* | https://images.unsplash.com/photo-1558541206-f8c0f588e239 | Unsplash License; cut into layers and graded green for the Caspian apps |
+
+## Apps (public/media/apps)
+
+Phone pictures rendered by ARKA from its own app screens: Nordy (opening screen and focus artwork), Caspian CRM and Caspian Quote (sample data only). The wheel they sit on is adapted from "Product Wheel Hero" by @lousens, 21st.dev.
