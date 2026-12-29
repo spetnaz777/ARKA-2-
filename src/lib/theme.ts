@@ -9,7 +9,7 @@ export const current = (): Theme => (root().getAttribute("data-t") === "light" ?
 
 function paint(t: Theme) {
   root().setAttribute("data-t", t);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "light" ? "#f1f5f0" : "#000000");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "light" ? "#f5f6f8" : "#000000");
   document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", t);
 }
 
@@ -29,7 +29,7 @@ export function flip(from: HTMLElement) {
     // older phones: a short veil in the new colour
     const veil = document.createElement("div");
     veil.className = "t-veil";
-    veil.style.background = next === "light" ? "#f1f5f0" : "#000";
+    veil.style.background = next === "light" ? "#f5f6f8" : "#000";
     document.body.appendChild(veil);
     veil.animate({ opacity: [0, 1] }, { duration: 160, easing: "ease-out", fill: "forwards" }).finished.then(() => {
       paint(next);

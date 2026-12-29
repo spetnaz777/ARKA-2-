@@ -8,16 +8,16 @@
 :root {
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
   --dune: "Dune Rise", -apple-system, sans-serif;
-  --page: 0, 0, 0; --bg: #000; --fg: #f5f5f7; --soft: #b5c0b8; --line: rgba(255, 255, 255, .16); --acc: #a6d3b4; --lamp: #dcefdf; --card: #101813;
-  --soft2: #dde6df; --sh: 2, 8, 5; --glass: rgba(8, 18, 12, .46); --glass-s: rgba(8, 18, 12, .3); --glass-hi: rgba(255, 255, 255, .13); --rim: 255, 255, 255; --edge: rgba(255, 255, 255, .1); --drop: rgba(0, 0, 0, .7);
-  --wire: rgba(196, 226, 206, .5); --wire-hi: #e2f3e7; --field: rgba(4, 12, 7, .5); --field-ln: rgba(255, 255, 255, .42); --fill: rgba(255, 255, 255, .1); --fill-ln: rgba(255, 255, 255, .24); --bar: rgba(10, 20, 14, .56);
-  --solid: radial-gradient(110% 120% at 18% -30%, #fff, transparent 55%), linear-gradient(160deg, #f6faf6, #cbdccf 60%, #ecf5ee); --on-solid: #08130c; --err: #ffc6c0; --err-ln: #ffb0a8;
+  --page: 0, 0, 0; --bg: #000; --fg: #f5f5f7; --soft: #b4bacb; --line: rgba(255, 255, 255, .16); --acc: #9fb4ff; --lamp: #dfe7ff; --card: #12141b;
+  --soft2: #dbe0ec; --sh: 3, 5, 9; --glass: rgba(7, 9, 15, .5); --glass-s: rgba(8, 10, 16, .3); --glass-hi: rgba(255, 255, 255, .13); --rim: 255, 255, 255; --edge: rgba(255, 255, 255, .1); --drop: rgba(0, 0, 0, .7);
+  --wire: rgba(200, 213, 255, .56); --wire-hi: #e6ecff; --field: rgba(4, 6, 12, .5); --field-ln: rgba(255, 255, 255, .42); --fill: rgba(255, 255, 255, .1); --fill-ln: rgba(255, 255, 255, .24); --bar: rgba(12, 15, 24, .56);
+  --solid: radial-gradient(110% 120% at 18% -30%, #fff, transparent 55%), linear-gradient(160deg, #f4f6fb, #c9d1e4 60%, #eaeefa); --on-solid: #0b0d13; --err: #ffc6c0; --err-ln: #ffb0a8;
   color-scheme: dark;
 }
-html[data-t="light"] { --page: 241, 245, 240; --bg: #f1f5f0; --fg: #0c1a11; --soft: #43564a; --line: rgba(12, 40, 23, .17); --acc: #2b6b47; --lamp: #a5cdb1; --card: #fff;
-  --soft2: #2d4336; --sh: 241, 246, 241; --glass: rgba(240, 247, 241, .62); --glass-s: rgba(255, 255, 255, .46); --glass-hi: rgba(255, 255, 255, .7); --edge: rgba(16, 50, 30, .13); --drop: rgba(14, 44, 26, .4);
-  --wire: rgba(24, 70, 44, .46); --wire-hi: #246040; --field: rgba(255, 255, 255, .72); --field-ln: rgba(16, 50, 30, .5); --fill: rgba(255, 255, 255, .6); --fill-ln: rgba(16, 50, 30, .2); --bar: rgba(243, 248, 243, .74);
-  --solid: radial-gradient(110% 120% at 18% -30%, #4f8a67, transparent 55%), linear-gradient(160deg, #24573b, #103422 60%, #1d4a31); --on-solid: #f5fbf6; --err: #9c241a; --err-ln: #c0392b;
+html[data-t="light"] { --page: 245, 246, 248; --bg: #f5f6f8; --fg: #0d0f14; --soft: #4d5464; --line: rgba(13, 15, 20, .16); --acc: #4d659c; --lamp: #a9bdf0; --card: #fff;
+  --soft2: #3a4152; --sh: 245, 246, 248; --glass: rgba(250, 251, 254, .58); --glass-s: rgba(255, 255, 255, .46); --glass-hi: rgba(255, 255, 255, .7); --edge: rgba(20, 28, 48, .13); --drop: rgba(40, 52, 82, .34);
+  --wire: rgba(30, 42, 74, .5); --wire-hi: #2c3f6b; --field: rgba(255, 255, 255, .72); --field-ln: rgba(20, 28, 48, .5); --fill: rgba(255, 255, 255, .6); --fill-ln: rgba(20, 28, 48, .22); --bar: rgba(248, 249, 252, .7);
+  --solid: radial-gradient(110% 120% at 18% -30%, #4a546b, transparent 55%), linear-gradient(160deg, #262d3c, #10141d 60%, #1f2634); --on-solid: #f5f7fc; --err: #9c241a; --err-ln: #c0392b;
   color-scheme: light; }
 
 @layer base {
@@ -31,7 +31,7 @@ html[data-t="light"] { --page: 241, 245, 240; --bg: #f1f5f0; --fg: #0c1a11; --so
   h1, h2, h3, b, strong { font-weight: 300; }
   ul, ol { margin: 0; padding: 0; list-style: none; }
 }
-::selection { background: #a6d3b4; color: #06120a; }
+::selection { background: #9fb4ff; color: #06070c; }
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; }
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip-link { position: fixed; left: 12px; top: -70px; z-index: 100; padding: 12px 18px; border-radius: 999px; background: #f5f5f7; color: #0b0c10; }
